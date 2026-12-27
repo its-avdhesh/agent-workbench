@@ -1131,20 +1131,21 @@
       "stages": [
         "U"
       ],
-      "summary": "Plan substantial work as parallel Haiku subagents with advisor escalation and a validation step.",
-      "caution": "Plans only until you approve. Advisor escalation is an instruction, not a Claude Code switch.",
+      "summary": "Plan substantial work as parallel Haiku subagents, with automatic failure recovery and a validation step.",
+      "caution": "Plans only until you approve. A failed subagent is investigated by a stronger model, then retried once before asking you.",
       "tags": [
         "orchestration",
         "parallel",
         "subagents",
         "decompose",
         "haiku",
-        "advisor",
         "opus",
         "fable",
         "plan",
         "coordinate",
-        "validate"
+        "validate",
+        "recovery",
+        "investigator"
       ],
       "provider": "Avdhesh",
       "access": "included",
@@ -1158,7 +1159,7 @@
       "stages": [
         "U"
       ],
-      "summary": "Standard execution rules to paste into a project CLAUDE.md: decompose, parallelise, escalate, validate.",
+      "summary": "Standard execution rules for a project WORKSPACE.md: decompose, parallelise, recover from failures, validate.",
       "caution": "Apply manually. Written rules guide Claude but do not enforce behaviour.",
       "tags": [
         "orchestration",
@@ -1167,12 +1168,37 @@
         "claude-md",
         "subagents",
         "parallel",
-        "advisor",
-        "guardrail"
+        "guardrail",
+        "workspace-md",
+        "recovery"
       ],
       "provider": "Avdhesh",
       "access": "included",
       "source": "resources/orchestration.md"
+    },
+    {
+      "id": "investigator",
+      "name": "Failure investigator",
+      "kind": "agent",
+      "stages": [
+        "U"
+      ],
+      "summary": "When a Haiku subagent fails, find the root cause on a stronger model and return a corrected brief for the retry.",
+      "caution": "Finds causes only and edits no files. Needs an exception in any hook that forces Haiku on all subagents.",
+      "tags": [
+        "orchestration",
+        "failure",
+        "recovery",
+        "debug",
+        "investigate",
+        "opus",
+        "fable",
+        "subagents",
+        "agent"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "agents/investigator.md"
     },
     {
       "id": "tools",
@@ -1181,8 +1207,8 @@
       "stages": [
         "U"
       ],
-      "summary": "Detect which CLIs and MCP servers a project needs, whether they are installed and signed in, and what is missing.",
-      "caution": "Read-only checks. Installs, logins and cloud changes need your explicit approval.",
+      "summary": "Inventory a project's CLIs, MCP servers and cloud, check install and sign-in, and suggest missing tools.",
+      "caution": "Read-only checks. Installs only the tools you approve, one by one. Logins and cloud changes need your explicit approval.",
       "tags": [
         "cli",
         "mcp",
@@ -1196,7 +1222,9 @@
         "terraform",
         "cloud",
         "infrastructure",
-        "auth"
+        "auth",
+        "inventory",
+        "suggest"
       ],
       "provider": "Avdhesh",
       "access": "included",
@@ -1257,6 +1285,35 @@
       "command": "/avdhesh:repo-docs"
     },
     {
+      "id": "repo-intel",
+      "name": "Repository intelligence",
+      "kind": "skill",
+      "stages": [
+        "L1",
+        "U"
+      ],
+      "summary": "Understand a repository end to end: map it, inventory its tools, plan its docs and Claude setup, and propose a cleaner layout.",
+      "caution": "One combined proposal first. Installs, folder changes and file moves happen only after your approval.",
+      "tags": [
+        "repository",
+        "intelligence",
+        "analysis",
+        "onboarding",
+        "documentation",
+        "tools",
+        "cli",
+        "mcp",
+        "cloud",
+        "claude-md",
+        "restructure",
+        "levels"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "skills/repo-intel/SKILL.md",
+      "command": "/avdhesh:repo-intel"
+    },
+    {
       "id": "claude-setup",
       "name": "Claude workspace setup",
       "kind": "skill",
@@ -1264,7 +1321,7 @@
         "L1",
         "U"
       ],
-      "summary": "Set up Claude Code in a project: detect existing config, read the repository and propose CLAUDE.md, skills and agents.",
+      "summary": "Set up Claude Code in a project: shared WORKSPACE.md, personal git-ignored CLAUDE.md and CLAUDE.example.md, using repository intelligence.",
       "caution": "Proposes before writing. Permissions, hooks and MCP changes need explicit approval.",
       "tags": [
         "claude",
@@ -1275,7 +1332,8 @@
         "skills",
         "agents",
         "instructions",
-        "onboarding"
+        "onboarding",
+        "workspace-md"
       ],
       "provider": "Avdhesh",
       "access": "included",

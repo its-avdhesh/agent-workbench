@@ -17,13 +17,15 @@ Paste this section into a project CLAUDE.md to use it.
 - Never let two agents edit the same file at the same time.
 - Avoid duplicated work and agents that add no value.
 
-## Advisor escalation
+## Failure recovery
 
-- Claude Code has no per-subagent advisor switch.
-- Each subagent brief says: if blocked or the problem needs deeper reasoning, stop and report the blocker.
-- The orchestrator then consults the advisor model.
-- Default advisor is Opus, set by the `advisorModel` key in settings.json.
-- The user may choose Fable instead during setup.
+1. A Haiku subagent that fails or is blocked stops and reports what failed and why. It does not guess.
+2. The orchestrator tells the user which subagent failed and why, in one short line.
+3. The orchestrator automatically runs the `avdhesh:investigator` agent on a stronger model. Default is Opus. The user may choose Fable. The investigator finds the root cause and writes a corrected brief: better scope, files, config, or a further split.
+4. The orchestrator re-runs Haiku subagents with the corrected brief.
+5. If the retry fails again, stop and ask the user. Allow only one investigate-and-retry round per task.
+
+Note: a global hook that forces Haiku on subagents must exempt `avdhesh:investigator`, or the stronger model will not run.
 
 ## Orchestrator duties
 
@@ -43,7 +45,7 @@ Every subagent gets this brief:
 - **Must not touch:** files owned by other agents, settings, permissions, hooks.
 - **Deliverable:** what to return (changed files, findings, or results).
 - **Verify:** the test or check it must run before reporting.
-- **Escalation:** "If you are blocked or the problem needs deeper reasoning, stop and report the blocker. Do not guess."
+- **Escalation:** "If you are blocked or a step fails, stop and report what failed and why. Do not guess."
 
 ## Design-first rule for frontend work
 

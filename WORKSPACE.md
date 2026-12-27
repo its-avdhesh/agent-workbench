@@ -35,7 +35,8 @@ For small lookups and quick questions, just answer. For any real task:
 
 Decompose every substantial task and delegate it to parallel subagents where possible.
 
-- Default subagent model: Haiku, with an advisor. Escalate blocked or complex problems to a stronger model (Opus or Fable). Your own `CLAUDE.md` can set a different model or advisor.
+- Default subagent model: Haiku. Your own `CLAUDE.md` can set a different model.
+- Failure recovery: if a subagent fails, tell the user which one and why, run the `avdhesh:investigator` agent on a stronger model (Opus by default, Fable optional) to find the cause, then re-run Haiku subagents with the corrected brief. If the retry fails, ask the user.
 - Allocate agents by size and complexity, not by the number of top-level tasks. Split a complex task into smaller independent subtasks with their own agents.
 - Work out which tasks are independent, which can run at the same time, which need splitting, and which depend on others and must run in order.
 - Send independent subagents in one message so they run in parallel.

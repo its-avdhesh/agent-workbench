@@ -38,7 +38,7 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual(
             loaded, {"/avdhesh:" + s for s in [
                 "brief", "find", "review", "scope", "orchestrate", "tools",
-                "repo-docs", "claude-setup", "claude-restructure",
+                "repo-docs", "repo-intel", "claude-setup", "claude-restructure",
             ]}
         )
         self.assertEqual(len({d["id"] for d in included}), len(included))

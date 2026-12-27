@@ -33,7 +33,7 @@ The levels L1 to L8 describe where a capability is often useful. They are hints,
 The catalog is the single source of truth. The toolkit and the page both read it.
 
 ```text
-plugins/avdhesh/library/catalog.json   Catalog of 55 records (17 included, 38 references)
+plugins/avdhesh/library/catalog.json   Catalog of 57 records (19 included, 38 references)
 plugins/avdhesh/library/personal.json  Your entries and hidden IDs (git-ignored)
         |
         +--> toolkit (Python standard library CLI)  -->  terminal search, list, add, hide
@@ -77,7 +77,7 @@ Each record has a type (skill, agent, plugin, tool, MCP server, workflow, and so
 
 | Source label | Meaning |
 |---|---|
-| Included | A file shipped in this folder (17 records) |
+| Included | A file shipped in this folder (19 records) |
 | Reference | A link to an external project, not bundled (38 records) |
 | Personal | An entry you added (stored in `personal.json`) |
 
@@ -89,10 +89,11 @@ Each record has a type (skill, agent, plugin, tool, MCP server, workflow, and so
 | `/avdhesh:brief` | Turn an idea into a short requirements brief in chat |
 | `/avdhesh:scope` | Separate required changes from optional ideas |
 | `/avdhesh:review` | Review supplied evidence against agreed requirements |
-| `/avdhesh:orchestrate` | Plan substantial work as parallel Haiku subagents, with validation |
-| `/avdhesh:tools` | Read-only check of CLIs and MCP servers, sign-in status and gaps |
+| `/avdhesh:orchestrate` | Plan substantial work as parallel Haiku subagents, with failure recovery and validation |
+| `/avdhesh:repo-intel` | Understand a repository end to end: map, tool inventory, docs, Claude setup and a restructure proposal |
+| `/avdhesh:tools` | Inventory CLIs, MCP servers and cloud, check sign-in, suggest missing tools and install only the ones you approve |
 | `/avdhesh:repo-docs` | Create only the documents a repository needs (Level 1, 2 or 3) |
-| `/avdhesh:claude-setup` | Set up Claude Code in a project, proposing changes before writing |
+| `/avdhesh:claude-setup` | Set up Claude Code: shared `WORKSPACE.md`, personal git-ignored `CLAUDE.md`, `CLAUDE.example.md` |
 | `/avdhesh:claude-restructure` | Propose cleanup of repository structure and Claude instructions |
 
 Skills run only when you invoke them. Their instructions guide the model; they are not a security boundary. Set tool permissions in Claude Code itself.
@@ -102,7 +103,8 @@ Skills run only when you invoke them. Their instructions guide the model; they a
 | Agent | Tools | Purpose |
 |---|---|---|
 | `avdhesh:scope-auditor` | Read, Glob, Grep | Read-only second check of release criteria against project files |
-| `avdhesh:repo-analyst` | Read, Glob, Grep | Read-only repository map with a recommended documentation level |
+| `avdhesh:repo-analyst` | Read, Glob, Grep | Read-only repository map with tool signals and a recommended documentation level |
+| `avdhesh:investigator` | Read, Glob, Grep, Bash | Runs on Opus when a Haiku subagent fails. Finds the cause and returns a corrected brief. Edits no files |
 
 ### Resources
 

@@ -9,6 +9,7 @@ For small projects and prototypes (one app, one or two developers, little busine
 - `README.md`: purpose, setup, run and test commands.
 - `CLAUDE.md`: concise project instructions (see `resources/project-instructions.md`).
 - `architecture.md`: only if the layout is not obvious from the tree.
+- `docs/tools.md`: tool inventory. CLIs, MCP servers and cloud the project uses, with installed, signed-in and suggested status.
 
 ## Level 2: Detailed
 
@@ -44,6 +45,7 @@ Adds everything in Level 2, plus:
 
 - `PRD.md` and `BRD.md`: only when product or business intent is evident from the repo or given by the user. Never invent requirements.
 - `architecture.md`, `technical-specification.md`, API docs, `database-schema.md`, `development-guidelines.md`, `deployment.md`, `CLAUDE.md`.
+- `docs/tools.md`: tool inventory (CLIs, MCP servers, cloud). Included at every level.
 
 Write only what the level warrants. Skip any document with nothing real to say.
 
