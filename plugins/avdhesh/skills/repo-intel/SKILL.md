@@ -4,7 +4,7 @@ description: "Understand a repository end to end: map it, inventory its tools, p
 disable-model-invocation: true
 argument-hint: "[optional: level 1|2|3, focus areas]"
 ---
-Run one repository intelligence pass. Each step reuses the output of the step before it. Work in chat first. Change nothing until the user approves.
+Run one repository intelligence pass. Each step reuses the output of the step before it. Work in chat first. Change nothing until the user approves. A workbench tip can also start this pass when the project changes (see `hooks/evolve-check.sh`).
 
 Requested scope: $ARGUMENTS
 
@@ -32,5 +32,14 @@ Then show ONE combined report with these sections, in this order:
 Mark the recommended option in each section with "(Recommended)" and give a one-line reason.
 
 Wait for the user's approval. Apply only the approved items. Create folders and write docs only after approval. Never move or delete a file without a separate approval for that change.
+
+After applying the approved items, log them. Create `docs/workbench-log.md` in the user's project if it is missing, with the title `# Workbench log`. Add the new entry at the top, under the title (newest first). Use this format:
+
+## YYYY-MM-DD: <short title>
+- Trigger: <what started it, e.g. tip "started using AWS (found cdk.json)" or user request>
+- Changed: <files and tools changed>
+- Why it helps: <one or two lines>
+
+Then run `sh "${CLAUDE_PLUGIN_ROOT}/hooks/evolve-check.sh" snapshot` so the same tip does not repeat.
 
 If blocked or a step fails, stop and report what failed and why. The orchestrator handles escalation (see ${CLAUDE_PLUGIN_ROOT}/resources/orchestration.md).

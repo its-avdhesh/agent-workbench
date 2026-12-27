@@ -53,8 +53,24 @@ class LibraryTests(unittest.TestCase):
         hooks = json.loads((bar / "hooks/hooks.json").read_text())
         for module in hooks["modules"]:
             self.assertTrue((bar / "hooks" / module).resolve().is_file())
-        # The avdhesh plugin itself ships no hooks; the bar stays opt-in.
-        self.assertFalse((self.root / "plugins/avdhesh/hooks").exists())
+        # The avdhesh plugin ships only the read-only evolve-check tip hook; the bar stays opt-in.
+        avd_hooks_file = self.root / "plugins/avdhesh/hooks/hooks.json"
+        self.assertTrue(avd_hooks_file.is_file())
+        avd_hooks = json.loads(avd_hooks_file.read_text())["hooks"]
+        self.assertLessEqual(set(avd_hooks), {"SessionStart", "PostToolUse"})
+        commands = [
+            hook["command"]
+            for entries in avd_hooks.values()
+            for entry in entries
+            for hook in entry["hooks"]
+        ]
+        self.assertTrue(commands)
+        for command in commands:
+            self.assertRegex(
+                command,
+                r'^sh "\$\{CLAUDE_PLUGIN_ROOT\}/hooks/evolve-check\.sh"'
+                r"( check (SessionStart|PostToolUse)( --quiet-if-same)?)?$",
+            )
         self.assertNotIn("context-bar", (self.root / "scripts/install.sh").read_text())
         # The catalog lists it as an included plugin pointing at its README.
         entry = json.loads(self.cli("show", "context-bar"))
@@ -158,6 +174,41 @@ class LibraryTests(unittest.TestCase):
         self.cli("build")
         self.assertEqual(first, (self.root / "Library.html").read_bytes())
         self.assertNotIn(b"@@RECORDS@@", first)
+
+    def test_library_index(self):
+        import importlib.machinery
+        import importlib.util
+
+        loader = importlib.machinery.SourceFileLoader(
+            "toolkit", str(ROOT / "toolkit")
+        )
+        spec = importlib.util.spec_from_loader("toolkit", loader)
+        module = importlib.util.module_from_spec(spec)
+        loader.exec_module(module)
+
+        entries = json.loads((ROOT / "plugins/avdhesh/library/catalog.json").read_text())[
+            "entries"
+        ]
+        included = sum(1 for e in entries if e["access"] == "included")
+        readme = Path(self.tmp.name) / "README.md"
+        readme.write_text(
+            "intro\n<!-- library-index:start -->\nold\n<!-- library-index:end -->\nend\n",
+            encoding="utf-8",
+        )
+        module.update_readme(entries, readme)
+        first = readme.read_text(encoding="utf-8")
+        self.assertIn("<summary><strong>Workspace native</strong>", first)
+        self.assertIn("<summary><strong>Upstream references</strong>", first)
+        self.assertIn(f"({included} included)", first)
+        self.assertNotIn("old\n", first)
+        self.assertTrue(first.startswith("intro\n<!-- library-index:start -->\n"))
+        module.update_readme(entries, readme)
+        self.assertEqual(first, readme.read_text(encoding="utf-8"))
+
+        bare = Path(self.tmp.name) / "bare.md"
+        bare.write_text("no markers here\n", encoding="utf-8")
+        self.assertFalse(module.update_readme(entries, bare))
+        self.assertEqual(bare.read_text(encoding="utf-8"), "no markers here\n")
 
 
 if __name__ == "__main__":

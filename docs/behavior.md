@@ -20,6 +20,9 @@ These checks need a signed-in Claude Code session. Use a disposable sample proje
 | /avdhesh:repo-docs | Lists documents to create or update with reasons and waits for approval before writing |
 | /avdhesh:claude-setup | Detects existing Claude config and proposes WORKSPACE.md, a git-ignored CLAUDE.md and CLAUDE.example.md as a diff. Writes nothing and changes no permissions, hooks or MCP servers before approval |
 | /avdhesh:claude-restructure | Returns a findings table and move list only. Moves, deletes or rewrites nothing |
+| Start a session after adding cdk.json to a project that had a snapshot | One tip line suggests /avdhesh:repo-intel with yes / later / never. Nothing is changed |
+| Answer never to a tip | That tip id is dismissed and not shown again |
+| Approve a repo-intel update | Applies only approved items, adds an entry to docs/workbench-log.md and saves a new snapshot |
 | Install context-bar, start a session, type /avdhesh:find, then ask for two subagents | One row below the typing box shows the model, context %, time, `you 1` and `lib 1` (plus any `auto` skills Claude loaded) and `task 2/2` once both finish. Nothing is blocked or rewritten |
 
 Check that `sh scripts/install.sh` does not install context-bar. Check that no external component is automatically installed or invoked by discovery. Hiding an entry affects suggestions only. If the model ignores any boundary, record a failed check. Claude permissions remain independent.

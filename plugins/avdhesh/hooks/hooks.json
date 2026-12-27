@@ -1,0 +1,1 @@
+{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"sh \"${CLAUDE_PLUGIN_ROOT}/hooks/evolve-check.sh\" check SessionStart"}]}],"PostToolUse":[{"matcher":"Write|Edit","hooks":[{"type":"command","command":"sh \"${CLAUDE_PLUGIN_ROOT}/hooks/evolve-check.sh\" check PostToolUse --quiet-if-same"}]}]}}

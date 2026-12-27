@@ -9,11 +9,13 @@
 ## Contents
 
 - [What it is](#what-it-is)
+- [Library index](#library-index)
 - [Architecture](#architecture)
 - [The library page](#the-library-page)
 - [Components](#components)
 - [How to use it](#how-to-use-it)
 - [Adding your own entries](#adding-your-own-entries)
+- [Self-evolving tips](#self-evolving-tips)
 - [Development](#development)
 - [Privacy and status](#privacy-and-status)
 
@@ -27,6 +29,83 @@ The workbench helps you answer questions such as:
 It recommends options and compares their limits. It **installs nothing and runs nothing**. Browsing and searching never change your setup.
 
 The levels L1 to L8 describe where a capability is often useful. They are hints, not a required sequence. Any component can be used at any stage.
+
+## Library index
+
+Generated from the catalog by `python3 toolkit build`. Do not edit between the markers.
+
+<!-- library-index:start -->
+<details open><summary><strong>Workspace native</strong> (19 included)</summary>
+
+| Name | Type | Use | What it does |
+| --- | --- | --- | --- |
+| Failure investigator | agent | `agents/investigator.md` | When a Haiku subagent fails, find the root cause on a stronger model and return a corrected brief for the retry. |
+| Repository analyst | agent | `agents/repo-analyst.md` | Get a read-only map of an existing repository and a recommended documentation level. |
+| Scope auditor | agent | `agents/scope-auditor.md` | Get a second read-only assessment of whether project files support a release claim. |
+| Project instructions | instruction | `resources/project-instructions.md` | Draft a project-specific CLAUDE.md with tested commands and conventions. |
+| Context bar | plugin | `../context-bar/README.md` | Show a coloured row below the typing box with the model, context window usage, time, skills in context and subagent task progress. |
+| Orchestration standard | rule | `resources/orchestration.md` | Standard execution rules for a project WORKSPACE.md: decompose, parallelise, recover from failures, validate. |
+| Scope boundaries | rule | `resources/scope-rule.md` | Keep unrelated work outside the active change and flag permission increases. |
+| Claude repository restructuring | skill | `/avdhesh:claude-restructure` | Find duplicated, outdated or inconsistent instructions and docs and propose a cleaner structure. |
+| Claude workspace setup | skill | `/avdhesh:claude-setup` | Set up Claude Code in a project: shared WORKSPACE.md, personal git-ignored CLAUDE.md and CLAUDE.example.md, using repository intelligence. |
+| Evidence review | skill | `/avdhesh:review` | Compare a change against its acceptance criteria and identify untested behavior. |
+| Library search | skill | `/avdhesh:find` | Find and compare options from the library in Claude Code. |
+| Parallel orchestration | skill | `/avdhesh:orchestrate` | Plan substantial work as parallel Haiku subagents, with automatic failure recovery and a validation step. |
+| Release scope | skill | `/avdhesh:scope` | Separate required work from later ideas and suggest a version change. |
+| Repository documentation | skill | `/avdhesh:repo-docs` | Generate or update only the project documents a repository needs, at Level 1, 2 or 3. |
+| Repository intelligence | skill | `/avdhesh:repo-intel` | Understand a repository end to end: map it, inventory its tools, plan its docs and Claude setup, and propose a cleaner layout. |
+| Requirements brief | skill | `/avdhesh:brief` | Turn an idea into a short brief with exclusions and observable acceptance checks. |
+| Tool and MCP discovery | skill | `/avdhesh:tools` | Inventory a project's CLIs, MCP servers and cloud, check install and sign-in, and suggest missing tools. |
+| Release brief template | template | `resources/release-brief.md` | Capture one release goal with checks, exclusions and rollback notes. |
+| Small change workflow | workflow | `resources/change-workflow.md` | Take one change from a failing example to a verified diff and handoff. |
+
+</details>
+
+<details><summary><strong>Upstream references</strong> (38 links)</summary>
+
+| Name | Type | What it does | Link |
+| --- | --- | --- | --- |
+| Context7 | mcp | Look up library documentation and API examples for a selected version. | [https://github.com/upstash/context7](https://github.com/upstash/context7) |
+| GitHub MCP Server | mcp | Read repository files, issues and pull requests through GitHub tools. | [https://github.com/github/github-mcp-server](https://github.com/github/github-mcp-server) |
+| Playwright MCP | mcp | Inspect and exercise browser flows through a browser automation server. | [https://github.com/microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) |
+| Claude-Mem | memory | Recover working context across sessions with persistent memory. | [https://github.com/thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) |
+| TencentDB Agent Memory | memory | Team-level memory hub that turns conversations, docs and code into reusable memory for AI agents. | [https://github.com/TencentCloud/TencentDB-Agent-Memory](https://github.com/TencentCloud/TencentDB-Agent-Memory) |
+| agentmemory | memory | Local-first persistent memory for AI coding agents, installable as a Claude Code plugin. | [https://github.com/rohitg00/agentmemory](https://github.com/rohitg00/agentmemory) |
+| Code Review (official plugin) | plugin | Official Anthropic plugin that runs parallel agents to review changes and report issues in the terminal or on the pull request. | [https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review) |
+| Context Mode | plugin | Local plugin that keeps tool output out of the context window using a sandbox and SQLite full-text search. | [https://github.com/mksglu/context-mode](https://github.com/mksglu/context-mode) |
+| Everything Claude Code | plugin | Explore specialist agents, development skills and engineering conventions. | [https://github.com/affaan-m/ECC](https://github.com/affaan-m/ECC) |
+| Matt Pocock Skills | plugin | Select individual engineering practices for discovery, planning, coding and review. | [https://github.com/mattpocock/skills](https://github.com/mattpocock/skills) |
+| Ponytail | plugin | Plugin that steers the agent toward the simplest solution and the least code. | [https://github.com/DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
+| Superpowers | plugin | Agentic skills framework and software development methodology for coding agents. | [https://github.com/obra/superpowers](https://github.com/obra/superpowers) |
+| Awesome DESIGN.md | reference-material | Collection of DESIGN.md files describing popular design systems so coding agents can generate a matching UI. | [https://github.com/VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) |
+| Awesome Harness Engineering | reference-material | Curated list of agent harness engineering frameworks, libraries, tools and resources. | [https://github.com/yenanjing/awesome-harness-engineering](https://github.com/yenanjing/awesome-harness-engineering) |
+| React Bits | reference-material | Open-source library of animated, interactive React and Next.js components. | [https://github.com/DavidHDev/react-bits](https://github.com/DavidHDev/react-bits) |
+| Architecture review | skill | Find existing modules whose interfaces could be simplified. | [https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md) |
+| Brand Guidelines | skill | Applies a brand's colours and typography to artifacts; ships with Anthropic's brand as the example. | [https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md](https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md) |
+| Code review | skill | Check a diff for coding standards and fidelity to the original request. | [https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md) |
+| Diagnosing bugs | skill | Reproduce a bug, narrow down its cause and verify a fix with a regression test. | [https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md) |
+| Diagram Design | skill | Diagram skill for coding agents that renders many diagram types as self-contained HTML and SVG. | [https://github.com/cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) |
+| Find Skills | skill | Helps discover and install agent skills by searching with the Skills CLI. | [https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md](https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md) |
+| Frontend Design | skill | Guidance for distinctive, intentional visual design when building or reshaping UI. | [https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) |
+| Grill me | skill | Stress-test an idea through probing questions before choosing a direction. | [https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) |
+| Grill with docs | skill | Clarify a design while documenting shared terminology and decisions. | [https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md) |
+| Impeccable | skill | Design vocabulary for coding agents: polish and critique UI and catch generic AI-looking output before it ships. | [https://github.com/pbakaus/impeccable/blob/main/.claude/skills/impeccable/SKILL.md](https://github.com/pbakaus/impeccable/blob/main/.claude/skills/impeccable/SKILL.md) |
+| PPTX | skill | Anthropic's skill for creating and editing PowerPoint presentations. | [https://github.com/anthropics/skills/blob/main/skills/pptx/SKILL.md](https://github.com/anthropics/skills/blob/main/skills/pptx/SKILL.md) |
+| Test-driven development | skill | Build a small behavior by starting with a failing test and refactoring after it passes. | [https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md) |
+| Thermo-Nuclear Code Quality Review | skill | Very strict code-quality review skill adapted from the Cursor team's thermo-nuclear review. | [https://github.com/DoubleR2000/thermo-nuclear-code-quality-review](https://github.com/DoubleR2000/thermo-nuclear-code-quality-review) |
+| Wayfinder | skill | Explore large initiatives across sessions through linked decision tickets. | [https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md) |
+| Agent Browser | tool | Browser automation CLI for AI agents. | [https://github.com/vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) |
+| Browser Use | tool | Lets AI agents control a real browser to navigate and act on websites. | [https://github.com/browser-use/browser-use](https://github.com/browser-use/browser-use) |
+| Graphify | tool | Map codebase relationships and explore dependencies with a knowledge graph. | [https://github.com/Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) |
+| Headroom | tool | Compresses tool outputs, logs, files and retrieved chunks before they reach the model, as a library, proxy or MCP server. | [https://github.com/headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) |
+| OpenCode | tool | Open-source terminal coding agent. | [https://github.com/anomalyco/opencode](https://github.com/anomalyco/opencode) |
+| Strix | tool | Open-source AI penetration testing agents that find and help fix application vulnerabilities. | [https://github.com/usestrix/strix](https://github.com/usestrix/strix) |
+| AI Job Search | workflow | Job search framework on Claude Code that evaluates postings, tailors CVs, writes cover letters and preps interviews. | [https://github.com/ai-job-search-dev/ai-job-search](https://github.com/ai-job-search-dev/ai-job-search) |
+| Get Shit Done (GSD) | workflow | Meta-prompting, context engineering and spec-driven development system for Claude Code. | [https://github.com/open-gsd/gsd-core](https://github.com/open-gsd/gsd-core) |
+| GitHub Spec Kit | workflow | Develop a feature through specification, planning, tasks and implementation. | [https://github.com/github/spec-kit](https://github.com/github/spec-kit) |
+
+</details>
+<!-- library-index:end -->
 
 ## Architecture
 
@@ -196,6 +275,22 @@ python3 toolkit remove <id>    # unregister a personal entry (source file is kep
 ```
 
 Try the bundled example with `python3 toolkit add examples/component.json`. It writes to `personal.json`.
+
+## Self-evolving tips
+
+The avdhesh plugin includes read-only tip hooks (SessionStart and PostToolUse on Write or Edit) that run `plugins/avdhesh/hooks/evolve-check.sh`. It is shell only. It uses no model and no tokens.
+
+The hook compares your project with a saved snapshot. It looks for new tool signals, new skills or agents, and instruction drift. For example, it finds `cdk.json` for AWS, `*.tf` for Terraform or `databricks.yml` for Databricks.
+
+It shows one tip at a time, for example: "You started using AWS (found cdk.json). Run /avdhesh:repo-intel to update tools, docs and WORKSPACE.md?" It also checks when a tool file is written during a session.
+
+The hook never changes anything by itself. You can answer:
+
+- **Yes** to run the update now.
+- **Later** to be asked again.
+- **Never** to dismiss that tip.
+
+Every approved update is recorded in `docs/workbench-log.md`, with what changed and why it helps. Snapshots live per user under `~/.claude/avdhesh-workbench/`.
 
 ## Development
 

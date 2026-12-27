@@ -204,6 +204,69 @@ def render(rows):
     replace(ROOT / "Library.html", page)
 
 
+INDEX_START = "<!-- library-index:start -->"
+INDEX_END = "<!-- library-index:end -->"
+
+
+def cell(text):
+    return " ".join(str(text).split()).replace("|", "\\|")
+
+
+def index_block(entries):
+    def order(e):
+        return (e["kind"], e["name"], e["id"])
+
+    native = sorted((e for e in entries if e["access"] == "included"), key=order)
+    upstream = sorted((e for e in entries if e["access"] == "reference"), key=order)
+    out = [
+        f"<details open><summary><strong>Workspace native</strong> ({len(native)} included)</summary>",
+        "",
+        "| Name | Type | Use | What it does |",
+        "| --- | --- | --- | --- |",
+    ]
+    for e in native:
+        use = e.get("command") or e["source"]
+        out.append(
+            f"| {cell(e['name'])} | {cell(e['kind'])} | `{cell(use)}` | {cell(e['summary'])} |"
+        )
+    out += [
+        "",
+        "</details>",
+        "",
+        f"<details><summary><strong>Upstream references</strong> ({len(upstream)} links)</summary>",
+        "",
+        "| Name | Type | What it does | Link |",
+        "| --- | --- | --- | --- |",
+    ]
+    for e in upstream:
+        url = cell(e["source"])
+        out.append(
+            f"| {cell(e['name'])} | {cell(e['kind'])} | {cell(e['summary'])} | [{url}]({url}) |"
+        )
+    out += ["", "</details>"]
+    return "\n".join(out)
+
+
+def update_readme(entries, path=ROOT / "README.md"):
+    text = path.read_text(encoding="utf-8")
+    start = text.find(INDEX_START)
+    end = text.find(INDEX_END)
+    if start < 0 or end < 0 or end < start:
+        print("README index markers not found. README left unchanged.")
+        return False
+    new = (
+        text[:start]
+        + INDEX_START
+        + "\n"
+        + index_block(entries)
+        + "\n"
+        + text[end:]
+    )
+    if new != text:
+        replace(path, new)
+    return True
+
+
 def words(s):
     return set(re.findall(r"[a-z0-9]+", s.lower())) - STOP
 
@@ -284,6 +347,7 @@ def main():
     if op == "build":
         render(visible)
         print("Refreshed Library.html with", len(visible), "visible records.")
+        update_readme(read(BASE)["entries"])
     elif op in ("doctor", "check"):
         print(f"Catalog OK | v{VERSION} | {len(rows)} records | {len(visible)} visible")
         if op == "doctor":
