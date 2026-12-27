@@ -209,7 +209,7 @@ python3 toolkit doctor                        # Claude CLI and manifest checks (
 - CI (`.github/workflows/checks.yml`) runs `check`, `build` and the unit tests.
 - `toolkit doctor` is not run in CI.
 - Edit `web/index.html` to change the page, never `Library.html`.
-- Maintainer rules: [`CLAUDE.md`](CLAUDE.md). Behaviour checks: [`docs/behavior.md`](docs/behavior.md). Verification notes: [`docs/verification.md`](docs/verification.md). Recovery steps: [`docs/maintenance.md`](docs/maintenance.md).
+- Maintainer rules: [`WORKSPACE.md`](WORKSPACE.md). Behaviour checks: [`docs/behavior.md`](docs/behavior.md). Verification notes: [`docs/verification.md`](docs/verification.md). Recovery steps: [`docs/maintenance.md`](docs/maintenance.md).
 - Release history: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Privacy and status

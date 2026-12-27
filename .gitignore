@@ -10,3 +10,5 @@ __pycache__/
 # Generated exports can contain personal records.
 Library.html
 plugins/avdhesh/library/personal.json
+# Personal Claude instructions (not shared).
+/CLAUDE.md
