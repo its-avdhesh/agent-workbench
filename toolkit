@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Avdhesh Workbench. Standard-library-only catalog commands."""
+"""Agent Workbench. Standard-library-only catalog commands."""
 
 import argparse
 import html
@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
-PLUGIN = ROOT / "plugins/avdhesh"
+PLUGIN = ROOT / "plugins/workbench"
 PERSONAL = PLUGIN / "library/personal.json"
 BASE = PLUGIN / "library/catalog.json"
 VERSION = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text())["version"]
@@ -143,7 +143,7 @@ def validate(d, personal):
     source = d["source"]
     check(source == source.strip() and "\\" not in source, "Invalid source: " + key)
     if d["access"] == "included":
-        # Relative to plugins/avdhesh; "../<plugin>/..." reaches the workbench's other plugins.
+        # Relative to plugins/workbench; "../<plugin>/..." reaches the workbench's other plugins.
         p = (PLUGIN / source).resolve()
         check(
             not Path(source).is_absolute()

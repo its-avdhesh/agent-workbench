@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "plugins/avdhesh/hooks/evolve-check.sh"
+SCRIPT = ROOT / "plugins/workbench/hooks/evolve-check.sh"
 
 
 class EvolveCheckTests(unittest.TestCase):
@@ -23,7 +23,7 @@ class EvolveCheckTests(unittest.TestCase):
     def run_script(self, *args, project=None):
         env = dict(os.environ)
         env["CLAUDE_PROJECT_DIR"] = str(project or self.project)
-        env["AVDHESH_STATE_DIR"] = str(self.state)
+        env["WORKBENCH_STATE_DIR"] = str(self.state)
         env.pop("CLAUDE_HOOK_EVENT", None)
         result = subprocess.run(
             ["sh", str(SCRIPT), *args],

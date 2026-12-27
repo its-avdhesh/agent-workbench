@@ -18,10 +18,10 @@
         "choose",
         "capabilities"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "skills/find/SKILL.md",
-      "command": "/avdhesh:find"
+      "command": "/workbench:find"
     },
     {
       "id": "brief",
@@ -48,10 +48,10 @@
         "define",
         "features"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "skills/brief/SKILL.md",
-      "command": "/avdhesh:brief"
+      "command": "/workbench:brief"
     },
     {
       "id": "scope",
@@ -77,10 +77,10 @@
         "split",
         "defer"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "skills/scope/SKILL.md",
-      "command": "/avdhesh:scope"
+      "command": "/workbench:scope"
     },
     {
       "id": "review",
@@ -105,10 +105,10 @@
         "requirements",
         "diff"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "skills/review/SKILL.md",
-      "command": "/avdhesh:review"
+      "command": "/workbench:review"
     },
     {
       "id": "scope-auditor",
@@ -132,7 +132,7 @@
         "evidence",
         "files"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "agents/scope-auditor.md"
     },
@@ -156,7 +156,7 @@
         "decision",
         "rollback"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "resources/release-brief.md"
     },
@@ -179,7 +179,7 @@
         "instructions",
         "boundaries"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "resources/scope-rule.md"
     },
@@ -202,7 +202,7 @@
         "standards",
         "initialize"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "resources/project-instructions.md"
     },
@@ -227,7 +227,7 @@
         "verification",
         "implementation"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "resources/change-workflow.md"
     },
@@ -255,7 +255,7 @@
         "progress",
         "bar"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "../context-bar/README.md"
     },
@@ -1147,10 +1147,10 @@
         "recovery",
         "investigator"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "skills/orchestrate/SKILL.md",
-      "command": "/avdhesh:orchestrate"
+      "command": "/workbench:orchestrate"
     },
     {
       "id": "orchestration-rule",
@@ -1172,7 +1172,7 @@
         "workspace-md",
         "recovery"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "resources/orchestration.md"
     },
@@ -1196,7 +1196,7 @@
         "subagents",
         "agent"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "agents/investigator.md"
     },
@@ -1226,10 +1226,10 @@
         "inventory",
         "suggest"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "skills/tools/SKILL.md",
-      "command": "/avdhesh:tools"
+      "command": "/workbench:tools"
     },
     {
       "id": "repo-analyst",
@@ -1252,7 +1252,7 @@
         "agent",
         "documentation"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "agents/repo-analyst.md"
     },
@@ -1279,10 +1279,10 @@
         "repository",
         "levels"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "skills/repo-docs/SKILL.md",
-      "command": "/avdhesh:repo-docs"
+      "command": "/workbench:repo-docs"
     },
     {
       "id": "repo-intel",
@@ -1308,10 +1308,10 @@
         "restructure",
         "levels"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "skills/repo-intel/SKILL.md",
-      "command": "/avdhesh:repo-intel"
+      "command": "/workbench:repo-intel"
     },
     {
       "id": "claude-setup",
@@ -1335,10 +1335,10 @@
         "onboarding",
         "workspace-md"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "skills/claude-setup/SKILL.md",
-      "command": "/avdhesh:claude-setup"
+      "command": "/workbench:claude-setup"
     },
     {
       "id": "claude-restructure",
@@ -1360,10 +1360,10 @@
         "structure",
         "refactor"
       ],
-      "provider": "Avdhesh",
+      "provider": "Agent Workbench",
       "access": "included",
       "source": "skills/claude-restructure/SKILL.md",
-      "command": "/avdhesh:claude-restructure"
+      "command": "/workbench:claude-restructure"
     }
   ]
 }

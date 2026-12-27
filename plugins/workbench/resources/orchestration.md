@@ -21,11 +21,11 @@ Paste this section into a project CLAUDE.md to use it.
 
 1. A Haiku subagent that fails or is blocked stops and reports what failed and why. It does not guess.
 2. The orchestrator tells the user which subagent failed and why, in one short line.
-3. The orchestrator automatically runs the `avdhesh:investigator` agent on a stronger model. Default is Opus. The user may choose Fable. The investigator finds the root cause and writes a corrected brief: better scope, files, config, or a further split.
+3. The orchestrator automatically runs the `workbench:investigator` agent on a stronger model. Default is Opus. The user may choose Fable. The investigator finds the root cause and writes a corrected brief: better scope, files, config, or a further split.
 4. The orchestrator re-runs Haiku subagents with the corrected brief.
 5. If the retry fails again, stop and ask the user. Allow only one investigate-and-retry round per task.
 
-Note: a global hook that forces Haiku on subagents must exempt `avdhesh:investigator`, or the stronger model will not run.
+Note: a global hook that forces Haiku on subagents must exempt `workbench:investigator`, or the stronger model will not run.
 
 ## Orchestrator duties
 

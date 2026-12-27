@@ -10,8 +10,8 @@ $ARGUMENTS
 
 Get the repository map first.
 
-- If this skill was called from /avdhesh:repo-intel, reuse the map and tool inventory it passes in. If docs/tools.md exists, read it too. Do not re-scan the repository.
-- If run standalone, analyse the repository with the `avdhesh:repo-analyst` agent first. Work from its map and from the files it points to.
+- If this skill was called from /workbench:repo-intel, reuse the map and tool inventory it passes in. If docs/tools.md exists, read it too. Do not re-scan the repository.
+- If run standalone, analyse the repository with the `workbench:repo-analyst` agent first. Work from its map and from the files it points to.
 
 Find unnecessary complexity, structural inconsistencies, and scattered or duplicated docs. Find outdated or contradictory instructions by comparing WORKSPACE.md and CLAUDE.md claims to the actual files and commands. Check each command against the real scripts or config.
 

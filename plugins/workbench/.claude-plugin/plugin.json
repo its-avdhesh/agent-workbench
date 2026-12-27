@@ -1,0 +1,6 @@
+{
+  "name": "workbench",
+  "version": "0.1.0",
+  "description": "Agent Workbench for Claude Code: find capabilities, understand repositories, inventory tools, set up Claude and orchestrate agents.",
+  "author": {"name": "Avdhesh Bhadoriya"}
+}

@@ -6,7 +6,7 @@ argument-hint: "[platform or task, e.g. databricks, azure, frontend]"
 ---
 Check the tools this work needs: $ARGUMENTS
 
-This runs standalone, or as the tool step of /avdhesh:repo-intel. If repo-intel passes a repo map, use it and skip re-scanning the project.
+This runs standalone, or as the tool step of /workbench:repo-intel. If repo-intel passes a repo map, use it and skip re-scanning the project.
 
 Follow ${CLAUDE_PLUGIN_ROOT}/resources/tool-discovery.md.
 

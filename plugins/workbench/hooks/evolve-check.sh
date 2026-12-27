@@ -1,5 +1,5 @@
 #!/bin/sh
-# Avdhesh Workbench evolve check. Shell only, no model, never changes the project.
+# Agent Workbench evolve check. Shell only, no model, never changes the project.
 #
 #   evolve-check.sh check [SessionStart|PostToolUse] [--quiet-if-same]
 #   evolve-check.sh snapshot
@@ -80,7 +80,7 @@ add_tip() {
 }
 
 emit() {
-  msg="Avdhesh Workbench tip — show this to the user in one line at the start of your reply: Your project changed: $TEXT. Run /avdhesh:repo-intel to update tools, docs and WORKSPACE.md? Options: yes / later / never. If the user says never, run: sh '$SELF' dismiss $IDS. If yes, run /avdhesh:repo-intel; after its approved changes are applied, run: sh '$SELF' snapshot."
+  msg="Agent Workbench tip — show this to the user in one line at the start of your reply: Your project changed: $TEXT. Run /workbench:repo-intel to update tools, docs and WORKSPACE.md? Options: yes / later / never. If the user says never, run: sh '$SELF' dismiss $IDS. If yes, run /workbench:repo-intel; after its approved changes are applied, run: sh '$SELF' snapshot."
   esc=$(printf '%s' "$msg" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr '\t\r\n' '   ')
   printf '{"hookSpecificOutput":{"hookEventName":"%s","additionalContext":"%s"}}\n' "$EVENT" "$esc"
 }
@@ -183,7 +183,7 @@ main() {
   SELF="$self_dir/$(basename "$0")"
 
   PROJECT="${CLAUDE_PROJECT_DIR:-$(pwd)}"
-  BASE="${AVDHESH_STATE_DIR:-${HOME:-/tmp}/.claude/avdhesh-workbench}"
+  BASE="${WORKBENCH_STATE_DIR:-${HOME:-/tmp}/.claude/agent-workbench}"
   STATE="$BASE/$(printf '%s' "$PROJECT" | sed 's#/#_#g')"
   mkdir -p "$STATE" 2>/dev/null || return 0
   SNAP="$STATE/snapshot"

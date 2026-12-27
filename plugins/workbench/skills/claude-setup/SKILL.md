@@ -12,8 +12,8 @@ Detect existing configuration first. Check for CLAUDE.md, WORKSPACE.md and CLAUD
 
 Get the repository map.
 
-- If this skill was called from /avdhesh:repo-intel, reuse the map and tool inventory it passes in. If docs/tools.md exists, read it too. Do not re-scan the repository.
-- If run standalone, run the `avdhesh:repo-analyst` agent first for a read-only map.
+- If this skill was called from /workbench:repo-intel, reuse the map and tool inventory it passes in. If docs/tools.md exists, read it too. Do not re-scan the repository.
+- If run standalone, run the `workbench:repo-analyst` agent first for a read-only map.
 
 Identify the project purpose, build and test commands, key paths and conventions from the files, not from guesses.
 

@@ -17,7 +17,7 @@ class LibraryTests(unittest.TestCase):
         shutil.copytree(
             ROOT, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__")
         )
-        self.personal = self.root / "plugins/avdhesh/library/personal.json"
+        self.personal = self.root / "plugins/workbench/library/personal.json"
         self.personal.write_text('{"entries":[],"hidden":[]}')
         self.extra = self.root / "examples/component.json"
 
@@ -36,7 +36,7 @@ class LibraryTests(unittest.TestCase):
         included = json.loads(self.cli("list", "--access", "included", "--json"))
         loaded = {row["command"] for row in included if row.get("command")}
         self.assertEqual(
-            loaded, {"/avdhesh:" + s for s in [
+            loaded, {"/workbench:" + s for s in [
                 "brief", "find", "review", "scope", "orchestrate", "tools",
                 "repo-docs", "repo-intel", "claude-setup", "claude-restructure",
             ]}
@@ -46,21 +46,21 @@ class LibraryTests(unittest.TestCase):
     def test_marketplace(self):
         market = json.loads((self.root / ".claude-plugin/marketplace.json").read_text())
         names = {p["name"]: p["source"] for p in market["plugins"]}
-        self.assertEqual(set(names), {"avdhesh", "context-bar"})
+        self.assertEqual(set(names), {"workbench", "context-bar"})
         for source in names.values():
             self.assertTrue((self.root / source / ".claude-plugin/plugin.json").is_file())
         bar = self.root / names["context-bar"]
         hooks = json.loads((bar / "hooks/hooks.json").read_text())
         for module in hooks["modules"]:
             self.assertTrue((bar / "hooks" / module).resolve().is_file())
-        # The avdhesh plugin ships only the read-only evolve-check tip hook; the bar stays opt-in.
-        avd_hooks_file = self.root / "plugins/avdhesh/hooks/hooks.json"
-        self.assertTrue(avd_hooks_file.is_file())
-        avd_hooks = json.loads(avd_hooks_file.read_text())["hooks"]
-        self.assertLessEqual(set(avd_hooks), {"SessionStart", "PostToolUse"})
+        # The workbench plugin ships only the read-only evolve-check tip hook; the bar stays opt-in.
+        wb_hooks_file = self.root / "plugins/workbench/hooks/hooks.json"
+        self.assertTrue(wb_hooks_file.is_file())
+        wb_hooks = json.loads(wb_hooks_file.read_text())["hooks"]
+        self.assertLessEqual(set(wb_hooks), {"SessionStart", "PostToolUse"})
         commands = [
             hook["command"]
-            for entries in avd_hooks.values()
+            for entries in wb_hooks.values()
             for entry in entries
             for hook in entry["hooks"]
         ]
@@ -75,9 +75,9 @@ class LibraryTests(unittest.TestCase):
         # The catalog lists it as an included plugin pointing at its README.
         entry = json.loads(self.cli("show", "context-bar"))
         self.assertEqual((entry["kind"], entry["access"]), ("plugin", "included"))
-        self.assertTrue((self.root / "plugins/avdhesh" / entry["source"]).resolve().is_file())
+        self.assertTrue((self.root / "plugins/workbench" / entry["source"]).resolve().is_file())
         # An included path may reach other workbench plugins, never outside plugins/.
-        catalog = self.root / "plugins/avdhesh/library/catalog.json"
+        catalog = self.root / "plugins/workbench/library/catalog.json"
         data = json.loads(catalog.read_text())
         for row in data["entries"]:
             if row["id"] == "context-bar":
@@ -186,7 +186,7 @@ class LibraryTests(unittest.TestCase):
         module = importlib.util.module_from_spec(spec)
         loader.exec_module(module)
 
-        entries = json.loads((ROOT / "plugins/avdhesh/library/catalog.json").read_text())[
+        entries = json.loads((ROOT / "plugins/workbench/library/catalog.json").read_text())[
             "entries"
         ]
         included = sum(1 for e in entries if e["access"] == "included")

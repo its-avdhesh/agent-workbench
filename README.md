@@ -1,34 +1,215 @@
-# Avdhesh Workbench
+# Agent Workbench
 
-**v0.1.0, private preview.** An offline library for finding Claude Code capabilities (skills, agents, plugins, tools, templates and references) for a task, then choosing what to use.
+An engineering workspace for Claude Code that understands your project, picks the right tools and runs agents for you.
 
-![Library home page](docs/images/workspace-home.png)
+**v0.1.0, private preview.**
 
-*The offline `Library.html` home page (generated from `web/index.html`).*
+![Agent Workbench home page](docs/images/workbench-home.png)
+
+*The Workbench home page. It runs offline as `Library.html`.*
 
 ## Contents
 
-- [What it is](#what-it-is)
-- [Library index](#library-index)
-- [Architecture](#architecture)
+- [Why Agent Workbench](#why-agent-workbench)
+- [How it fits](#how-it-fits)
+- [How it works](#how-it-works)
+- [Repository intelligence](#repository-intelligence)
+- [Agents that recover](#agents-that-recover)
+- [It evolves with your project](#it-evolves-with-your-project)
 - [The library page](#the-library-page)
+- [Get started](#get-started)
+- [Set up your rules](#set-up-your-rules)
+- [Library index](#library-index)
 - [Components](#components)
-- [How to use it](#how-to-use-it)
+- [Architecture](#architecture)
 - [Adding your own entries](#adding-your-own-entries)
-- [Self-evolving tips](#self-evolving-tips)
 - [Development](#development)
 - [Privacy and status](#privacy-and-status)
 
-## What it is
+## Why Agent Workbench
 
-The workbench helps you answer questions such as:
+- **Less to remember.** Run one command, `/workbench:repo-intel`. It maps your project and proposes the setup. You do not track what needs updating.
+- **Project-aware.** It reads your code, docs and Claude setup before it suggests anything.
+- **Tool-aware, with approval.** It finds the CLIs, MCP servers and cloud tools your project uses. Each tool is installed only after you approve it.
+- **Plan first, then run in parallel.** Big tasks get a plan and a split into parallel Haiku agents. If an agent fails, a stronger model finds the cause and retries once.
+- **Evolves with you.** When you adopt new technology, such as AWS, it offers one tip. You decide if anything changes.
+- **Offline library.** Browse and compare skills, agents and tools. Searching never installs or runs anything.
 
-- What can I use to understand this unfamiliar repository?
-- Which of my tools can review a release without changing files?
+## How it fits
 
-It recommends options and compares their limits. It **installs nothing and runs nothing**. Browsing and searching never change your setup.
+Agent Workbench lives inside your coding environment, Claude Code. Your project lives inside the workbench. That lets it read the project, keep its documents in step and suggest the right tools.
 
-The levels L1 to L8 describe where a capability is often useful. They are hints, not a required sequence. Any component can be used at any stage.
+```mermaid
+flowchart TB
+  subgraph ENV["Your coding environment (Claude Code)"]
+    subgraph WB["Agent Workbench"]
+      SK["Skills: find, repo-intel, orchestrate"]
+      AG["Agents: investigator, repo-analyst"]
+      LIB["Library page and terminal search"]
+      TIP["Tip hook: checks for project changes"]
+      subgraph PRJ["Your project"]
+        CODE["Code"]
+        WS["WORKSPACE.md: shared rules"]
+        CM["CLAUDE.md: personal rules"]
+        DOCS["docs/: project documents"]
+      end
+    end
+  end
+  SK --> PRJ
+  AG --> PRJ
+  LIB --> PRJ
+  TIP -.-> PRJ
+```
+
+## How it works
+
+Every task follows the same path. Each step checks the one before it. Only the capabilities your project needs are switched on.
+
+```mermaid
+flowchart LR
+  U["Understand"] --> P["Plan"] --> D["Decompose"] --> DS["Design"] --> C["Connect"] --> E["Execute"] --> V["Validate"] --> DOC["Document"]
+  DOC -.->|"project changes"| U
+```
+
+## Repository intelligence
+
+`/workbench:repo-intel` runs one full pass over a repository. It changes nothing until you approve the proposal.
+
+```mermaid
+flowchart TD
+  A["Map: repo-analyst agent, read only"] --> B["Level: pick 1, 2 or 3"]
+  B --> C["Tool inventory: suggest, install only after approval"]
+  C --> D["Docs and folders plan"]
+  D --> E["Claude setup: WORKSPACE.md and personal CLAUDE.md"]
+  E --> F["Restructure proposal"]
+  F --> G["One report"]
+  G --> H{"Your approval"}
+  H -->|"approved"| I["Apply and log to docs/workbench-log.md"]
+  H -->|"not approved"| J["Nothing changes"]
+```
+
+## Agents that recover
+
+The orchestrator splits big work into Haiku subagents and runs them in parallel. When one fails, it does not guess. It asks a stronger model to find the cause.
+
+```mermaid
+sequenceDiagram
+  participant O as Orchestrator
+  participant H as Haiku subagent
+  participant U as User
+  participant I as Investigator on Opus
+  O->>H: Run brief
+  H-->>O: Failed or blocked
+  O->>U: Which subagent failed and why
+  O->>I: Find the root cause
+  I-->>O: Corrected brief
+  O->>H: Retry once with corrected brief
+  alt Retry succeeds
+    H-->>O: Result
+  else Retry fails
+    O->>U: Ask what to do next
+  end
+```
+
+## It evolves with your project
+
+When you start using something new, the workbench notices. For example, it finds `cdk.json` for AWS or `*.tf` for Terraform. It then shows one tip:
+
+> You started using AWS. Run `/workbench:repo-intel` to update tools, docs and WORKSPACE.md?
+
+```mermaid
+flowchart TD
+  A["Session starts or a file is written"] --> B["Compare with saved snapshot"]
+  B --> C{"Change found?"}
+  C -->|"no"| D["Stay quiet"]
+  C -->|"yes"| E["Show one tip"]
+  E --> F{"Your answer"}
+  F -->|"yes"| G["Run repo-intel"]
+  F -->|"later"| H["Ask again later"]
+  F -->|"never"| I["Dismiss this tip"]
+  G --> J["Save snapshot and log entry"]
+```
+
+The tip hook is shell only. It uses no model and no tokens. It never edits your files. Every approved update is recorded in `docs/workbench-log.md`, with what changed and why it helps.
+
+## The library page
+
+`Library.html` is one offline file. It needs no server or account.
+
+![Level L1 page](docs/images/workbench-level-l1.png)
+
+*Level L1: one tile per component type.*
+
+![Setup Overview](docs/images/workbench-setup.png)
+
+*Setup Overview: the L1 to L8 project lifecycle as a view-only canvas.*
+
+![CI/CD view](docs/images/workbench-cicd.png)
+
+*CI/CD view in the library.*
+
+The page uses hash routes:
+
+| Route | Shows |
+|---|---|
+| `#/` | Home: search box, Quick start and the stage cards |
+| `#/library` | All levels |
+| `#/library/L1` to `#/library/L8`, `#/library/U` | One level page with a tile per component type |
+| `#/type-guide` | What each component type means and the source labels |
+| `#/setup` | Setup Overview: a view-only L1 to L8 lifecycle canvas |
+| `#/search`, `#/saved` | Search results and your saved shortlist |
+| `#/quick-start` | Where the workbench fits in a project |
+
+Level pages show placeholders for component types that are not filled in yet.
+
+## Get started
+
+Install from the full workbench folder. Clone it first if needed: `git clone https://github.com/its-avdhesh/agent-workbench`.
+
+```sh
+sh scripts/install.sh
+```
+
+This checks the catalog and manifests, registers the local marketplace `agent-workbench` at user scope and installs the `workbench` plugin. Start a new Claude Code session afterwards. You need Python 3.9+ and Claude Code. There are no pip packages.
+
+To try it for one session only:
+
+```sh
+claude --plugin-dir ./plugins/workbench
+```
+
+Then, inside Claude Code, start with:
+
+```text
+/workbench:repo-intel
+/workbench:find I need to review a change against the agreed release scope.
+```
+
+Search the library from the terminal:
+
+```sh
+python3 toolkit find "scope creep"
+python3 toolkit list --stage L4 --access included
+python3 toolkit show graphify
+python3 toolkit --help
+```
+
+**Upgrading from the old name?** Remove the old install with `claude plugin uninstall avdhesh@avdhesh-workbench`, then run `sh scripts/install.sh` again.
+
+## Set up your rules
+
+Your project has two rule files:
+
+- **`WORKSPACE.md`** holds the shared rules. Everyone on the project gets them.
+- **`CLAUDE.md`** holds your personal rules. It is git-ignored. Its first line is `@WORKSPACE.md`, which loads the shared rules.
+
+To start, copy the example:
+
+```sh
+cp CLAUDE.example.md CLAUDE.md
+```
+
+Project rules override your global `~/.claude/CLAUDE.md` where they differ.
 
 ## Library index
 
@@ -46,16 +227,16 @@ Generated from the catalog by `python3 toolkit build`. Do not edit between the m
 | Context bar | plugin | `../context-bar/README.md` | Show a coloured row below the typing box with the model, context window usage, time, skills in context and subagent task progress. |
 | Orchestration standard | rule | `resources/orchestration.md` | Standard execution rules for a project WORKSPACE.md: decompose, parallelise, recover from failures, validate. |
 | Scope boundaries | rule | `resources/scope-rule.md` | Keep unrelated work outside the active change and flag permission increases. |
-| Claude repository restructuring | skill | `/avdhesh:claude-restructure` | Find duplicated, outdated or inconsistent instructions and docs and propose a cleaner structure. |
-| Claude workspace setup | skill | `/avdhesh:claude-setup` | Set up Claude Code in a project: shared WORKSPACE.md, personal git-ignored CLAUDE.md and CLAUDE.example.md, using repository intelligence. |
-| Evidence review | skill | `/avdhesh:review` | Compare a change against its acceptance criteria and identify untested behavior. |
-| Library search | skill | `/avdhesh:find` | Find and compare options from the library in Claude Code. |
-| Parallel orchestration | skill | `/avdhesh:orchestrate` | Plan substantial work as parallel Haiku subagents, with automatic failure recovery and a validation step. |
-| Release scope | skill | `/avdhesh:scope` | Separate required work from later ideas and suggest a version change. |
-| Repository documentation | skill | `/avdhesh:repo-docs` | Generate or update only the project documents a repository needs, at Level 1, 2 or 3. |
-| Repository intelligence | skill | `/avdhesh:repo-intel` | Understand a repository end to end: map it, inventory its tools, plan its docs and Claude setup, and propose a cleaner layout. |
-| Requirements brief | skill | `/avdhesh:brief` | Turn an idea into a short brief with exclusions and observable acceptance checks. |
-| Tool and MCP discovery | skill | `/avdhesh:tools` | Inventory a project's CLIs, MCP servers and cloud, check install and sign-in, and suggest missing tools. |
+| Claude repository restructuring | skill | `/workbench:claude-restructure` | Find duplicated, outdated or inconsistent instructions and docs and propose a cleaner structure. |
+| Claude workspace setup | skill | `/workbench:claude-setup` | Set up Claude Code in a project: shared WORKSPACE.md, personal git-ignored CLAUDE.md and CLAUDE.example.md, using repository intelligence. |
+| Evidence review | skill | `/workbench:review` | Compare a change against its acceptance criteria and identify untested behavior. |
+| Library search | skill | `/workbench:find` | Find and compare options from the library in Claude Code. |
+| Parallel orchestration | skill | `/workbench:orchestrate` | Plan substantial work as parallel Haiku subagents, with automatic failure recovery and a validation step. |
+| Release scope | skill | `/workbench:scope` | Separate required work from later ideas and suggest a version change. |
+| Repository documentation | skill | `/workbench:repo-docs` | Generate or update only the project documents a repository needs, at Level 1, 2 or 3. |
+| Repository intelligence | skill | `/workbench:repo-intel` | Understand a repository end to end: map it, inventory its tools, plan its docs and Claude setup, and propose a cleaner layout. |
+| Requirements brief | skill | `/workbench:brief` | Turn an idea into a short brief with exclusions and observable acceptance checks. |
+| Tool and MCP discovery | skill | `/workbench:tools` | Inventory a project's CLIs, MCP servers and cloud, check install and sign-in, and suggest missing tools. |
 | Release brief template | template | `resources/release-brief.md` | Capture one release goal with checks, exclusions and rollback notes. |
 | Small change workflow | workflow | `resources/change-workflow.md` | Take one change from a failing example to a verified diff and handoff. |
 
@@ -107,46 +288,6 @@ Generated from the catalog by `python3 toolkit build`. Do not edit between the m
 </details>
 <!-- library-index:end -->
 
-## Architecture
-
-The catalog is the single source of truth. The toolkit and the page both read it.
-
-```text
-plugins/avdhesh/library/catalog.json   Catalog of 57 records (19 included, 38 references)
-plugins/avdhesh/library/personal.json  Your entries and hidden IDs (git-ignored)
-        |
-        +--> toolkit (Python standard library CLI)  -->  terminal search, list, add, hide
-        |
-        +--> web/index.html template --(toolkit build)--> Library.html (offline page, git-ignored)
-```
-
-Plugins and skills sit beside the catalog:
-
-```text
-plugins/avdhesh/        Claude Code plugin: skills, agents, resources
-plugins/context-bar/    Optional status band (hooks only)
-.claude-plugin/         Local marketplace "avdhesh-workbench"
-```
-
-## The library page
-
-`Library.html` is one offline file with no server or account needed. It uses hash routes:
-
-| Route | Shows |
-|---|---|
-| `#/` | Home: search box, Quick start and the stage cards |
-| `#/library` | All levels |
-| `#/library/L1` to `#/library/L8`, `#/library/U` | One level page with a tile per component type |
-| `#/type-guide` | What each component type means and the source labels |
-| `#/setup` | Setup Overview: a view-only L1 to L8 lifecycle canvas |
-| `#/search`, `#/saved` | Search results and your saved shortlist |
-| `#/quick-start` | Where the workspace fits in a project |
-
-Level pages show placeholders for component types that are not filled in yet. The page is still being designed, so this list may change.
-
-![L1 level page](docs/images/workspace-level-l1.png)
-
-*The L1 level page, one tile per component type.*
 
 ## Components
 
@@ -160,20 +301,20 @@ Each record has a type (skill, agent, plugin, tool, MCP server, workflow, and so
 | Reference | A link to an external project, not bundled (38 records) |
 | Personal | An entry you added (stored in `personal.json`) |
 
-### Plugin skills (`avdhesh`)
+### Plugin skills (`workbench`)
 
 | Skill | What it does |
 |---|---|
-| `/avdhesh:find` | Compare relevant library options for a task, stage, type or provider |
-| `/avdhesh:brief` | Turn an idea into a short requirements brief in chat |
-| `/avdhesh:scope` | Separate required changes from optional ideas |
-| `/avdhesh:review` | Review supplied evidence against agreed requirements |
-| `/avdhesh:orchestrate` | Plan substantial work as parallel Haiku subagents, with failure recovery and validation |
-| `/avdhesh:repo-intel` | Understand a repository end to end: map, tool inventory, docs, Claude setup and a restructure proposal |
-| `/avdhesh:tools` | Inventory CLIs, MCP servers and cloud, check sign-in, suggest missing tools and install only the ones you approve |
-| `/avdhesh:repo-docs` | Create only the documents a repository needs (Level 1, 2 or 3) |
-| `/avdhesh:claude-setup` | Set up Claude Code: shared `WORKSPACE.md`, personal git-ignored `CLAUDE.md`, `CLAUDE.example.md` |
-| `/avdhesh:claude-restructure` | Propose cleanup of repository structure and Claude instructions |
+| `/workbench:find` | Compare relevant library options for a task, stage, type or provider |
+| `/workbench:brief` | Turn an idea into a short requirements brief in chat |
+| `/workbench:scope` | Separate required changes from optional ideas |
+| `/workbench:review` | Review supplied evidence against agreed requirements |
+| `/workbench:orchestrate` | Plan substantial work as parallel Haiku subagents, with failure recovery and validation |
+| `/workbench:repo-intel` | Understand a repository end to end: map, tool inventory, docs, Claude setup and a restructure proposal |
+| `/workbench:tools` | Inventory CLIs, MCP servers and cloud, check sign-in, suggest missing tools and install only the ones you approve |
+| `/workbench:repo-docs` | Create only the documents a repository needs (Level 1, 2 or 3) |
+| `/workbench:claude-setup` | Set up Claude Code: shared `WORKSPACE.md`, personal git-ignored `CLAUDE.md`, `CLAUDE.example.md` |
+| `/workbench:claude-restructure` | Propose cleanup of repository structure and Claude instructions |
 
 Skills run only when you invoke them. Their instructions guide the model; they are not a security boundary. Set tool permissions in Claude Code itself.
 
@@ -181,13 +322,13 @@ Skills run only when you invoke them. Their instructions guide the model; they a
 
 | Agent | Tools | Purpose |
 |---|---|---|
-| `avdhesh:scope-auditor` | Read, Glob, Grep | Read-only second check of release criteria against project files |
-| `avdhesh:repo-analyst` | Read, Glob, Grep | Read-only repository map with tool signals and a recommended documentation level |
-| `avdhesh:investigator` | Read, Glob, Grep, Bash | Runs on Opus when a Haiku subagent fails. Finds the cause and returns a corrected brief. Edits no files |
+| `workbench:scope-auditor` | Read, Glob, Grep | Read-only second check of release criteria against project files |
+| `workbench:repo-analyst` | Read, Glob, Grep | Read-only repository map with tool signals and a recommended documentation level |
+| `workbench:investigator` | Read, Glob, Grep, Bash | Runs on Opus when a Haiku subagent fails. Finds the cause and returns a corrected brief. Edits no files |
 
 ### Resources
 
-Markdown templates and standards in `plugins/avdhesh/resources/`. They are read by the skills and are not executable.
+Markdown templates and standards in `plugins/workbench/resources/`. They are read by the skills and are not executable.
 
 | Resource | Purpose |
 |---|---|
@@ -195,7 +336,7 @@ Markdown templates and standards in `plugins/avdhesh/resources/`. They are read 
 | `project-instructions.md` | Project instruction template |
 | `scope-rule.md` | Scope boundaries |
 | `change-workflow.md` | Small-change checklist |
-| `orchestration.md` | Orchestration standard, also pasteable into a project `CLAUDE.md` |
+| `orchestration.md` | Orchestration standard, also pasteable into a project `WORKSPACE.md` |
 | `tool-discovery.md` | Tool and MCP discovery method |
 | `doc-levels.md` | Documentation levels 1 to 3 |
 
@@ -203,55 +344,33 @@ Markdown templates and standards in `plugins/avdhesh/resources/`. They are read 
 
 | Plugin | Location | Installed by `scripts/install.sh`? |
 |---|---|---|
-| `avdhesh` | `plugins/avdhesh` | Yes, at user scope |
+| `workbench` | `plugins/workbench` | Yes, at user scope |
 | `context-bar` | `plugins/context-bar` | No. Optional status band below the input. See its [README](plugins/context-bar/README.md) |
 
 ### MCP servers
 
 The workbench bundles **no MCP servers**. The catalog lists three external MCP projects as references only: Context7, GitHub MCP Server and Playwright MCP. Listing them does not install or activate them.
 
-## How to use it
+## Architecture
 
-### 1. Open the page
-
-Open `Library.html` in a browser. If you cloned the source, run `python3 toolkit build` first.
-
-### 2. Search from the terminal
-
-```sh
-python3 toolkit find "scope creep"
-python3 toolkit find "map dependencies" --limit 3
-python3 toolkit list --stage L4 --access included
-python3 toolkit list --kind mcp
-python3 toolkit show graphify
-python3 toolkit --help
-```
-
-Ranking uses English keywords from names, tags, providers and summaries. Short keywords work best.
-
-### 3. Try the plugin for one session
-
-Run this in a terminal with Claude Code on your PATH:
-
-```sh
-claude --plugin-dir ./plugins/avdhesh
-```
-
-Then, inside Claude Code:
+The catalog is the single source of truth. The toolkit and the page both read it.
 
 ```text
-/avdhesh:find I need to review a change against the agreed release scope.
+plugins/workbench/library/catalog.json   Catalog of 57 records (19 included, 38 references)
+plugins/workbench/library/personal.json  Your entries and hidden IDs (git-ignored)
+        |
+        +--> toolkit (Python standard library CLI)  -->  terminal search, list, add, hide
+        |
+        +--> web/index.html template --(toolkit build)--> Library.html (offline page, git-ignored)
 ```
 
-To use the plugin from another project, pass the absolute path to `plugins/avdhesh` instead.
+Plugins sit beside the catalog:
 
-### 4. Install persistently (optional)
-
-```sh
-sh scripts/install.sh
+```text
+plugins/workbench/      Claude Code plugin: skills, agents, hooks, resources
+plugins/context-bar/    Optional status band (hooks only)
+.claude-plugin/         Local marketplace "agent-workbench"
 ```
-
-This validates the catalog and manifests, registers the local marketplace at user scope and installs only the `avdhesh` plugin. Start a fresh Claude Code session afterwards. It needs Python 3.9+ and Claude Code; no pip packages.
 
 ## Adding your own entries
 
@@ -276,22 +395,6 @@ python3 toolkit remove <id>    # unregister a personal entry (source file is kep
 
 Try the bundled example with `python3 toolkit add examples/component.json`. It writes to `personal.json`.
 
-## Self-evolving tips
-
-The avdhesh plugin includes read-only tip hooks (SessionStart and PostToolUse on Write or Edit) that run `plugins/avdhesh/hooks/evolve-check.sh`. It is shell only. It uses no model and no tokens.
-
-The hook compares your project with a saved snapshot. It looks for new tool signals, new skills or agents, and instruction drift. For example, it finds `cdk.json` for AWS, `*.tf` for Terraform or `databricks.yml` for Databricks.
-
-It shows one tip at a time, for example: "You started using AWS (found cdk.json). Run /avdhesh:repo-intel to update tools, docs and WORKSPACE.md?" It also checks when a tool file is written during a session.
-
-The hook never changes anything by itself. You can answer:
-
-- **Yes** to run the update now.
-- **Later** to be asked again.
-- **Never** to dismiss that tip.
-
-Every approved update is recorded in `docs/workbench-log.md`, with what changed and why it helps. Snapshots live per user under `~/.claude/avdhesh-workbench/`.
-
 ## Development
 
 Run from the repository root:
@@ -306,13 +409,14 @@ python3 toolkit doctor                        # Claude CLI and manifest checks (
 - CI (`.github/workflows/checks.yml`) runs `check`, `build` and the unit tests.
 - `toolkit doctor` is not run in CI.
 - Edit `web/index.html` to change the page, never `Library.html`.
-- Workspace rules: [`WORKSPACE.md`](WORKSPACE.md). To use them with Claude Code, copy [`CLAUDE.example.md`](CLAUDE.example.md) to `CLAUDE.md` (git-ignored) and add your personal rules there. Behaviour checks: [`docs/behavior.md`](docs/behavior.md). Verification notes: [`docs/verification.md`](docs/verification.md). Recovery steps: [`docs/maintenance.md`](docs/maintenance.md).
+- Workspace rules: [`WORKSPACE.md`](WORKSPACE.md). Behaviour checks: [`docs/behavior.md`](docs/behavior.md). Verification notes: [`docs/verification.md`](docs/verification.md). Recovery steps: [`docs/maintenance.md`](docs/maintenance.md).
 - Release history: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Privacy and status
 
+- Tip snapshots live per user under `~/.claude/agent-workbench/`.
 - `personal.json` and the generated `Library.html` are git-ignored. Review exports before sharing them.
 - The offline page makes no network requests unless you open an external link.
 - Anything you send to Claude from the find skill can include catalog records. Never store secrets or client information here.
-- Version 0.1.0 is a **private preview** for the owner's use only. No public licence is selected yet, and there is no root `LICENSE` file. Check the distribution terms before sharing.
+- Version 0.1.0 is a **private preview**. No public licence is selected yet, and there is no root `LICENSE` file. Check the distribution terms before sharing.
 - Third-party projects in the catalog are links only. Check each project's licence, permissions and privacy before you adopt it.

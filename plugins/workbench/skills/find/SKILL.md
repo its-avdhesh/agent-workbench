@@ -1,6 +1,6 @@
 ---
 name: find
-description: Browse Avdhesh's engineering library or compare options for a task. Recommend only, without activating capabilities.
+description: Browse the Agent Workbench engineering library or compare options for a task. Recommend only, without activating capabilities.
 argument-hint: "[task, stage, component type, or provider]"
 disable-model-invocation: true
 ---

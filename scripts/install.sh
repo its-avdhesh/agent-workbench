@@ -13,7 +13,7 @@ def listing(*args):
     return json.loads(subprocess.check_output(['claude','plugin',*args,'--json'], text=True))
 
 root = Path.cwd().resolve()
-name = 'avdhesh-workbench'
+name = 'agent-workbench'
 for store in listing('marketplace','list'):
     if store.get('name') == name:
         if store.get('source') != 'directory' or Path(store.get('path') or store.get('installLocation') or '/').resolve() != root:
@@ -22,10 +22,10 @@ for store in listing('marketplace','list'):
 
 def installed():
     for row in listing('list'):
-        if row.get('id')=='avdhesh@avdhesh-workbench':
+        if row.get('id')=='workbench@agent-workbench':
             if not row.get('enabled'):
                 raise SystemExit('Already installed but disabled. Your preference was preserved.')
-            if row.get('readFromFolder') and Path(row['readFromFolder']).resolve()!=root/'plugins/avdhesh':
+            if row.get('readFromFolder') and Path(row['readFromFolder']).resolve()!=root/'plugins/workbench':
                 raise SystemExit('A different plugin folder is active. No changes made.')
             return True
     return False
@@ -33,8 +33,10 @@ def installed():
 if installed():
     print('Plugin already enabled. No installation needed.')
 else:
-    subprocess.run(['claude','plugin','install','avdhesh','--marketplace',str(root),'--scope','user'],check=True)
+    subprocess.run(['claude','plugin','install','workbench','--marketplace',str(root),'--scope','user'],check=True)
     if not installed():
         raise SystemExit('Could not confirm the installation. Check claude plugin list.')
-print('Keep this folder in place. Start a new Claude Code session and enter /avdhesh:find')
+if any(row.get('id')=='avdhesh@avdhesh-workbench' for row in listing('list')):
+    print('Old avdhesh@avdhesh-workbench install found. To remove it, run: claude plugin uninstall avdhesh@avdhesh-workbench')
+print('Keep this folder in place. Start a new Claude Code session and enter /workbench:find')
 PY

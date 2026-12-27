@@ -28,29 +28,29 @@ test('model ids read as names', () => {
 })
 
 test('skill names match with or without a plugin prefix', () => {
-  expect(sameSkill('avdhesh:find', 'find')).toBe(true)
-  expect(sameSkill('/avdhesh:find', 'avdhesh:find')).toBe(true)
-  expect(sameSkill('avdhesh:find', 'other:find')).toBe(false)
+  expect(sameSkill('workbench:find', 'find')).toBe(true)
+  expect(sameSkill('/workbench:find', 'workbench:find')).toBe(true)
+  expect(sameSkill('workbench:find', 'other:find')).toBe(false)
   expect(sameSkill('find', 'review')).toBe(false)
-  const names = libraryNames([{ id: 'find', command: '/avdhesh:find' }, { id: 'graphify' }, { id: 7 }])
-  expect(names).toEqual(['find', 'avdhesh:find', 'graphify'])
+  const names = libraryNames([{ id: 'find', command: '/workbench:find' }, { id: 'graphify' }, { id: 7 }])
+  expect(names).toEqual(['find', 'workbench:find', 'graphify'])
   expect(inLibrary('graphify', names)).toBe(true)
   expect(inLibrary('dataviz', names)).toBe(false)
 })
 
-test('the workbench hint says whether the avdhesh plugin is in this session', () => {
+test('the workbench hint says whether the workbench plugin is in this session', () => {
   const other = { name: 'context-bar', scope: 'session', state: 'enabled' } as const
   expect(toolkitStatus(undefined)).toBe(null)
   expect(toolkitStatus([])?.text).toBe('kit–')
   expect(toolkitStatus([other])?.text).toBe('kit–')
-  expect(toolkitStatus([other, { name: 'avdhesh', scope: 'user', state: 'enabled' }])?.text).toBe('kit✓')
-  expect(toolkitStatus([{ name: 'avdhesh@avdhesh-workbench', scope: 'project', state: 'enabled' }])?.text).toBe('kit✓')
-  expect(toolkitStatus([{ name: 'avdhesh', scope: 'user', state: 'disabled' }])?.text).toBe('kit○')
-  expect(toolkitStatus([{ name: 'avdhesh', scope: 'user', state: 'failed' }])?.text).toBe('kit✗')
-  expect(toolkitStatus([{ name: 'avdhesh-extra', scope: 'user', state: 'enabled' }])?.text).toBe('kit–')
+  expect(toolkitStatus([other, { name: 'workbench', scope: 'user', state: 'enabled' }])?.text).toBe('kit✓')
+  expect(toolkitStatus([{ name: 'workbench@agent-workbench', scope: 'project', state: 'enabled' }])?.text).toBe('kit✓')
+  expect(toolkitStatus([{ name: 'workbench', scope: 'user', state: 'disabled' }])?.text).toBe('kit○')
+  expect(toolkitStatus([{ name: 'workbench', scope: 'user', state: 'failed' }])?.text).toBe('kit✗')
+  expect(toolkitStatus([{ name: 'workbench-extra', scope: 'user', state: 'enabled' }])?.text).toBe('kit–')
 })
 
-const CATALOG = JSON.stringify({ entries: [{ id: 'find', command: '/avdhesh:find' }, { id: 'graphify' }] })
+const CATALOG = JSON.stringify({ entries: [{ id: 'find', command: '/workbench:find' }, { id: 'graphify' }] })
 const PERSONAL = JSON.stringify({ entries: [{ id: 'my-notes', command: '/my-notes' }], hidden: [] })
 
 test('the status line keeps the statusLine command output beneath it', async ($, on) => {
@@ -86,16 +86,16 @@ test('the band counts skills and subagents, on the terminal status line', async 
   on('skill.prompt', (_, e) => ({ text: e.text }))
   on('fs.read', (_, e) => {
     const path = String((e as { path: string }).path)
-    if (path.endsWith('/avdhesh/library/catalog.json')) return { value: CATALOG }
-    if (path.endsWith('/avdhesh/library/personal.json')) return { value: PERSONAL }
+    if (path.endsWith('/workbench/library/catalog.json')) return { value: CATALOG }
+    if (path.endsWith('/workbench/library/personal.json')) return { value: PERSONAL }
     throw new Error('ENOENT ' + path)
   })
 
   await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
   await $.session.measure({ context: { window: 200000, tokens: 128000, percent: 64 }, rateLimits: [], changed: [] })
   // A new task: the person types a library skill, which expands as a skill prompt.
-  await $.prompt.submit({ text: '/avdhesh:find x', command: { name: 'avdhesh:find', args: 'x' }, wait: false, origin: { kind: 'composer' } })
-  await $.skill.prompt({ skill: 'find', pluginName: 'avdhesh', text: 'body' })
+  await $.prompt.submit({ text: '/workbench:find x', command: { name: 'workbench:find', args: 'x' }, wait: false, origin: { kind: 'composer' } })
+  await $.skill.prompt({ skill: 'find', pluginName: 'workbench', text: 'body' })
   // A typed skill outside the library counts as yours, not as library.
   await $.prompt.submit({ text: '/release-notes', command: { name: 'release-notes', args: '' }, turnId: 't1', wait: false, origin: { kind: 'composer' } })
   await $.skill.prompt({ skill: 'release-notes', text: 'body' })

@@ -8,7 +8,7 @@
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
     />
     <meta name="color-scheme" content="light dark" />
-    <title>Workspace</title>
+    <title>Agent Workbench</title>
     <script>
       // Apply a saved theme before first paint (no saved choice = follow the system).
       try {
@@ -532,7 +532,7 @@ body[data-view="setup"] .ftr{display:none}
     <a class="skip" href="#content">Skip to content</a>
     <header class="hdr">
       <div class="wrap hdr-in">
-        <a class="wordmark" href="#/">Claude Code Library</a>
+        <a class="wordmark" href="#/">Agent Workbench</a>
         <nav class="nav" aria-label="Main">
           <a href="#/library" data-nav="library">Library</a>
           <a href="#/type-guide" data-nav="type-guide">Type guide</a>
@@ -580,7 +580,7 @@ body[data-view="setup"] .ftr{display:none}
                 <div class="tbody">
                   <div class="blks">
                     <div class="blk"><b>Search this page</b><p class="sub">By text or by stage.</p></div>
-                    <div class="blk"><b class="mono">/avdhesh:find &lt;task&gt;</b><p class="sub">In Claude Code.</p></div>
+                    <div class="blk"><b class="mono">/workbench:find &lt;task&gt;</b><p class="sub">In Claude Code.</p></div>
                     <div class="blk"><b>Compare</b><p class="sub">Type, source, stages and cautions.</p></div>
                   </div>
                 </div>
@@ -642,8 +642,8 @@ body[data-view="setup"] .ftr{display:none}
             <div class="qg">
               <h3 class="qg-h">Commands</h3>
               <div class="cmds">
-                <div class="cmd"><span class="cmd-l">Load</span><code>claude --plugin-dir ./plugins/avdhesh</code></div>
-                <div class="cmd"><span class="cmd-l">Ask</span><code>/avdhesh:find &lt;task&gt;</code></div>
+                <div class="cmd"><span class="cmd-l">Load</span><code>claude --plugin-dir ./plugins/workbench</code></div>
+                <div class="cmd"><span class="cmd-l">Ask</span><code>/workbench:find &lt;task&gt;</code></div>
                 <div class="cmd"><span class="cmd-l">Add</span><code>python3 toolkit add my-component.json</code></div>
               </div>
             </div>
@@ -909,7 +909,7 @@ body[data-view="setup"] .ftr{display:none}
     <footer class="ftr">
       <div class="wrap ftr-in">
         <div>
-          <a class="wordmark" href="#/">Workspace</a>
+          <a class="wordmark" href="#/">Agent Workbench</a>
           <p class="sub ftr-ver">v@@VERSION@@</p>
         </div>
         <div>
@@ -939,8 +939,8 @@ body[data-view="setup"] .ftr{display:none}
                     <h3>Load the plugin</h3>
                     <p>Start Claude Code from the extracted folder with the plugin loaded.</p>
                     <div class="codebox">
-                        <code>claude --plugin-dir ./plugins/avdhesh</code>
-                        <button type="button" class="btn btn-secondary" data-copy="claude --plugin-dir ./plugins/avdhesh">Copy</button>
+                        <code>claude --plugin-dir ./plugins/workbench</code>
+                        <button type="button" class="btn btn-secondary" data-copy="claude --plugin-dir ./plugins/workbench">Copy</button>
                     </div>
                 </div>
             </article>
@@ -950,8 +950,8 @@ body[data-view="setup"] .ftr{display:none}
                     <h3>Ask inside Claude Code</h3>
                     <p>Describe the task. Find compares options and recommends only. It never runs them.</p>
                     <div class="codebox">
-                        <code>/avdhesh:find &lt;task&gt;</code>
-                        <button type="button" class="btn btn-secondary" data-copy="/avdhesh:find &lt;task&gt;">Copy</button>
+                        <code>/workbench:find &lt;task&gt;</code>
+                        <button type="button" class="btn btn-secondary" data-copy="/workbench:find &lt;task&gt;">Copy</button>
                     </div>
                 </div>
             </article>
@@ -1201,12 +1201,12 @@ body[data-view="setup"] .ftr{display:none}
       const badge = (a) => text("span", access[a] || a, "badge " + (BCLS[a] || ""));
 
       // ---------- data helpers ----------
-      // Included sources are relative to plugins/avdhesh; "../x/" is another workbench plugin.
+      // Included sources are relative to plugins/workbench; "../x/" is another workbench plugin.
       function filePath(d) {
         if (d.access !== "included") return d.source;
         return d.source.startsWith("../")
           ? "plugins/" + d.source.slice(3)
-          : "plugins/avdhesh/" + d.source;
+          : "plugins/workbench/" + d.source;
       }
       const inStage = (code) => rows.filter((d) => d.stages.includes(code));
       const countBy = (list) => {
@@ -1261,18 +1261,18 @@ body[data-view="setup"] .ftr{display:none}
         }
       }
 
-      // ---------- shortlist (localStorage key must stay avdhesh-shortlist-v1) ----------
+      // ---------- shortlist (localStorage key must stay workbench-shortlist-v1) ----------
       let saved = new Set();
       try {
         saved = new Set(
-          JSON.parse(localStorage.getItem("avdhesh-shortlist-v1") || "[]"),
+          JSON.parse(localStorage.getItem("workbench-shortlist-v1") || "[]"),
         );
       } catch {}
       function toggleSave(id) {
         if (saved.has(id)) saved.delete(id);
         else saved.add(id);
         try {
-          localStorage.setItem("avdhesh-shortlist-v1", JSON.stringify([...saved]));
+          localStorage.setItem("workbench-shortlist-v1", JSON.stringify([...saved]));
         } catch {
           msg("Saved for this tab only");
         }
@@ -1739,7 +1739,7 @@ body[data-view="setup"] .ftr{display:none}
 
         function lookupPrompt(d) {
           return (
-            "/avdhesh:find Compare " +
+            "/workbench:find Compare " +
             d.id +
             " with other options for " +
             (App.query.trim() || "this task: [describe task]") +
@@ -1775,7 +1775,7 @@ body[data-view="setup"] .ftr{display:none}
           if (d.command) note = "Run inside Claude Code with the plugin loaded.";
           else if (isRef) note = "Optional external project. Installation status is unknown.";
           else if (d.access === "personal") note = "User-registered entry. Check availability before use.";
-          else if (d.kind === "agent") note = "Ask Claude Code to use the avdhesh:scope-auditor agent.";
+          else if (d.kind === "agent") note = "Ask Claude Code to use the workbench:scope-auditor agent.";
           else note = "Open this file in the extracted workbench and adapt it to your project.";
 
           const how = [codebox, text("p", note, "note")];
@@ -2155,7 +2155,7 @@ body[data-view="setup"] .ftr{display:none}
             helperCard(X(7) + 20, "Versioning and release approval", ["release-brief"]),
             loopCard(382, 1100, "Use the workspace at any level",
               "Recommendations only. You select and run each step yourself.", [
-                ["Search this page or ", code("/avdhesh:find <task>")],
+                ["Search this page or ", code("/workbench:find <task>")],
                 ["Compare type, source, cautions"],
                 ["You run it yourself in Claude Code"],
               ]),

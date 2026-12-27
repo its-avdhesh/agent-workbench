@@ -9,7 +9,7 @@ An optional, separate plugin. It draws one coloured row below the Claude Code ty
 | Part | Meaning |
 |---|---|
 | Model | The session's current model |
-| kit | Next to the model: whether this session has the avdhesh plugin. Olive `kit✓` loaded, dim `kit–` not installed, amber `kit○` disabled, vermilion `kit✗` failed to load. Hidden when Claude Code does not report plugins |
+| kit | Next to the model: whether this session has the workbench plugin. Olive `kit✓` loaded, dim `kit–` not installed, amber `kit○` disabled, vermilion `kit✗` failed to load. Hidden when Claude Code does not report plugins |
 | ctx | Context window used. Olive under 60%, amber to 84%, vermilion from 85% |
 | Clock | Local time, refreshed every 15 seconds |
 | skills auto | Skills Claude loaded by itself through its Skill tool, in the main conversation |
@@ -18,11 +18,11 @@ An optional, separate plugin. It draws one coloured row below the Claude Code ty
 | skills total | auto + you |
 | task | Subagents finished out of subagents started since your last typed prompt |
 
-Counts are approximations. Skill counts are invocations since the last compaction, which resets them. Skills preloaded into a subagent are not counted. The library is read from `../avdhesh/library/` next to this plugin, so `lib` stays 0 when the plugin is used outside the workbench folder. Task progress counts subagents, not progress inside one. Colours are a warm crimson-and-cream set for dark terminals: cream for numbers, taupe for labels, brick red for the model, with olive, amber and vermilion kept for context fill, task state and the kit tag.
+Counts are approximations. Skill counts are invocations since the last compaction, which resets them. Skills preloaded into a subagent are not counted. The library is read from `../workbench/library/` next to this plugin, so `lib` stays 0 when the plugin is used outside the workbench folder. Task progress counts subagents, not progress inside one. Colours are a warm crimson-and-cream set for dark terminals: cream for numbers, taupe for labels, brick red for the model, with olive, amber and vermilion kept for context fill, task state and the kit tag.
 
 ## Install
 
-Installing the avdhesh plugin does not install this one. Choose one of these.
+Installing the workbench plugin does not install this one. Choose one of these.
 
 One session only, from the workbench folder:
 
@@ -33,10 +33,10 @@ claude --plugin-dir ./plugins/context-bar
 Every session, after `sh scripts/install.sh` has registered the local marketplace:
 
 ```sh
-claude plugin install context-bar@avdhesh-workbench --scope user
+claude plugin install context-bar@agent-workbench --scope user
 ```
 
-Start a new session afterwards. To stop it, run `claude plugin disable context-bar@avdhesh-workbench` or `claude plugin uninstall context-bar@avdhesh-workbench`.
+Start a new session afterwards. To stop it, run `claude plugin disable context-bar@agent-workbench` or `claude plugin uninstall context-bar@agent-workbench`.
 
 ## What it runs
 

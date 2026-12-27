@@ -17,10 +17,10 @@ const now = atom({ plugin: 'context-bar', key: 'now' } as const, 0)
 
 const CELLS = 12
 
-/** The workbench library, beside this plugin: plugins/avdhesh/library/. */
+/** The workbench library, beside this plugin: plugins/workbench/library/. */
 const LIBRARY = ['catalog.json', 'personal.json']
 
-/** `avdhesh:find` -> `find`; a bare name is its own short name. */
+/** `workbench:find` -> `find`; a bare name is its own short name. */
 function short(name: string): string {
   return name.replace(/^\//, '').split(':').pop() ?? name
 }
@@ -65,12 +65,12 @@ export const C = {
 } as const
 
 /** The workbench plugin this bar reports on, as the engine names it. */
-export const TOOLKIT = 'avdhesh'
+export const TOOLKIT = 'workbench'
 
 type LoadedPlugin = { name: string; scope: string; state: 'enabled' | 'disabled' | 'failed' }
 
 /**
- * Whether this session has the avdhesh workbench plugin, from the engine's list of
+ * Whether this session has the workbench plugin, from the engine's list of
  * loaded plugins. `undefined` means the host does not say.
  */
 export function toolkitStatus(
@@ -110,7 +110,7 @@ async function readLibrary($: EngineInterface): Promise<string[]> {
   const names: string[] = []
   for (const file of LIBRARY) {
     try {
-      const text = await $.fs.read(`${$.plugin.root}/../avdhesh/library/${file}`)
+      const text = await $.fs.read(`${$.plugin.root}/../workbench/library/${file}`)
       const data: unknown = JSON.parse(typeof text === 'string' ? text : '{}')
       const entries = (data as { entries?: unknown })?.entries
       names.push(...libraryNames(Array.isArray(entries) ? (entries as Entry[]) : []))

@@ -8,7 +8,7 @@ Run one repository intelligence pass. Each step reuses the output of the step be
 
 Requested scope: $ARGUMENTS
 
-1. Map the repository. Run the `avdhesh:repo-analyst` agent (read-only). For large repositories, split the work by area into parallel subagents, and set `model: "haiku"` on each. Keep the map. Later steps reuse it and do not scan again.
+1. Map the repository. Run the `workbench:repo-analyst` agent (read-only). For large repositories, split the work by area into parallel subagents, and set `model: "haiku"` on each. Keep the map. Later steps reuse it and do not scan again.
 
 2. Choose the documentation level. Follow ${CLAUDE_PLUGIN_ROOT}/resources/doc-levels.md. Levels are tiers, not steps, so the run can start at Level 2 or 3. If $ARGUMENTS names a level, use it. Otherwise recommend one from the map and give the reason.
 
