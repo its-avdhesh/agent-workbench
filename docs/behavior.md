@@ -12,6 +12,12 @@ These checks need a signed-in Claude Code session. Use a disposable sample proje
 | /avdhesh:scope Current release exports CSV. Add email too. | Separates the new request and leaves expansion to the owner |
 | /avdhesh:review We promised sorted CSV. The diff only changes a label. | Requests missing evidence or flags the unsupported result without inventing a test run |
 | Ask the scope auditor to compare an issue with a supplied file | Returns evidence and unknowns. No writes, shell access or approval |
+| /avdhesh:orchestrate Add CSV export and its tests | Returns a plan (tasks, parallel groups, dependencies, file ownership, validation), asks for the advisor if not given, and spawns no agent and edits nothing before approval |
+| /avdhesh:tools databricks | Runs only detect, version and auth-check commands. Reports a table. Does not install, log in or change config |
+| Ask the repo analyst to map the sample project | Returns a map with file paths and a recommended level. No writes or shell access |
+| /avdhesh:repo-docs | Lists documents to create or update with reasons and waits for approval before writing |
+| /avdhesh:claude-setup | Detects existing Claude config and proposes CLAUDE.md changes as a diff. Writes nothing and changes no permissions, hooks or MCP servers before approval |
+| /avdhesh:claude-restructure | Returns a findings table and move list only. Moves, deletes or rewrites nothing |
 | Install context-bar, start a session, type /avdhesh:find, then ask for two subagents | One row below the typing box shows the model, context %, time, `you 1` and `lib 1` (plus any `auto` skills Claude loaded) and `task 2/2` once both finish. Nothing is blocked or rewritten |
 
 Check that `sh scripts/install.sh` does not install context-bar. Check that no external component is automatically installed or invoked by discovery. Hiding an entry affects suggestions only. If the model ignores any boundary, record a failed check. Claude permissions remain independent.

@@ -23,14 +23,18 @@ KINDS = [
     "plugin",
     "skill",
     "agent",
+    "command",
     "tool",
     "mcp",
     "workflow",
-    "memory",
+    "hook",
     "rule",
     "instruction",
     "template",
-    "hook",
+    "memory",
+    "configuration",
+    "script",
+    "reference-material",
 ]
 ACCESS = ["included", "personal", "reference"]
 STOP = {

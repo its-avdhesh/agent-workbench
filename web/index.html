@@ -7,801 +7,1200 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
     />
-    <title>Avdhesh · Engineering library</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>Workspace</title>
+    <script>
+      // Apply a saved theme before first paint (no saved choice = follow the system).
+      try {
+        const t = localStorage.getItem("workspace-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
     <style>
-      * {
-        box-sizing: border-box;
-      }
-      :root {
-        --ink: #142e30;
-        --dim: #526969;
-        --line: #d9e1df;
-        --sea: #006c5b;
-        --aqua: #e1f5ee;
-        --bg: #f5f7f4;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font:
-          15px/1.5 system-ui,
-          -apple-system,
-          sans-serif;
-      }
-      button,
-      select,
-      input {
-        font: inherit;
-        color: inherit;
-      }
-      button,
-      select {
-        cursor: pointer;
-      }
-      button {
-        background: none;
-        border: none;
-        padding: 0;
-      }
-      button:hover,
-      a:hover {
-        color: var(--sea);
-      }
-      :focus-visible {
-        outline: 3px solid #de8839;
-        outline-offset: 2px;
-      }
-      header {
-        background: #103638;
-        color: #fff;
-      }
-      .wrap {
-        max-width: 1280px;
-        margin: auto;
-        padding: 0 4%;
-      }
-      nav,
-      .brand,
-      .line,
-      .filters,
-      .meta,
-      .actions,
-      .bar,
-      .tabs,
-      .row,
-      .qbox {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      nav,
-      .line,
-      .bar {
-        justify-content: space-between;
-      }
-      nav {
-        height: 73px;
-      }
-      svg {
-        flex-shrink: 0;
-      }
-      nav button {
-        color: #fff;
-      }
-      nav button:hover {
-        color: #8ceacd;
-      }
-      .brand {
-        font-weight: 670;
-        letter-spacing: -0.4px;
-        font-size: 17px;
-      }
-      .ver,
-      .eyebrow,
-      .step,
-      code,
-      .mono {
-        font-family: ui-monospace, Menlo, Consolas, monospace;
-      }
-      .ver {
-        border: 1px solid #507274;
-        color: #c4ded8;
-        font-size: 12px;
-        padding: 2px 7px;
-        border-radius: 5px;
-      }
-      .eyebrow {
-        font-size: 11px;
-        color: var(--sea);
-        font-weight: bold;
-        letter-spacing: 1.3px;
-        text-transform: uppercase;
-      }
-      .hero {
-        margin: 38px 0 25px;
-      }
-      .hero h1 {
-        font-weight: 650;
-        font-size: clamp(29px, 3.6vw, 43px);
-        letter-spacing: -1.9px;
-        line-height: 1.18;
-        margin: 0 0 8px;
-      }
-      .muted,
-      .sub {
-        color: var(--dim);
-      }
-      .sub {
-        font-size: 14px;
-      }
-      p {
-        margin: 0 0 12px;
-      }
-      .hero p {
-        font-size: 16px;
-      }
-      .qbox {
-        background: white;
-        border: 1px solid #c3d3ce;
-        padding: 0 18px;
-        height: 57px;
-        box-shadow: 0 2px 4px #14382b07;
-        border-radius: 10px;
-      }
-      .qbox:focus-within {
-        border-color: var(--sea);
-        box-shadow: 0 0 0 3px #c4eee5;
-      }
-      .qbox input {
-        outline: none;
-        border: 0;
-        width: 100%;
-        min-width: 0;
-        font-size: 16px;
-      }
-      .qbox button {
-        color: var(--dim);
-        font-size: 13px;
-      }
-      .tabs {
-        padding: 18px 0;
-        gap: 8px;
-        flex-wrap: wrap;
-        border-bottom: 1px solid var(--line);
-      }
-      .tabs button,
-      select,
-      .smallbtn,
-      .primary {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        border-radius: 7px;
-        background: white;
-        border: 1px solid #ccd9d4;
-        font-size: 13px;
-        font-weight: 550;
-        padding: 9px 12px;
-      }
-      .tabs button[aria-pressed="true"],
-      .primary {
-        background: var(--sea);
-        border-color: var(--sea);
-        color: #fff;
-      }
-      .tabs button:hover,
-      select:hover,
-      .smallbtn:hover {
-        border-color: var(--sea);
-      }
-      .primary:hover {
-        background: #004b41;
-        color: white;
-      }
-      .step {
-        font-size: 12px;
-        opacity: 0.84;
-      }
-      .tabs button:last-child {
-        margin-left: auto;
-      }
-      .filters {
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      select {
-        max-width: 100%;
-        padding: 7px 9px;
-      }
-      .bar {
-        margin: 21px 0 14px;
-        flex-wrap: wrap;
-      }
-      .bar strong {
-        letter-spacing: -0.3px;
-        font-size: 16px;
-      }
-      .reset {
-        color: var(--sea);
-        font-size: 13px;
-        font-weight: 600;
-      }
-      main {
-        display: grid;
-        grid-template-columns: 1.34fr 1fr;
-        align-items: start;
-        gap: 22px;
-        padding-bottom: 60px;
-      }
-      .panel {
-        background: white;
-        border-radius: 13px;
-        border: 1px solid var(--line);
-        overflow: hidden;
-      }
-      .row {
-        display: flex;
-        gap: 15px;
-        width: 100%;
-        padding: 17px 18px;
-        text-align: left;
-        border-bottom: 1px solid #e4ebe8;
-        align-items: flex-start;
-      }
-      .row:last-child {
-        border-bottom: 0;
-      }
-      .row:hover {
-        background: #f1f8f5;
-      }
-      .row[aria-pressed="true"] {
-        background: #e6f6f0;
-        box-shadow: inset 4px 0 var(--sea);
-      }
-      .row .text {
-        flex: 1;
-        min-width: 0;
-      }
-      .row strong {
-        font-size: 16px;
-        font-weight: 630;
-        letter-spacing: -0.4px;
-      }
-      .mini {
-        display: block;
-        font-size: 13px;
-        color: var(--dim);
-        margin-top: 4px;
-      }
-      .row .meta {
-        margin-top: 7px;
-        font-size: 12px;
-        gap: 7px;
-        color: var(--dim);
-        flex-wrap: wrap;
-      }
-      .badge {
-        font-size: 11px;
-        background: #f1f0fc;
-        padding: 2px 7px;
-        border-radius: 5px;
-        color: #554a8b;
-        font-weight: 600;
-        white-space: nowrap;
-      }
-      .included {
-        color: #076454;
-        background: #d1efe5;
-      }
-      .personal {
-        color: #88531e;
-        background: #fff0d8;
-      }
-      .tile {
-        display: grid;
-        place-items: center;
-        flex-shrink: 0;
-        width: 41px;
-        height: 41px;
-        background: #edf3f2;
-        border-radius: 10px;
-        color: #245650;
-      }
-      .row[aria-pressed="true"] .tile {
-        color: white;
-        background: var(--sea);
-      }
-      .arrow {
-        font-size: 21px;
-        align-self: center;
-        color: #7a928b;
-      }
-      aside {
-        position: sticky;
-        top: 16px;
-        padding: 25px;
-        box-shadow: 0 4px 12px #14382b05;
-      }
-      h2 {
-        margin: 17px 0 5px;
-        letter-spacing: -0.9px;
-        font-size: 26px;
-        line-height: 1.2;
-      }
-      aside p {
-        margin: 9px 0 16px;
-      }
-      hr {
-        margin: 20px 0;
-        border: none;
-        border-top: 1px solid var(--line);
-      }
-      .tag {
-        border-radius: 5px;
-        font-size: 12px;
-        padding: 5px 8px;
-        background: #eef2f0;
-      }
-      .tag:hover {
-        background: var(--aqua);
-      }
-      .meta,
-      .actions {
-        flex-wrap: wrap;
-      }
-      .actions {
-        margin-top: 18px;
-        gap: 9px;
-      }
-      code {
-        display: block;
-        padding: 13px 15px;
-        background: #103638;
-        color: #c0fae5;
-        border-radius: 8px;
-        margin: 9px 0;
-        font-size: 13px;
-      }
-      a {
-        color: var(--sea);
-        text-decoration-thickness: 1px;
-        text-underline-offset: 3px;
-      }
-      .note {
-        background: #fcf6e8;
-        padding: 13px 15px;
-        color: #68481a;
-        font-size: 13px;
-        border-radius: 8px;
-        margin: 15px 0;
-      }
-      .note b {
-        display: block;
-        margin-bottom: 4px;
-      }
-      .empty {
-        padding: 32px;
-      }
-      .text,
-      aside,
-      code,
-      a,
-      dialog {
-        overflow-wrap: anywhere;
-      }
-      .star {
-        font-size: 22px;
-        color: var(--sea);
-        line-height: 1;
-      }
-      .mono {
-        font-size: 12px;
-      }
-      .small {
-        font-size: 12px;
-      }
-      dialog {
-        border: 1px solid var(--line);
-        padding: 28px;
-        border-radius: 14px;
-        width: min(530px, 94vw);
-        color: var(--ink);
-      }
-      dialog::backdrop {
-        background: #14363870;
-      }
-      dialog h2 {
-        margin: 0 0 14px;
-      }
-      dialog code {
-        white-space: pre-wrap;
-      }
-      #toast {
-        position: fixed;
-        bottom: 22px;
-        left: 50%;
-        transform: translateX(-50%);
-        color: white;
-        background: #103638;
-        padding: 12px 18px;
-        border-radius: 9px;
-        z-index: 4;
-      }
-      #toast:empty {
-        display: none;
-      }
-      #back {
-        display: none;
-      }
-      @media (max-width: 850px) {
-        main {
-          grid-template-columns: 1fr;
-        }
-        .tabs button:last-child {
-          margin-left: 0;
-        }
-        aside {
-          position: static;
-        }
-        #back {
-          display: block;
-          margin-bottom: 18px;
-          color: var(--sea);
-        }
-        main.detail #results,
-        main:not(.detail) aside {
-          display: none;
-        }
-        .row {
-          padding: 14px;
-          gap: 11px;
-        }
-        .hero {
-          margin: 25px 0 18px;
-        }
-        .brand {
-          font-size: 15px;
-        }
-        .brand svg {
-          width: 28px;
-        }
-        .ver {
-          display: none;
-        }
-        nav {
-          height: 62px;
-        }
-        nav button {
-          font-size: 13px;
-        }
-        .tabs button {
-          font-size: 12px;
-          padding: 7px 9px;
-        }
-        .filters {
-          gap: 6px;
-        }
-        .filters select {
-          font-size: 12px;
-          max-width: 43vw;
-        }
-        .qbox {
-          padding: 0 11px;
-          gap: 8px;
-        }
-        .qbox input {
-          font-size: 15px;
-        }
-        .qbox button {
-          font-size: 12px;
-        }
-        .row .line {
-          flex-wrap: wrap;
-          gap: 4px;
-        }
-        aside {
-          padding: 20px;
-        }
-      }
+/* ---------- tokens ---------- */
+:root {
+  color-scheme: light;
+  --bg: #f7f2ea; --surface: #fffdf9; --surface-2: #f1e9dd; --ink: #2a1f1c; --ink-2: #5a4a43; --muted: #6f5f57;
+  --line: #e6dccd; --line-strong: #8f7f70; --accent: #a4302a; --accent-hover: #8a2722; --accent-soft: #f6e3de;
+  --focus: #b4531c; --on-accent: #fffdf9; --inc-bg: #e6ecd9; --inc-ink: #44542a; --up-bg: #e3e8ef; --up-ink: #34485f;
+  --per-bg: #f8e8c9; --per-ink: #74490c; --danger: #9b2b24; --danger-soft: #f9e3df;
+  --serif: "Iowan Old Style", "New York", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
 
-      #editor form {
-        display: grid;
-        gap: 10px;
-      }
-      #editor label {
-        display: grid;
-        gap: 3px;
-        font-weight: 600;
-        font-size: 13px;
-        min-width: 0;
-      }
-      #editor input,
-      #editor select {
-        font-size: 14px;
-        font-weight: 400;
-        width: 100%;
-        max-width: none;
-        padding: 8px;
-        border: 1px solid #bccfc8;
-        border-radius: 6px;
-        min-width: 0;
-      }
-      .pair {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-      }
-      #checks {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      #checks label {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        padding: 6px 8px;
-        background: var(--bg);
-        border-radius: 6px;
-      }
-      #checks input {
-        width: auto;
-        accent-color: var(--sea);
-      }
-      #editor .actions {
-        margin-top: 3px;
-      }
-      #feedback {
-        color: #93431a;
-        margin: 0;
-      }
-      #editor h2 {
-        margin-bottom: 5px;
-      }
-      @media (max-width: 620px) {
-        .heading h1 {
-          font-size: clamp(21px, 5.95vw, 30px);
-          letter-spacing: -0.8px;
-        }
-        .heading {
-          gap: 5px;
-          margin-bottom: 7px;
-        }
-        .heading .primary {
-          font-size: 12px;
-          padding: 6px 8px;
-          flex-shrink: 0;
-        }
-        .hero p {
-          font-size: 14px;
-        }
-        #editor {
-          padding: 18px;
-        }
-      }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1a1412; --surface: #221b18; --surface-2: #2c2420; --ink: #f1e7d8; --ink-2: #d2c4b3; --muted: #ab9b8c;
+    --line: #3a302b; --line-strong: #7a6a60; --accent: #e47b6e; --accent-hover: #ee9286; --accent-soft: #3b2420;
+    --focus: #b4531c; --on-accent: #1a1412; --inc-bg: #2f3824; --inc-ink: #c9d6ad; --up-bg: #26303c; --up-ink: #b9c8db;
+    --per-bg: #3d3020; --per-ink: #ecc98c; --danger: #f0a097; --danger-soft: #3d2220;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1412; --surface: #221b18; --surface-2: #2c2420; --ink: #f1e7d8; --ink-2: #d2c4b3; --muted: #ab9b8c;
+  --line: #3a302b; --line-strong: #7a6a60; --accent: #e47b6e; --accent-hover: #ee9286; --accent-soft: #3b2420;
+  --focus: #b4531c; --on-accent: #1a1412; --inc-bg: #2f3824; --inc-ink: #c9d6ad; --up-bg: #26303c; --up-ink: #b9c8db;
+  --per-bg: #3d3020; --per-ink: #ecc98c; --danger: #f0a097; --danger-soft: #3d2220;
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);caret-color:var(--accent)}
+[hidden]{display:none!important}
+p{margin:0;text-wrap:pretty}
+h1,h2,h3,h4{margin:0}
+h1,h2,h3{font-weight:600}
+a{color:inherit}
+button{font:inherit}
+b{font-weight:600}
+::selection{background:var(--accent-soft);color:var(--ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#content:focus{outline:none}
+.wrap{width:min(1200px,100% - 32px);margin:0 auto}
+.sub{font-size:14px;color:var(--muted);line-height:1.5}
+.mono{font-family:var(--mono);font-size:13px}
+.muted{color:var(--muted)}
+
+/* skip link: hidden until it takes keyboard focus */
+.skip{position:absolute;left:16px;top:8px;z-index:50;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:8px 12px;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:8px;font-size:14px;text-decoration:none}
+.skip:focus{width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+
+/* toast: status line, empty means hidden */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;max-width:calc(100vw - 32px);padding:10px 16px;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:999px;box-shadow:0 8px 24px rgba(20,14,12,.18);font-size:14px;line-height:1.4}
+#toast:empty{display:none}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:5;height:72px;background:var(--surface);border-bottom:1px solid var(--line)}
+.hdr-in{height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.wordmark{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-0.01em;color:var(--ink);text-decoration:none;justify-self:start;line-height:1}
+.nav{display:flex;gap:32px;font-size:14px;font-weight:500}
+.nav a{color:var(--ink-2);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.hdr-end{justify-self:end}
+
+/* ---------- buttons: one height, one radius ---------- */
+.btn{height:40px;padding:0 16px;border-radius:8px;border:1px solid transparent;font:500 14px/1 var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none;cursor:pointer;margin:0}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-primary:not(:disabled,.is-disabled):hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn-secondary{background:var(--surface);border-color:var(--line-strong);color:var(--ink)}
+.btn-secondary:not(:disabled,.is-disabled):hover{background:var(--surface-2)}
+.btn-ghost{background:transparent;color:var(--accent);padding:0 12px}
+.btn-ghost:not(:disabled,.is-disabled):hover{background:var(--surface-2);text-decoration:underline}
+.btn-icon{width:40px;padding:0;color:var(--ink-2)}
+.btn:disabled,.btn.is-disabled{opacity:.5;cursor:not-allowed}
+
+/* ---------- hero ---------- */
+.hero{padding:80px 0 64px}
+.hero h1{font-family:var(--serif);font-size:56px;line-height:1.1;letter-spacing:-0.02em;max-width:760px;text-wrap:balance}
+.lead{margin-top:24px;font-size:18px;line-height:1.6;color:var(--ink-2);max-width:620px}
+.hero-search{margin-top:40px;max-width:680px;height:56px;display:flex;align-items:center;gap:12px;padding:0 6px 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--muted)}
+.hero-search:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.hero-search svg{flex-shrink:0;color:var(--ink-2)}
+.hero-search input{flex:1;min-width:0;height:100%;border:0;background:transparent;font:400 16px var(--sans);color:var(--ink);outline:none}
+.hero-search input::placeholder{color:var(--muted)}
+.hero-search-btn{height:44px;padding:0 20px;border-radius:8px}
+.hero-meta{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;line-height:1.5;color:var(--muted)}
+.hero-meta a{color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.hero-dot{width:4px;height:4px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+/* ---------- sections ---------- */
+.block{padding:96px 0;border-top:1px solid var(--line)}
+.block.first{border-top:0;padding-top:48px}
+.shead{display:grid;gap:8px;margin-bottom:48px}
+.shead h2{font-family:var(--serif);font-size:30px;line-height:1.2;letter-spacing:-0.01em;font-weight:600}
+.shead p{font-size:16px;color:var(--muted)}
+.shead-act{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.shead-t{display:grid;gap:8px}
+
+/* ---------- quick start: layered diagram. Tier 1 and the Run tier have fixed heights so the return rail can sit on their midlines. ---------- */
+.qg-h{font-size:16px;font-weight:600;line-height:1.3;margin:0 0 16px}
+.qg + .qg,.layers + .qg{margin-top:48px}
+.layers{position:relative;display:grid}
+.tier{display:grid;grid-template-columns:180px minmax(0,1fr);column-gap:24px;align-items:center;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.tier-you{height:128px}
+.tier-run{height:112px}
+.tlabel{display:grid;gap:4px;min-width:0}
+.tlabel-row{display:flex;align-items:center;gap:12px}
+.tlabel h3{font-size:16px;font-weight:600;line-height:1.3}
+.tlabel .sub{font-size:14px;line-height:1.5;color:var(--muted)}
+.tnum{width:28px;height:28px;flex-shrink:0;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font:600 13px/1 var(--sans);color:var(--ink-2);background:var(--surface-2)}
+.tbody{min-width:0}
+.conn{height:16px;display:grid;place-items:center;color:var(--ink-2)}
+.conn svg{display:block}
+.prompt{display:flex;align-items:center;gap:12px;height:40px;padding:0 16px;max-width:560px;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}
+.prompt svg{color:var(--ink-2);flex-shrink:0}
+.blks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.blk{display:grid;gap:4px;align-content:start;min-width:0;padding:16px;background:var(--surface-2);border-radius:8px}
+.blk b{font-size:16px;font-weight:600;line-height:21px}
+.blk b.mono{font:500 14px/21px var(--mono)}
+.blk .sub{font-size:14px;line-height:1.5;color:var(--ink-2)}
+.srcs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tchip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;background:var(--surface-2);color:var(--ink);font-size:14px;white-space:nowrap}
+.tchip svg{color:var(--ink-2);flex-shrink:0}
+.tchip b{font-weight:600}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.phase{display:grid;align-content:start;gap:8px;padding:12px;border:1px solid var(--line);border-radius:8px}
+.phase h4{margin:0;font-size:14px;font-weight:600;line-height:1.3}
+.lvls{display:grid;gap:8px}
+.lvl{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:70px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.lvl.is-on{background:var(--accent-soft);border-color:var(--accent)}
+.lv-code{font:600 13px/1.2 var(--sans);color:var(--ink)}
+.lv-name{font:400 13px/1.35 var(--sans);color:var(--ink)}
+.nocov{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}
+.univ{margin-top:16px;padding-top:8px;border-top:1px dashed var(--line-strong);font-size:13px;line-height:1.4;color:var(--ink-2);text-align:center}
+.tier-run{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tier-run .tlabel h3,.tier-run .tlabel .sub{color:var(--on-accent)}
+.tier-run .tnum{background:transparent;border-color:var(--on-accent);color:var(--on-accent)}
+.run-text{font-size:16px;line-height:1.5;font-weight:500;color:var(--on-accent)}
+.rail{position:absolute;left:100%;top:64px;bottom:56px;width:100px;color:var(--ink-2)}
+.rail svg{display:block;overflow:visible}
+.rail line,.rail polyline{stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rail-l{position:absolute;left:36px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:500;line-height:1.3;white-space:nowrap;color:var(--ink-2)}
+.cmds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cmd{display:grid;gap:8px;min-width:0;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.cmd-l{font-size:13px;font-weight:600;color:var(--muted)}
+.cmd code{font:400 13px/1.4 var(--mono);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qs-foot{display:flex;justify-content:flex-end;margin-top:40px}
+
+/* ---------- icons ---------- */
+.ticon{width:40px;height:40px;border-radius:8px;background:var(--surface-2);color:var(--ink-2);display:grid;place-items:center;flex-shrink:0}
+
+/* ---------- type guide ---------- */
+.guide{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;align-items:start}
+.colhead{font-size:16px;font-weight:600;padding-bottom:16px;border-bottom:1px solid var(--line-strong)}
+.kinds{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.kind{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.kind b{display:block;font-size:16px}
+.kind p{margin-top:4px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.srcs{display:grid}
+.src{display:grid;gap:8px;padding:24px 0;border-bottom:1px solid var(--line);justify-items:start}
+.src p{font-size:16px;line-height:1.5;color:var(--ink-2)}
+
+/* ---------- badges and tags: one shape ---------- */
+.badge,.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:6px;font:500 13px/1 var(--sans);white-space:nowrap}
+.b-inc{background:var(--inc-bg);color:var(--inc-ink)}
+.b-up{background:var(--up-bg);color:var(--up-ink)}
+.b-per{background:var(--per-bg);color:var(--per-ink)}
+.tag{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.tag-s{min-width:24px;justify-content:center;padding:0 6px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- search ---------- */
+.search{display:flex;align-items:center;gap:12px;padding:0 8px 0 16px;background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;color:var(--muted)}
+.search:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.search input{flex:1;min-width:0;height:100%;border:0;background:transparent;font:400 16px var(--sans);color:var(--ink);outline:none}
+.search input::placeholder{color:var(--muted)}
+.search.lg{height:56px}
+.search.sm{height:40px;width:340px;flex:none;padding-right:12px}
+.search.sm input{font-size:14px}
+.search.is-filled{border-color:var(--accent);color:var(--ink-2)}
+
+/* ---------- library home: stage cards ---------- */
+.sgroups{display:grid;gap:32px;margin-top:32px}
+.sgroup-h{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+.stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.scard.is-empty{border-style:dashed;background:transparent;color:var(--muted);cursor:default}
+.scard.is-empty:hover{border-color:var(--line)}
+.scard.is-empty .sname{color:var(--ink-2)}
+.sempty{font-weight:400;color:var(--muted)}
+.scard{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:264px;padding:24px 20px;background:var(--surface);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)}
+.scard:hover{border-color:var(--accent)}
+.scard:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.scode{align-self:flex-start;display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);font:600 13px/1 var(--sans);color:var(--ink-2)}
+.sname{margin-top:16px;font-size:18px;font-weight:600;line-height:1.3}
+.sline{margin-top:8px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.scount{margin-top:auto;padding-top:16px;font-size:14px;font-weight:600;color:var(--ink)}
+.sbreak{margin-top:4px;font-size:13px;line-height:1.5;color:var(--muted)}
+.sbreak .more{color:var(--ink-2);white-space:nowrap}
+.stage-note{margin-top:24px;font-size:14px;color:var(--ink-2)}
+
+/* ---------- stage page ---------- */
+.stagepage{padding:48px 0 96px}
+.crumb{display:flex;gap:8px;font-size:14px;color:var(--muted)}
+.crumb a{color:var(--ink-2)}
+.stagehead{margin-top:16px;display:grid;gap:8px}
+.stagehead h1{font-family:var(--serif);font-size:30px;line-height:1.2;letter-spacing:-0.01em;font-weight:600}
+.stageline{font-size:16px;color:var(--ink-2)}
+.stagecount{font-size:14px;color:var(--muted)}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:32px 0 48px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg-b{height:40px;padding:0 16px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px var(--sans);cursor:pointer;white-space:nowrap}
+.seg-b:first-child{border-left:0}
+.seg-b.on{background:var(--accent);color:var(--on-accent)}
+
+/* ---------- type sections: 2 columns, 48px apart ---------- */
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.tsec{min-width:0}
+.thead{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+.tname{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;line-height:1.3}
+.tcount{font-size:13px;font-weight:600;color:var(--muted);background:var(--surface-2);border-radius:6px;padding:2px 8px;line-height:1.4}
+.tline{margin-top:4px;font-size:14px;line-height:1.5;color:var(--muted)}
+.tpanel{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tpanel.is-scroll{max-height:410px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line-strong) var(--surface-2)}
+.scroll-hint{margin-top:8px;font-size:13px;color:var(--muted)}
+
+/* ---------- level page: one calm tile per type, opens in place ---------- */
+.ltiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.ltile{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ltile:hover{border-color:var(--line-strong)}
+.ltile.is-open{grid-column:1/-1;border-color:var(--line-strong)}
+.ltile-h{display:flex;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:20px;margin:0;background:transparent;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.ltile-h:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ltile-t{flex:1;min-width:0;display:grid;gap:4px}
+.ltile-name{font-size:18px;font-weight:600;line-height:1.3}
+.ltile-sum{font-size:14px;line-height:1.5;color:var(--muted)}
+.ltile-chev{flex-shrink:0;color:var(--ink-2);transition:transform .2s ease}
+.ltile.is-open .ltile-chev{transform:rotate(180deg)}
+.ltile-body{display:grid;gap:4px;padding:0 20px 20px 76px}
+.ltile-body p{margin:0}
+.ltile-empty{font-size:15px;color:var(--ink-2)}
+.ltile-later{font-size:14px;line-height:1.5;color:var(--muted)}
+@media (max-width: 1100px) {
+  .ltiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 900px) {
+  .ltiles{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- list rows: 68px each, six visible ---------- */
+.row{display:flex;align-items:center;gap:16px;width:100%;height:68px;box-sizing:border-box;padding:12px 24px 11px;margin:0;background:transparent;border:0;border-bottom:1px solid var(--line);font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--surface-2)}
+.row.sel,.row[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.rtext{display:grid;gap:2px;min-width:0;flex:1}
+.rname{font-size:16px;font-weight:600;line-height:22px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsum{font-size:14px;line-height:20px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rright{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+/* ---------- search results ---------- */
+.result-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:24px 0 48px}
+.result-count{font-size:16px;color:var(--ink-2)}
+.result-count b{color:var(--ink)}
+
+/* ---------- detail drawer ---------- */
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(20,14,12,.3)}
+.scrim.dim{background:rgba(20,14,12,.55)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);z-index:21;overflow-y:auto;padding:32px;background:var(--surface);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(20,14,12,.12);color:var(--ink)}
+.drawer.static{position:relative;top:auto;right:auto;bottom:auto;height:auto;box-shadow:none;border:1px solid var(--line);border-radius:8px;overflow:visible}
+@media (prefers-reduced-motion: no-preference) {
+  .drawer:not(.static){animation:drawer-in .18s ease-out}
+}
+@keyframes drawer-in {
+  from{transform:translateX(24px);opacity:0}
+  to{transform:none;opacity:1}
+}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:24px}
+.dhead h2{font-family:var(--serif);font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-0.01em}
+.dacts{display:flex;gap:8px;flex-shrink:0}
+.dblock{padding:24px 0;border-top:1px solid var(--line)}
+.dblock h3{margin:0 0 8px;font-size:14px;font-weight:600}
+.dblock p{font-size:16px;line-height:1.5}
+.dblock .sub{margin-top:8px}
+.dtype{margin:0}
+.codebox{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 16px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px}
+.codebox code{font:400 14px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere;min-width:0}
+.codebox .btn{height:32px;padding:0 12px}
+.note{margin-top:8px;font-size:14px;color:var(--muted)}
+.kv{margin:0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px 16px;align-items:start;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.kv dd .sub{display:block;margin-top:6px}
+.caution{display:flex;gap:12px;align-items:flex-start}
+.caution svg{color:var(--accent);flex-shrink:0;margin-top:2px}
+.caution p{font-size:16px;line-height:1.5;color:var(--ink-2)}
+
+/* ---------- footer ---------- */
+.ftr{background:var(--surface-2);border-top:1px solid var(--line);padding:64px 0}
+.ftr-in{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;align-items:start}
+.ftr-ver{margin-top:8px}
+.ftr-in > div:nth-child(2) p{font-size:14px;color:var(--ink-2)}
+.ftr-links{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:flex-end;font-size:14px}
+.ftr-links a{color:var(--ink-2);text-decoration:none}
+
+/* ---------- dialogs (native <dialog>, centred by margin) ---------- */
+.dialog{margin:72px auto auto;max-height:calc(100vh - 96px);overflow:auto;width:min(680px,100% - 32px);padding:32px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(20,14,12,.28)}
+.dialog::backdrop{background:rgba(20,14,12,.55)}
+.dlg-quick{width:min(720px,100% - 32px)}
+.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.dlg-head h2{font-family:var(--serif);font-size:26px;line-height:1.2;font-weight:600}
+.dlg-head .sub{margin-top:8px}
+.form{display:grid;gap:16px;margin-top:24px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld{display:grid;gap:8px;font-size:14px;font-weight:500;min-width:0}
+.fld > span:first-child{color:var(--ink)}
+.fld input,.fld select{width:100%;height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:400 16px var(--sans)}
+.fld input::placeholder{color:var(--muted)}
+.fld input:focus-visible,.fld select:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-color:var(--accent)}
+.fld .help{font-size:13px;font-weight:400;color:var(--muted);line-height:1.4}
+.fld.err input,.fld.err select{border-color:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
+.errmsg{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--danger);line-height:1.4}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);font-size:14px;font-weight:500}
+.chk input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.dlg-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;padding-top:24px;border-top:1px solid var(--line)}
+.qsteps{display:grid;gap:24px;margin-top:24px}
+.qstep{display:grid;grid-template-columns:32px minmax(0,1fr);gap:16px;align-items:start}
+.qstep h3{font-size:16px;margin-top:4px}
+.qstep p{font-size:16px;color:var(--ink-2);margin-top:4px}
+.qstep .code{margin-top:12px}
+.qnote{margin-top:24px}
+.qstep .tnum{margin-top:0}
+.qstep h3 + p{margin-top:4px}
+
+/* ---------- empty state and inline links ---------- */
+.empty{display:grid;gap:16px;justify-items:start;padding:32px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.lib-saved-link{color:var(--ink-2);text-decoration:none}
+.lib-saved-link:hover{text-decoration:underline}
+
+/* ---------- Setup Overview canvas (always dark, view-only, panned by JS) ---------- */
+.ov-title{padding:48px 0 32px}
+.ov-title h1{font-family:var(--serif);font-size:30px;line-height:1.2;letter-spacing:-0.01em;font-weight:600}
+.ov-title p{margin-top:8px;font-size:16px;color:var(--ink-2)}
+.cv{position:relative;width:100%;height:clamp(560px,calc(100vh - 72px),1100px);overflow:hidden;cursor:grab;touch-action:none;user-select:none;background-color:#141110;background-image:radial-gradient(circle,#2e2724 1.2px,transparent 1.4px);background-size:24px 24px;color:#f1e7d8;font-family:var(--sans)}
+.cv.is-dragging{cursor:grabbing}
+.world{position:absolute;left:0;top:0;width:3044px;height:1200px;transform-origin:0 0;will-change:transform}
+.wsvg{position:absolute;left:0;top:0;overflow:visible;display:block}
+.wsvg .gt{font:600 15px var(--sans);fill:#f1e7d8}
+.wsvg .nt{font:600 13px var(--sans);fill:#f1e7d8}
+.wsvg .tag{font:600 12px var(--sans);fill:#f1e7d8}
+.wsvg .pl{font:600 12px var(--sans);fill:#d2c4b3}
+.wsvg .ub{font:600 15px var(--sans);fill:#f1e7d8}
+.cards{position:absolute;left:0;top:0;width:3044px;height:1200px}
+
+/* toolkit cards (top) */
+.tk{position:absolute;box-sizing:border-box;background:#1f1917;border:1px solid #3a302b;border-radius:8px;padding:16px 18px;font:400 14px/1.45 var(--sans);color:#d2c4b3;overflow:hidden}
+.tk-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tk-h b{font-size:15px;font-weight:600;color:#f1e7d8;line-height:1.3}
+.tk-map{font-size:13px;color:#ab9b8c;white-space:nowrap}
+.tk-body{display:block;margin-top:10px}
+.tk.wide .tk-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.tk-n{font-size:14px;font-weight:600;color:#f1e7d8}
+.tk-c{margin-top:4px;font-size:14px;color:#d2c4b3}
+.tk-cap{font-size:13px;color:#ab9b8c}
+.tk ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.tk li{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:500;color:#f1e7d8}
+.tk li .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* badges (dark canvas) */
+.bi{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:5px;font:600 11px/1 var(--sans);white-space:nowrap;flex-shrink:0}
+.bi-inc{background:#2f3824;color:#c9d6ad}
+.bi-up{background:#26303c;color:#b9c8db}
+
+/* release-loop helper cards */
+.hp{position:absolute;box-sizing:border-box;background:#1f1917;border:1px solid #3a302b;border-radius:8px;padding:12px 14px;color:#d2c4b3;font:400 13px/1.4 var(--sans)}
+.hp-h{font-size:12px;color:#ab9b8c}
+.hp-f{margin-top:2px;font-size:13px;font-weight:600;color:#f1e7d8}
+.hp ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.hp li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:500;color:#f1e7d8}
+
+/* loop cards (bottom) */
+.lc{position:absolute;box-sizing:border-box;background:#1f1917;border:1px solid #3a302b;border-radius:8px;padding:18px 22px;color:#d2c4b3}
+.lc-t{font-size:17px;font-weight:600;color:#f1e7d8}
+.lc-s{margin-top:4px;font-size:14px;color:#d2c4b3}
+.flow{display:flex;align-items:center;gap:12px;margin-top:16px}
+.step{flex:1 1 0;min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 12px;background:#2c2420;border:1px solid #5e5048;border-radius:8px;font-size:13px;font-weight:600;line-height:1.35;color:#f1e7d8;overflow-wrap:anywhere}
+.step code{font:500 12px/1.35 var(--mono);color:#f1e7d8}
+.fa{flex:none;display:block}
+
+/* toolbar, legend, minimap (floating on canvas) */
+.tb{position:absolute;left:24px;top:24px;display:flex;align-items:center;gap:2px;height:40px;padding:0 6px;background:#221b18;border:1px solid #3a302b;border-radius:10px}
+.tbb{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:#f1e7d8;cursor:pointer;padding:0}
+.tbb:hover,.tbt:hover{background:#2c2420}
+.tbb:focus-visible,.tbt:focus-visible{outline:2px solid #e47b6e;outline-offset:2px}
+.tbz{min-width:52px;text-align:center;font:600 13px var(--sans);color:#f1e7d8}
+.tbs{width:1px;height:20px;background:#3a302b;margin:0 6px}
+.tbt{height:32px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#f1e7d8;font:500 13px var(--sans);cursor:pointer}
+.legend{position:absolute;left:24px;bottom:24px;padding:14px 16px;background:#221b18;border:1px solid #3a302b;border-radius:10px;display:grid;gap:8px;font:400 13px/1.3 var(--sans);color:#d2c4b3}
+.lg-h{font-size:13px;font-weight:600;color:#f1e7d8;margin-bottom:2px}
+.lg-r{display:flex;align-items:center;gap:10px}
+.lsw{display:inline-block;width:26px;height:16px;border-radius:4px;flex:none;box-sizing:border-box}
+.lsw-cov{background:#221b18;border:2px solid #e47b6e}
+.lsw-plain{background:#221b18;border:1px solid #5e5048}
+.lsw-band{background:transparent;border:1.5px dashed rgba(228,123,110,.55)}
+.lsw-loop{background:transparent;border-top:1.5px dashed #a89887;height:0;margin:8px 0}
+.mini{position:absolute;right:24px;bottom:24px;width:232px;padding:12px 14px 14px;background:#221b18;border:1px solid #3a302b;border-radius:10px}
+.mini-h{font:600 12px var(--sans);color:#d2c4b3;margin-bottom:8px}
+.mm-svg{display:block;width:200px;height:78px;cursor:pointer}
+
+/* ---------- Quick start "Next task" rail: sits in the 120px margin right of the wrap ---------- */
+@media (max-width: 1460px) {
+  .layers{margin-right:96px}
+}
+
+/* ---------- narrow screens (<= 900px): keep everything usable ---------- */
+@media (max-width: 900px) {
+  .hdr{height:auto}
+  .hdr-in{height:auto;grid-template-columns:1fr auto;row-gap:8px;padding:12px 0}
+  .nav{grid-column:1/-1;order:3;gap:16px;flex-wrap:wrap}
+  .hero{padding:64px 0 48px}
+  .hero h1{font-size:40px}
+  .hero-search-btn{padding:0 14px}
+  .tier,.blks,.srcs2,.cmds,.guide,.kinds,.tgrid,.ftr-in,.pair{grid-template-columns:minmax(0,1fr)}
+  .tier-you,.tier-run{height:auto}
+  .phases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rail{display:none}
+  .seg{max-width:100%;overflow-x:auto}
+  .search.sm{width:100%}
+  .drawer{width:100vw}
+  .ftr-links{justify-content:flex-start}
+}
+/* dialogs: hidden must win over .form{display:grid} */
+#entry[hidden],
+#finish[hidden] {
+  display: none;
+}
+/* dialogs open as modal (top layer): keep them inside the viewport on narrow screens */
+dialog.dialog {
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 96px);
+  overflow: auto;
+  box-sizing: border-box;
+}
+dialog.dialog::backdrop {
+  background: rgba(20, 14, 12, 0.45);
+}
+/* library: drawer is a fixed overlay on the viewport; [hidden] must win over .drawer/.scrim display */
+#lib-scrim, #detail { position: fixed; }
+#lib-scrim[hidden], #detail[hidden] { display: none; }
+#detail:focus { outline: none; }
+#detail:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.rstar { color: var(--accent); vertical-align: -2px; margin-right: 6px; flex-shrink: 0; }
+#lib-stage-list .empty, #results .empty, #lib-saved-list .empty { padding: 32px 0; display: grid; gap: 16px; justify-items: start; }
+#lib-stage-list .empty p, #results .empty p, #lib-saved-list .empty p { color: var(--ink-2); }
+/* Setup Overview canvas: responsive size, CSS dot grid, pan and focus states. */
+.cv{width:100%;height:calc(100vh - 72px - 72px);min-height:420px;background-color:#141110;background-image:radial-gradient(circle,#2e2724 1.2px,transparent 1.6px);background-size:24px 24px;cursor:grab;touch-action:none;user-select:none}
+.cv.is-dragging{cursor:grabbing}
+.cv:focus-visible{outline:2px solid #e47b6e;outline-offset:-2px}
+.cv .tb button:focus-visible,.cv .mini:focus-visible{outline:2px solid #e47b6e;outline-offset:1px}
+.cv .tbb,.cv .tbt{cursor:pointer}
+.cv .mini{cursor:pointer}
+
+
+/* Setup view is a full-window canvas: one dark title bar (tabs + subtitle + zoom toolbar of the active tab), then the canvas. No footer. */
+body[data-view="setup"] .ftr{display:none}
+.ov-bar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 24px;background:#1a1513;border-bottom:1px solid #2c2420;color:#f1e7d8}
+.ov-left{display:flex;align-items:center;gap:20px;min-width:0;flex:1}
+.ov-tabs{display:inline-flex;gap:2px;flex:none;padding:3px;background:#1f1917;border:1px solid #3a302b;border-radius:8px}
+.ov-tab{height:34px;padding:0 14px;border:0;border-radius:6px;background:transparent;font:600 14px/1 var(--sans);color:#ab9b8c;white-space:nowrap;cursor:pointer}
+.ov-tab:hover{color:#f1e7d8}
+.ov-tab[aria-selected="true"]{background:#2c2420;color:#f1e7d8;box-shadow:inset 0 -2px 0 #e47b6e}
+.ov-tab:focus-visible{outline:2px solid #e47b6e;outline-offset:1px}
+.ov-sub{min-width:0;font-size:13px;line-height:1.4;color:#ab9b8c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-bar .tb{position:static;flex:none}
+.ov-bar .tb button:focus-visible{outline:2px solid #e47b6e;outline-offset:1px}
+.ov-bar .tbb,.ov-bar .tbt{cursor:pointer}
+.setup-alt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* CI/CD Pipeline: second tab of the Setup view, shown in place of the Setup canvas. Rules scoped under .cicd. */
+.cicd{position:relative}
+.cicd .cicd-cv{height:calc(100vh - 72px - 72px);min-height:420px;cursor:grab}
+.cicd .cicd-cv.is-dragging{cursor:grabbing}
+.cicd .cicd-cv:focus-visible{outline:2px solid #e47b6e;outline-offset:-2px}
+.cicd .cicd-world{position:absolute;left:0;top:0;width:1440px;height:960px;transform-origin:0 0;will-change:transform;z-index:1}
+.cicd .cicd-wsvg{position:absolute;left:0;top:0;overflow:visible;display:block}
+.cicd .cicd-pl{font:600 12px var(--sans);fill:#d2c4b3}
+.cicd .cicd-cards{position:absolute;left:0;top:0;width:1440px;height:960px}
+.cicd .cicd-tk{position:absolute;box-sizing:border-box;background:#1f1917;border:1px solid #3a302b;border-radius:8px;padding:16px 18px;font:400 14px/1.45 var(--sans);color:#d2c4b3;overflow:hidden}
+.cicd .cicd-tk.cicd-ref{border:2px solid #e47b6e;padding:15px 17px}
+.cicd .cicd-tk-h b{display:block;font-size:15px;font-weight:600;color:#f1e7d8;line-height:1.3}
+.cicd .cicd-cap{margin:4px 0 0;font-size:13px;color:#ab9b8c}
+.cicd .cicd-tk ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.cicd .cicd-tk li{display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:500;color:#f1e7d8}
+.cicd .cicd-tk li::before{content:"\2022";color:#ab9b8c;flex:none}
+.cicd .cicd-tag{display:block;margin-top:12px;padding:4px 8px;border-radius:6px;background:#2c2420;border:1px solid #5e5048;font:600 12px/1.3 var(--sans);color:#d2c4b3;text-align:center}
+.cicd .cicd-lc{position:absolute;box-sizing:border-box;background:#1f1917;border:1px solid #3a302b;border-radius:8px;padding:18px 22px;color:#d2c4b3}
+.cicd .cicd-lc-t{margin:0;font-size:17px;font-weight:600;color:#f1e7d8}
+.cicd .cicd-lc-s{margin:4px 0 0;font-size:14px;color:#d2c4b3}
+.cicd .cicd-ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.cicd .cicd-step{min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 12px;background:#2c2420;border:1px solid #5e5048;border-radius:8px;font-size:13px;font-weight:600;line-height:1.35;color:#f1e7d8}
+@media (max-width:900px){.ov-sub{display:none}}
+/* theme toggle in the header: 40px circle, 1px line border */
+.hdr-end{display:flex;align-items:center;gap:8px}
+.theme-btn{width:40px;height:40px;padding:0;margin:0;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink-2);display:inline-grid;place-items:center;cursor:pointer}
+.theme-btn:hover{color:var(--ink);background:var(--surface-2)}
+
     </style>
   </head>
   <body>
-    <header>
-      <nav class="wrap">
-        <div class="brand">
-          <svg
-            width="34"
-            height="34"
-            viewBox="0 0 36 36"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path d="M3 29 16 5h5L8 29z" fill="#89edd0" />
-            <path d="m22 12 11 17h-7l-7-11z" fill="#fdfefb" />
-            <path d="M13 29l4-7h4l4 7z" fill="#f2bb71" /></svg
-          >Avdhesh Workbench <span class="ver">v@@VERSION@@</span>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="hdr">
+      <div class="wrap hdr-in">
+        <a class="wordmark" href="#/">Claude Code Library</a>
+        <nav class="nav" aria-label="Main">
+          <a href="#/library" data-nav="library">Library</a>
+          <a href="#/type-guide" data-nav="type-guide">Type guide</a>
+          <a href="#/setup" data-nav="setup">Setup</a>
+        </nav>
+        <div class="hdr-end">
+          <button type="button" id="theme" class="theme-btn" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
         </div>
-        <button id="guide">Quick start</button>
-      </nav>
+      </div>
     </header>
-    <div class="wrap">
-      <section class="hero">
-        <div class="line heading">
-          <h1>Engineering library</h1>
-          <button id="add" class="primary">+ Add entry</button>
-        </div>
-        <p class="muted">
-          Describe your task or browse by stage. Choose what fits your project.
-        </p>
-      </section>
-      <div class="qbox">
-        <svg
-          width="21"
-          height="21"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#486760"
-          stroke-width="2"
-        >
-          <circle cx="10" cy="10" r="7" />
-          <path d="m15 15 6 6" /></svg
-        ><input
-          id="search"
-          aria-label="Search the library"
-          placeholder="Try “review a pull request” or “map dependencies”"
-          type="search"
-        /><button id="clear">Clear</button>
+    <main id="content" tabindex="-1">
+      <div data-view="home">
+        <section class="hero">
+          <div class="wrap">
+            <h1>Find the right Claude Code tool for your task</h1>
+            <p class="lead">Search skills, agents, plugins and MCP servers, compare them, then run the one you pick.</p>
+            <form class="hero-search" id="hero-form" role="search">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="hero-search" type="search" aria-label="Search the library" placeholder="Search skills, agents, plugins, MCP servers…" autocomplete="off" />
+              <button type="submit" class="btn btn-primary hero-search-btn" id="home-cta">Search</button>
+            </form>
+            <p class="hero-meta"><a href="#/quick-start" id="guide">New here? Quick start →</a><span class="hero-dot" aria-hidden="true"></span><span>Nothing is installed from this page.</span></p>
+          </div>
+        </section>
+
+        <section class="block" id="quick-start">
+          <div class="wrap">
+            <header class="shead"><h2>Quick start</h2><p>Where the workspace fits in a project, and how to use it.</p></header>
+            <div class="layers">
+              <div class="tier tier-you">
+                <div class="tlabel">
+                  <div class="tlabel-row"><span class="tnum">1</span><h3>You</h3></div>
+                  <p class="sub">Start with the task you have.</p>
+                </div>
+                <div class="tbody">
+                  <div class="prompt"><span class="i-search" aria-hidden="true"></span><span>Help me define release scope</span></div>
+                </div>
+              </div>
+              <div class="conn" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 0.5V10"/><path d="M2.5 7 6 10.5 9.5 7"/></svg></div>
+              <div class="tier">
+                <div class="tlabel">
+                  <div class="tlabel-row"><span class="tnum">2</span><h3>Workspace</h3></div>
+                  <p class="sub">Find and compare, nothing runs.</p>
+                </div>
+                <div class="tbody">
+                  <div class="blks">
+                    <div class="blk"><b>Search this page</b><p class="sub">By text or by stage.</p></div>
+                    <div class="blk"><b class="mono">/avdhesh:find &lt;task&gt;</b><p class="sub">In Claude Code.</p></div>
+                    <div class="blk"><b>Compare</b><p class="sub">Type, source, stages and cautions.</p></div>
+                  </div>
+                </div>
+              </div>
+              <div class="conn" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 0.5V10"/><path d="M2.5 7 6 10.5 9.5 7"/></svg></div>
+              <div class="tier">
+                <div class="tlabel">
+                  <div class="tlabel-row"><span class="tnum">3</span><h3>Library</h3></div>
+                  <p class="sub">What you can choose from.</p>
+                </div>
+                <div class="tbody">
+                  <div class="srcs2">
+                    <div class="blk"><b>Catalog — Included and Upstream</b><p class="sub">Ships with this workspace or links to an external project.</p></div>
+                    <div class="blk"><b>Your entries — personal.json</b><p class="sub">Kept on your machine.</p></div>
+                  </div>
+                  <div class="chips" id="home-chips"></div>
+                </div>
+              </div>
+              <div class="conn" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 0.5V10"/><path d="M2.5 7 6 10.5 9.5 7"/></svg></div>
+              <div class="tier">
+                <div class="tlabel">
+                  <div class="tlabel-row"><span class="tnum">4</span><h3>Project lifecycle</h3></div>
+                  <p class="sub">Where it helps, L1 to L8.</p>
+                </div>
+                <div class="tbody">
+                  <div class="phases">
+                    <div class="phase"><h4>Plan</h4><div class="lvls">
+                      <div class="lvl is-on"><span class="lv-code">L1</span><span class="lv-name">Product Discovery</span></div>
+                      <div class="lvl is-on"><span class="lv-code">L2</span><span class="lv-name">Project Planning</span></div>
+                      <div class="lvl is-on"><span class="lv-code">L3</span><span class="lv-name">Specification and Design</span></div>
+                    </div></div>
+                    <div class="phase"><h4>Build</h4><div class="lvls">
+                      <div class="lvl is-on"><span class="lv-code">L4</span><span class="lv-name">Development</span></div>
+                      <div class="lvl is-on"><span class="lv-code">L5</span><span class="lv-name">Code Review</span></div>
+                    </div></div>
+                    <div class="phase"><h4>Ship</h4><div class="lvls">
+                      <div class="lvl is-on"><span class="lv-code">L6</span><span class="lv-name">Testing and QA</span></div>
+                      <div class="lvl is-on"><span class="lv-code">L7</span><span class="lv-name">Release Management</span></div>
+                    </div></div>
+                    <div class="phase"><h4>Run</h4><div class="lvls">
+                      <div class="lvl is-on"><span class="lv-code">L8</span><span class="lv-name">Maintenance and Improvement</span></div>
+                    </div></div>
+                  </div>
+                  <p class="univ">Universal entries apply at every level</p>
+                </div>
+              </div>
+              <div class="conn" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 0.5V10"/><path d="M2.5 7 6 10.5 9.5 7"/></svg></div>
+              <div class="tier tier-run">
+                <div class="tlabel">
+                  <div class="tlabel-row"><span class="tnum"><span class="i-check" aria-hidden="true"></span></span><h3>Run it</h3></div>
+                  <p class="sub">Outside this page.</p>
+                </div>
+                <div class="tbody">
+                  <p class="run-text">You run it yourself — in Claude Code. This page never runs or installs anything.</p>
+                </div>
+              </div>
+              <div class="rail" aria-hidden="true"><svg width="100" height="100%" overflow="visible"><line x1="0" y1="100%" x2="20" y2="100%"/><line x1="20" y1="100%" x2="20" y2="0"/><line x1="20" y1="0" x2="2" y2="0"/><polyline points="7,-5 0,0 7,5"/></svg><span class="rail-l">Next task</span></div>
+            </div>
+            <div class="qg">
+              <h3 class="qg-h">Commands</h3>
+              <div class="cmds">
+                <div class="cmd"><span class="cmd-l">Load</span><code>claude --plugin-dir ./plugins/avdhesh</code></div>
+                <div class="cmd"><span class="cmd-l">Ask</span><code>/avdhesh:find &lt;task&gt;</code></div>
+                <div class="cmd"><span class="cmd-l">Add</span><code>python3 toolkit add my-component.json</code></div>
+              </div>
+            </div>
+            <div class="qs-foot"><a class="btn btn-secondary" href="#/setup">Open Setup Overview<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+        </section>
+
+        <section class="block" id="type-guide">
+          <div class="wrap">
+            <header class="shead"><h2>What is what</h2><p>Every entry has a type and a source. Here is what they mean.</p></header>
+            <div class="guide">
+              <div>
+                <h3 class="colhead">Types</h3>
+                <div class="kinds" id="home-kinds"></div>
+              </div>
+              <div>
+                <h3 class="colhead">Sources</h3>
+                <div class="srcs">
+                  <div class="src"><span class="badge b-inc">Included</span><p>Ships with this workspace.</p></div>
+                  <div class="src"><span class="badge b-up">Upstream</span><p>An optional external project. Linked, never installed for you.</p></div>
+                  <div class="src"><span class="badge b-per">Personal</span><p>Your own resources, kept on your machine.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="library">
+          <div class="wrap">
+            <header class="shead shead-act"><div class="shead-t"><h2>Library</h2><p>Pick a stage to see what's available, or search everything.</p></div><button type="button" id="add" class="btn btn-secondary"><span class="i-plus" aria-hidden="true"></span>Add entry</button></header>
+            <div class="search lg"><span class="i-search" aria-hidden="true"></span><input id="home-search" type="search" aria-label="Search the library" autocomplete="off" /></div>
+            <div class="sgroups" id="home-stages"></div>
+            <p class="stage-note">Stages are hints, not steps. An entry can appear in more than one stage.</p>
+            <p class="stage-note"><a class="lib-saved-link" href="#/saved" id="home-saved">Saved (0)</a></p>
+          </div>
+        </section>
+
       </div>
-      <div id="tabs" class="tabs"></div>
-      <div class="bar">
-        <strong id="count" aria-live="polite"></strong>
-        <div class="filters">
-          <select id="kind" aria-label="Component type">
-            <option value="">All types</option></select
-          ><select id="access" aria-label="Availability">
-            <option value="">All sources</option></select
-          ><button class="reset" id="reset">Reset filters</button>
-        </div>
+      <div data-view="stage" hidden>
+        <div class="stagepage"><div class="wrap">
+          <nav class="crumb" aria-label="Breadcrumb"><a href="#/library">Library</a><span aria-hidden="true">/</span><span id="lib-crumb"></span></nav>
+          <header class="stagehead"><h1 id="lib-stage-title"></h1><p class="stageline" id="lib-stage-line"></p><p class="stagecount" id="lib-stage-count"></p></header>
+          <div class="controls"><div class="seg" role="group" aria-label="Stage" id="lib-seg"></div><div class="search sm"><span class="i-search-sm" aria-hidden="true"></span><input id="lib-stage-q" type="search" autocomplete="off" /></div></div>
+          <div id="lib-stage-list"></div>
+        </div></div>
+
       </div>
-      <main>
-        <section id="results" class="panel" aria-label="Results"></section>
-        <aside
-          class="panel"
-          id="detail"
-          aria-label="Selected component"
-          tabindex="-1"
-        ></aside>
-      </main>
-    </div>
-    <dialog id="help">
-      <h2>Start with a task</h2>
-      <p>
-        Use keywords or choose a stage. Select a card to see how to use it.
-        Stars keep a shortlist in this browser when local storage is available.
-      </p>
-      <p>
-        <b>Included</b> files ship in the workbench ZIP. <b>Upstream</b> entries
-        link to optional projects. <b>Personal</b> entries point to your own
-        resources. This page never runs or installs them.
-      </p>
-      <p>From the extracted folder, try one Claude Code session.</p>
-      <code>claude --plugin-dir ./plugins/avdhesh</code>
-      <p>Then ask inside Claude Code.</p>
-      <code>/avdhesh:find Help me define release scope</code>
-      <p>
-        To register a personal entry, copy and edit the example first, then run
-        the command below. Reopen the generated Library.html from the workbench
-        folder.
-      </p>
-      <code>python3 toolkit add my-component.json</code
-      ><button class="primary" id="close">Back to library</button>
-    </dialog>
-    <dialog id="editor">
-      <h2>Register a component</h2>
-      <p class="sub">
-        Prepare a personal entry locally. Keep passwords, API keys and private
-        tokens out of this file.
-      </p>
-      <form id="entry">
-        <div class="pair">
-          <label
-            >Name<input
-              id="ename"
-              required
-              maxlength="72"
-              placeholder="API checklist" /></label
-          ><label
-            >Unique ID<input
-              id="eid"
-              required
-              maxlength="64"
-              pattern="[a-z0-9]+(-[a-z0-9]+)*"
-              placeholder="my-api-checklist"
-          /></label>
+      <div data-view="search" hidden>
+        <section class="block first results-page"><div class="wrap">
+          <header class="shead"><h2>Library</h2><p>Pick a stage to see what's available, or search everything.</p></header>
+          <div class="search lg"><span class="i-search-lg" aria-hidden="true"></span><input id="search" type="search" aria-label="Search the library" autocomplete="off" /></div>
+          <div class="result-bar"><p class="result-count" id="count" aria-live="polite"></p><button type="button" class="btn btn-ghost" id="clear">Clear search</button></div>
+          <div id="results"></div>
+        </div></section>
+
+      </div>
+      <div data-view="saved" hidden>
+        <section class="block first"><div class="wrap">
+          <header class="shead"><h2>Saved</h2><p>Entries you saved in this browser.</p></header>
+          <div id="lib-saved-list"></div>
+        </div></section>
+
+      </div>
+      <div data-view="setup" hidden>
+        <div class="ov-bar">
+          <div class="ov-left">
+            <h1 class="setup-alt">Setup</h1>
+            <div class="ov-tabs" role="tablist" aria-label="Setup views">
+              <button type="button" role="tab" id="tab-setup" class="ov-tab" aria-selected="true" aria-controls="panel-setup" data-tab="setup">Setup Overview</button>
+              <button type="button" role="tab" id="tab-cicd" class="ov-tab" aria-selected="false" aria-controls="panel-cicd" tabindex="-1" data-tab="cicd">CI/CD Pipeline</button>
+            </div>
+            <p class="ov-sub" id="setup-sub">How a project moves from idea to release, and where this workspace helps.</p>
+          </div>
+          <div class="tb" id="tb-setup" role="toolbar" aria-label="Canvas view">
+            <button type="button" class="tbb" id="setup-zoom-out" aria-label="Zoom out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <span class="tbz" id="setup-zoom-label" aria-live="polite">100%</span>
+            <button type="button" class="tbb" id="setup-zoom-in" aria-label="Zoom in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+            <span class="tbs"></span>
+            <button type="button" class="tbt" id="setup-fit">Fit</button>
+            <button type="button" class="tbt" id="setup-reset">Reset</button>
+          </div>
+          <div class="tb" id="tb-cicd" role="toolbar" aria-label="CI/CD canvas view" hidden>
+              <button type="button" class="tbb" id="cicd-zoom-out" aria-label="Zoom out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <span class="tbz" id="cicd-zoom-label" aria-live="polite">100%</span>
+              <button type="button" class="tbb" id="cicd-zoom-in" aria-label="Zoom in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+              <span class="tbs"></span>
+              <button type="button" class="tbt" id="cicd-fit">Fit</button>
+              <button type="button" class="tbt" id="cicd-reset">Reset</button>
+          </div>
         </div>
-        <div class="pair">
-          <label>Component type<select id="ekind"></select></label
-          ><label
-            >Provider<input
-              id="eprovider"
-              required
-              maxlength="80"
-              value="My library"
-          /></label>
+        <div id="panel-setup" role="tabpanel" aria-labelledby="tab-setup">
+          <div class="cv" id="setup-canvas" tabindex="0" role="region" aria-roledescription="canvas" aria-label="Setup Overview diagram. Drag or use arrow keys to move, plus and minus to zoom, F to fit, 0 to reset.">
+            <div class="world" id="setup-world"></div>
+            <div class="legend">
+              <p class="lg-h">Legend</p>
+              <div class="lg-r"><span class="lsw lsw-cov"></span>Workspace covers this level</div>
+              <div class="lg-r"><span class="lsw lsw-plain"></span>Not covered yet</div>
+              <div class="lg-r"><span class="lsw lsw-band"></span>Universal entries apply everywhere</div>
+              <div class="lg-r"><span class="lsw lsw-loop"></span>Optional loop</div>
+            </div>
+            <div class="mini">
+              <p class="mini-h">Overview</p>
+              <svg class="mm-svg" id="setup-mini" width="200" height="78" viewBox="0 0 3044 1200" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+          </div>
+        <p class="setup-alt">Lifecycle L1–L8: product discovery, planning, specification and design, development, code review, testing and QA, release management, then maintenance and improvement. Levels outlined in red are covered by this workspace; L8 is not covered yet. Toolkit cards above each level list the components that help there. Dashed loops are optional, and Universal entries apply at every level.</p>
         </div>
-        <label
-          >What does it help with?<input
-            id="esummary"
-            required
-            maxlength="220"
-            placeholder="Check API compatibility before merge"
-        /></label>
-        <label
-          >Usage note<input
-            id="ecaution"
-            required
-            maxlength="220"
-            value="Check availability and permissions before use."
-        /></label>
-        <label
-          >File path or HTTPS link<input
-            id="esource"
-            required
-            maxlength="500"
-            placeholder="docs/api-checklist.md"
-        /></label>
-        <label
-          >Search keywords<input
-            id="etags"
-            required
-            maxlength="140"
-            placeholder="api, compatibility, release"
-        /></label>
+        <section class="cicd" id="panel-cicd" role="tabpanel" aria-labelledby="tab-cicd" hidden>
+          <div class="cv cicd-cv" id="cicd-canvas" tabindex="0" role="region" aria-roledescription="canvas" aria-label="CI/CD Pipeline diagram. Drag or use arrow keys to move, plus and minus to zoom, F to fit, 0 to reset.">
+            <div class="cicd-world" id="cicd-world">
+              <svg class="cicd-wsvg" width="1440" height="960" viewBox="0 0 1440 960" aria-hidden="true">
+                <!-- forward flow (solid) -->
+                <g fill="none" stroke="#a89887" stroke-width="1.5" stroke-linejoin="round">
+                  <path d="M256 128 H330"/>
+                  <path d="M546 128 H620"/>
+                  <path d="M836 128 H910"/>
+                  <path d="M1126 128 H1200"/>
+                  <path d="M1308 199 V400"/>
+                  <path d="M1200 428 H1126"/>
+                  <path d="M910 428 H836"/>
+                  <path d="M620 428 H546"/>
+                  <path d="M330 428 H256"/>
+                </g>
+                <!-- failure loops (dashed) -->
+                <g fill="none" stroke="#a89887" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5">
+                  <path d="M1018 100 V60 H148 V100"/>
+                  <path d="M1308 659 V750 H18 V218 H40"/>
+                  <path d="M728 627 V750"/>
+                  <path d="M438 549 V750"/>
+                </g>
+                <!-- arrowheads -->
+                <g fill="#a89887">
+                  <path d="M330 128 L320.5 123.5 L320.5 132.5 Z"/>
+                  <path d="M620 128 L610.5 123.5 L610.5 132.5 Z"/>
+                  <path d="M910 128 L900.5 123.5 L900.5 132.5 Z"/>
+                  <path d="M1200 128 L1190.5 123.5 L1190.5 132.5 Z"/>
+                  <path d="M1308 400 L1303.5 390.5 L1312.5 390.5 Z"/>
+                  <path d="M1126 428 L1135.5 423.5 L1135.5 432.5 Z"/>
+                  <path d="M836 428 L845.5 423.5 L845.5 432.5 Z"/>
+                  <path d="M546 428 L555.5 423.5 L555.5 432.5 Z"/>
+                  <path d="M256 428 L265.5 423.5 L265.5 432.5 Z"/>
+                  <path d="M148 100 L143.5 90.5 L152.5 90.5 Z"/>
+                  <path d="M40 218 L30.5 213.5 L30.5 222.5 Z"/>
+                </g>
+                <!-- edge labels -->
+                <text class="cicd-pl" x="293" y="104" text-anchor="middle">Local tests</text>
+                <text class="cicd-pl" x="293" y="118" text-anchor="middle">done</text>
+                <text class="cicd-pl" x="583" y="122" text-anchor="middle">Push / PR</text>
+                <text class="cicd-pl" x="873" y="122" text-anchor="middle">CI trigger</text>
+                <text class="cicd-pl" x="1163" y="104" text-anchor="middle">Tests</text>
+                <text class="cicd-pl" x="1163" y="118" text-anchor="middle">passed</text>
+                <text class="cicd-pl" x="1320" y="305">Image built</text>
+                <text class="cicd-pl" x="1163" y="404" text-anchor="middle">Push</text>
+                <text class="cicd-pl" x="1163" y="418" text-anchor="middle">image</text>
+                <text class="cicd-pl" x="873" y="422" text-anchor="middle">CD pulls</text>
+                <text class="cicd-pl" x="583" y="404" text-anchor="middle">Tests</text>
+                <text class="cicd-pl" x="583" y="418" text-anchor="middle">passed</text>
+                <text class="cicd-pl" x="293" y="422" text-anchor="middle">Approved</text>
+                <!-- failure labels as pills on the loops -->
+                <rect x="976" y="69" width="84" height="22" rx="11" fill="#2c2420" stroke="#5e5048" stroke-width="1"/>
+                <text class="cicd-pl" x="1018" y="84" text-anchor="middle">Tests fail</text>
+                <rect x="1252" y="715" width="112" height="22" rx="11" fill="#2c2420" stroke="#5e5048" stroke-width="1"/>
+                <text class="cicd-pl" x="1308" y="730" text-anchor="middle">Validation fails</text>
+                <rect x="678" y="715" width="100" height="22" rx="11" fill="#2c2420" stroke="#5e5048" stroke-width="1"/>
+                <text class="cicd-pl" x="728" y="730" text-anchor="middle">Dev tests fail</text>
+                <rect x="390" y="715" width="96" height="22" rx="11" fill="#2c2420" stroke="#5e5048" stroke-width="1"/>
+                <text class="cicd-pl" x="438" y="730" text-anchor="middle">UAT rejected</text>
+                <rect x="674" y="739" width="400" height="22" rx="11" fill="#2c2420" stroke="#5e5048" stroke-width="1"/>
+                <text class="cicd-pl" x="874" y="754" text-anchor="middle">Pipeline failed: fix the issue and return to L4 Development</text>
+              </svg>
+              <div class="cicd-cards">
+                <div class="cicd-tk cicd-ref" style="left:40px;top:100px;width:216px">
+                  <div class="cicd-tk-h"><b>L4 — Development</b></div>
+                  <p class="cicd-cap">Start here</p>
+                  <ul><li>Implementation</li><li>Refactoring and local validation</li></ul>
+                </div>
+                <div class="cicd-tk" style="left:330px;top:100px;width:216px">
+                  <div class="cicd-tk-h"><b>L4.1 — Local testing</b></div>
+                  <p class="cicd-cap">Developer's machine</p>
+                  <ul><li>Write application code</li><li>Write test scripts</li><li>Execute local tests</li><li>Fix issues</li></ul>
+                </div>
+                <div class="cicd-tk" style="left:620px;top:100px;width:216px">
+                  <div class="cicd-tk-h"><b>Azure Repos</b></div>
+                  <ul><li>Source code</li><li>Test scripts</li><li>Dockerfile</li><li>Pipeline YAML</li></ul>
+                </div>
+                <div class="cicd-tk" style="left:910px;top:100px;width:216px">
+                  <div class="cicd-tk-h"><b>CI Stage 1 — Source-code validation</b></div>
+                  <ul><li>Static code analysis</li><li>Unit testing</li><li>Integration testing</li><li>Dependency security scanning</li></ul>
+                  <span class="cicd-tag">↩ Tests fail: back to L4</span>
+                </div>
+                <div class="cicd-tk" style="left:1200px;top:100px;width:216px">
+                  <div class="cicd-tk-h"><b>CI Stage 2 — Build Docker image</b></div>
+                  <ul><li>Artifact creation</li></ul>
+                </div>
+                <div class="cicd-tk" style="left:1200px;top:400px;width:216px">
+                  <div class="cicd-tk-h"><b>CI Stage 3 — Artifact validation</b></div>
+                  <ul><li>Container vulnerability scanning</li><li>Container startup testing</li><li>Image configuration validation</li><li>Container-based integration testing</li></ul>
+                </div>
+                <div class="cicd-tk" style="left:910px;top:400px;width:216px">
+                  <div class="cicd-tk-h"><b>Container (image) registry</b></div>
+                  <ul><li>Validated image is pushed here</li><li>Example tag: backend:101</li></ul>
+                </div>
+                <div class="cicd-tk" style="left:620px;top:400px;width:216px">
+                  <div class="cicd-tk-h"><b>CD — Dev environment</b></div>
+                  <p class="cicd-cap">Pulls the image from the registry</p>
+                  <ul><li>Smoke test</li><li>API integration test</li><li>End-to-end test</li><li>Performance test</li><li>Manual QA testing</li></ul>
+                </div>
+                <div class="cicd-tk" style="left:330px;top:400px;width:216px">
+                  <div class="cicd-tk-h"><b>CD — UAT environment</b></div>
+                  <p class="cicd-cap">Same pipeline, same image</p>
+                  <ul><li>User acceptance testing</li><li>Business requirement validation</li></ul>
+                </div>
+                <div class="cicd-tk" style="left:40px;top:400px;width:216px">
+                  <div class="cicd-tk-h"><b>CD — Production</b></div>
+                  <ul><li>Release after UAT approval</li></ul>
+                  <span class="cicd-tag">→ Continue at L5 Code Review</span>
+                </div>
+                <!-- environment ladder card, below the flow -->
+                <div class="cicd-lc" style="left:320px;top:778px;width:830px">
+                  <p class="cicd-lc-t">Environment ladders by project size</p>
+                  <p class="cicd-lc-s">The flow above draws Dev, UAT and Prod. Add or remove environments to match the project.</p>
+                  <div class="cicd-ladder">
+                    <div class="cicd-step">Small: Dev, Prod</div>
+                    <div class="cicd-step">Medium: Dev, Test, Prod</div>
+                    <div class="cicd-step">Enterprise: Dev, QA, UAT, Prod</div>
+                    <div class="cicd-step">Highly regulated: Dev, QA, UAT, Staging, Prod</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="legend">
+              <p class="lg-h">Legend</p>
+              <div class="lg-r"><span class="lsw lsw-cov"></span>Workspace level (L4)</div>
+              <div class="lg-r"><span class="lsw lsw-plain"></span>Pipeline stage</div>
+              <div class="lg-r"><span class="lsw lsw-loop"></span>Failure returns to L4</div>
+            </div>
+            <div class="mini">
+              <p class="mini-h">Overview</p>
+              <svg class="mm-svg" id="cicd-mini" width="200" height="78" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <rect x="40" y="100" width="216" height="250" fill="#2c2420" stroke="#e47b6e" stroke-width="8"/>
+                <rect x="330" y="100" width="216" height="250" fill="#4a3a33"/>
+                <rect x="620" y="100" width="216" height="250" fill="#4a3a33"/>
+                <rect x="910" y="100" width="216" height="250" fill="#4a3a33"/>
+                <rect x="1200" y="100" width="216" height="250" fill="#4a3a33"/>
+                <rect x="40" y="400" width="216" height="250" fill="#4a3a33"/>
+                <rect x="330" y="400" width="216" height="250" fill="#4a3a33"/>
+                <rect x="620" y="400" width="216" height="250" fill="#4a3a33"/>
+                <rect x="910" y="400" width="216" height="250" fill="#4a3a33"/>
+                <rect x="1200" y="400" width="216" height="250" fill="#4a3a33"/>
+                <rect x="320" y="778" width="830" height="150" fill="#2c2420"/>
+                <rect id="cicd-mini-view" x="0" y="0" width="0" height="0" fill="rgba(228,123,110,0.10)" stroke="#e47b6e" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              </svg>
+            </div>
+          </div>
+          <p class="setup-alt">CI/CD pipeline: L4 Development and L4.1 local testing push to Azure Repos. CI Stage 1 validates the source code, CI Stage 2 builds the Docker image and CI Stage 3 validates the artifact. The validated image is pushed to the container registry. CD deploys the same image to Dev, then UAT, then Production, and Production continues at L5 Code Review. Failed tests or validation return to L4 Development. An environment ladder card lists Dev, UAT and Prod layouts for small, medium, enterprise and highly regulated projects.</p>
+        </section>
+
+      </div>
+    </main>
+    <div class="scrim" id="lib-scrim" hidden></div>
+    <aside class="drawer" id="detail" aria-label="Selected component" tabindex="-1" hidden></aside>
+
+    <footer class="ftr">
+      <div class="wrap ftr-in">
         <div>
-          <b class="sub">Stage hints</b>
-          <div id="checks"></div>
+          <a class="wordmark" href="#/">Workspace</a>
+          <p class="sub ftr-ver">v@@VERSION@@</p>
         </div>
-        <p id="feedback" class="sub" role="alert"></p>
-        <div class="actions">
-          <button type="submit" class="primary">Download entry</button
-          ><button type="button" id="cancel" class="smallbtn">Cancel</button>
+        <div>
+          <p class="sub">Works offline. This page never runs or installs anything.</p>
         </div>
-      </form>
-      <div id="finish" hidden>
-        <p>
-          From the extracted workbench folder, import your downloaded file. Adjust
-          the path if you saved it elsewhere.
-        </p>
-        <code id="importcmd"></code>
-        <p>
-          Reopen the workbench's Library.html after import. Your downloaded JSON
-          registers a description only. The referenced component must be
-          installed or created separately.
-        </p>
-        <button id="done" class="primary">Done</button>
+        <nav class="ftr-links" aria-label="Footer">
+          <a href="#/library">Library</a><a href="#/quick-start">Quick start</a
+          ><a href="#/type-guide">Type guide</a><a href="#/setup">Setup Overview</a
+          ><a href="#/" data-open="add">Add entry</a>
+        </nav>
       </div>
+    </footer>
+    <dialog id="help" class="dialog dlg-quick" aria-labelledby="help-title">
+        <div class="dlg-head">
+            <div>
+                <h2 id="help-title">Quick start</h2>
+                <p class="sub">Three steps to use the library from Claude Code.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-icon" aria-label="Close" data-close>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <div class="qsteps">
+            <article class="qstep">
+                <span class="tnum">1</span>
+                <div>
+                    <h3>Load the plugin</h3>
+                    <p>Start Claude Code from the extracted folder with the plugin loaded.</p>
+                    <div class="codebox">
+                        <code>claude --plugin-dir ./plugins/avdhesh</code>
+                        <button type="button" class="btn btn-secondary" data-copy="claude --plugin-dir ./plugins/avdhesh">Copy</button>
+                    </div>
+                </div>
+            </article>
+            <article class="qstep">
+                <span class="tnum">2</span>
+                <div>
+                    <h3>Ask inside Claude Code</h3>
+                    <p>Describe the task. Find compares options and recommends only. It never runs them.</p>
+                    <div class="codebox">
+                        <code>/avdhesh:find &lt;task&gt;</code>
+                        <button type="button" class="btn btn-secondary" data-copy="/avdhesh:find &lt;task&gt;">Copy</button>
+                    </div>
+                </div>
+            </article>
+            <article class="qstep">
+                <span class="tnum">3</span>
+                <div>
+                    <h3>Register your own entry</h3>
+                    <p>Prepare a JSON file for a personal resource, then import it with the toolkit.</p>
+                    <div class="codebox">
+                        <code>python3 toolkit add my-component.json</code>
+                        <button type="button" class="btn btn-secondary" data-copy="python3 toolkit add my-component.json">Copy</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <p class="sub qnote">Select an entry in the library to see how to run it.</p>
+        <div class="dlg-foot">
+            <a class="btn btn-secondary" href="#/setup" data-close>Open Setup Overview &rarr;</a>
+            <button type="button" class="btn btn-primary" id="close">Back to library</button>
+        </div>
     </dialog>
+    <dialog id="editor" class="dialog dlg-add" aria-labelledby="editor-title">
+        <div class="dlg-head">
+            <div>
+                <h2 id="editor-title">Add entry</h2>
+                <p class="sub">Prepare a personal entry locally. Keep passwords, API keys and private tokens out of this file.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-icon" aria-label="Close" data-close>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <form id="entry" class="form">
+            <div class="pair">
+                <label class="fld">
+                    <span>Name</span>
+                    <input id="ename" required maxlength="72" placeholder="API checklist" />
+                    <span class="help">Shown in the library list.</span>
+                </label>
+                <label class="fld">
+                    <span>Unique ID</span>
+                    <input id="eid" required maxlength="64" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="my-api-checklist" />
+                    <span class="help">Lowercase letters, numbers and hyphens.</span>
+                </label>
+            </div>
+            <div class="pair">
+                <label class="fld">
+                    <span>Component type</span>
+                    <select id="ekind"></select>
+                    <span class="help">What kind of resource this is. See What is what.</span>
+                </label>
+                <label class="fld">
+                    <span>Provider</span>
+                    <input id="eprovider" required maxlength="80" value="My library" />
+                    <span class="help">Who maintains it. Use your own name or team.</span>
+                </label>
+            </div>
+            <label class="fld">
+                <span>What does it help with?</span>
+                <input id="esummary" required maxlength="220" placeholder="Check API compatibility before merge" />
+                <span class="help">One sentence. Shown under the name.</span>
+            </label>
+            <label class="fld">
+                <span>Usage note</span>
+                <input id="ecaution" required maxlength="220" value="Check availability and permissions before use." />
+                <span class="help">Shown in Before you choose.</span>
+            </label>
+            <label class="fld">
+                <span>File path or HTTPS link</span>
+                <input id="esource" required maxlength="500" placeholder="docs/api-checklist.md" />
+                <span class="help">Where the resource lives. Nothing is fetched or installed.</span>
+            </label>
+            <label class="fld">
+                <span>Search keywords</span>
+                <input id="etags" required maxlength="140" placeholder="api, compatibility, release" />
+                <span class="help">Comma-separated. Used by search.</span>
+            </label>
+            <div class="fld">
+                <span>Stage hints</span>
+                <div class="checks" id="checks"></div>
+                <span class="help">Hints, not steps. Pick at least one.</span>
+            </div>
+            <p id="feedback" class="errmsg" role="alert"></p>
+            <div class="dlg-foot">
+                <button type="button" id="cancel" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary">Download entry</button>
+            </div>
+        </form>
+        <div id="finish" hidden>
+            <p>From the extracted workbench folder, import your downloaded file. Adjust the path if you saved it elsewhere.</p>
+            <div class="codebox">
+                <code id="importcmd"></code>
+                <button type="button" class="btn btn-secondary" data-copy-target="importcmd">Copy</button>
+            </div>
+            <p>Reopen the workbench's Library.html after import. Your downloaded JSON registers a description only. The referenced component must be installed or created separately.</p>
+            <div class="dlg-foot">
+                <button type="button" id="done" class="btn btn-primary">Done</button>
+            </div>
+        </div>
+    </dialog>
+
     <div id="toast" role="status"></div>
-    <script type="application/json" id="data">
-      @@RECORDS@@
-    </script>
+    <script type="application/json" id="data">@@RECORDS@@</script>
     <script>
       "use strict";
+      // ---------- core (shared by every view) ----------
       const $ = (id) => document.getElementById(id),
         rows = JSON.parse($("data").textContent);
-      const labels = {
-        L1: "Discovery",
-        L2: "Management",
-        L3: "Engineering",
-        L4: "Quality & release",
-        U: "Universal",
-      };
+      // Levels L1 to L8 (names as in the Setup Overview), then Universal.
+      const STAGES = [
+        ["L1", "Product Discovery", "Understand the problem and shape the idea into a request."],
+        ["L2", "Project Planning", "Plan scope, priorities and the path to release."],
+        ["L3", "Specification and Design", "Turn the request into a spec, a technical design and tasks."],
+        ["L4", "Development", "Write, refactor and debug the code."],
+        ["L5", "Code Review", "Check quality, architecture and security before merge."],
+        ["L6", "Testing and QA", "Run tests and confirm the acceptance criteria are met."],
+        ["L7", "Release Management", "Document, version and approve the release."],
+        ["L8", "Maintenance and Improvement", "Monitor, triage bugs and feed improvements back into the backlog."],
+        ["U", "Universal", "Useful at any stage of the work."],
+      ];
+      // Home grouping of the level cards; Universal gets its own group.
+      const STAGE_GROUPS = [
+        ["Plan", ["L1", "L2", "L3"]],
+        ["Build", ["L4"]],
+        ["Ship and run", ["L5", "L6", "L7", "L8"]],
+        ["Universal", ["U"]],
+      ];
+      const STAGE_CODES = STAGES.map((s) => s[0]);
+      const labels = Object.fromEntries(STAGES.map((s) => [s[0], s[1]]));
+      const STAGE_LINE = Object.fromEntries(STAGES.map((s) => [s[0], s[2]]));
+      const stageTitle = (c) => (c === "U" ? "Universal" : `${c} — ${labels[c]}`);
+      // Setup Overview diagram keeps its original group names (its text must not change).
+      const DIAGRAM_GROUP = { L1: "Discovery", L2: "Management", L3: "Engineering", L4: "Quality & release" };
       const access = {
         included: "Included",
-        personal: "Personal",
         reference: "Upstream",
+        personal: "Personal",
       };
-      const main = document.querySelector("main"),
-        narrow = () => matchMedia("(max-width:850px)").matches;
-      let stage = "",
-        active = "",
-        savedOnly = false,
-        saved = new Set(),
-        timer;
-      try {
-        saved = new Set(
-          JSON.parse(localStorage.getItem("avdhesh-shortlist-v1") || "[]"),
-        );
-      } catch {}
-      const text = (tag, s, cls = "") => {
-        let e = document.createElement(tag);
+      const SRC_MEANING = {
+        included: "Ships with this workspace.",
+        reference: "An optional external project. Linked, never installed for you.",
+        personal: "Your own resources, kept on your machine.",
+      };
+      // The 11 catalog types (type guide, Add entry form), then the other kinds toolkit accepts.
+      const GUIDE_TYPES = ["skill", "agent", "plugin", "mcp", "memory", "template", "instruction", "tool", "rule", "workflow", "reference-material"];
+      const TYPE_ORDER = [...GUIDE_TYPES, "command", "hook", "configuration", "script"];
+      const TYPE_NAME = {
+        skill: "Skill", agent: "Agent", plugin: "Plugin", mcp: "MCP", memory: "Memory",
+        template: "Template", instruction: "Instruction", tool: "Tool", rule: "Rule",
+        workflow: "Workflow", "reference-material": "Reference material",
+        command: "Command", hook: "Hook", configuration: "Configuration", script: "Script",
+      };
+      const TYPE_PLURAL = {
+        skill: "Skills", agent: "Agents", plugin: "Plugins", mcp: "MCP", memory: "Memory",
+        template: "Templates", instruction: "Instructions", tool: "Tools", rule: "Rules",
+        workflow: "Workflows", "reference-material": "Reference material",
+        command: "Commands", hook: "Hooks", configuration: "Configurations", script: "Scripts",
+      };
+      const KIND_LINE = {
+        skill: "Instructions Claude loads for a specific task, run with a slash command.",
+        agent: "A separate Claude helper with its own instructions and tools.",
+        mcp: "A server that gives Claude access to an outside tool or service.",
+        plugin: "A bundle of skills, agents or commands you install together.",
+        memory: "Persistent notes or context kept across Claude sessions.",
+        tool: "A separate program that does one job. You run it yourself.",
+        template: "A starting document to copy into a project and fill in.",
+        rule: "Written guidance for Claude in a project. It cannot enforce permissions.",
+        instruction: "Project guidance, such as a CLAUDE.md file, read at session start.",
+        workflow: "A checklist of steps for one kind of task. Steps are optional.",
+        "reference-material": "Docs or guides to read for background. Nothing to run.",
+        command: "A shortcut you invoke explicitly, such as a slash command.",
+        hook: "An action that runs automatically on an event in Claude Code.",
+        configuration: "Settings that shape the environment, such as settings.json.",
+        script: "A reusable script that automates one operation.",
+      };
+      const typeIndex = (k) => {
+        const i = TYPE_ORDER.indexOf(k);
+        return i < 0 ? TYPE_ORDER.length : i;
+      };
+      const typeName = (k) => TYPE_NAME[k] || k;
+      const typePlural = (k) => TYPE_PLURAL[k] || k;
+      const kindLine = (k) => KIND_LINE[k] || "";
+
+      // ---------- DOM helpers (build nodes; never parse record data as HTML) ----------
+      const text = (tag, s = "", cls = "") => {
+        const e = document.createElement(tag);
         e.textContent = s;
-        e.className = cls;
+        if (cls) e.className = cls;
         return e;
       };
       function btn(label, fn, cls = "") {
         const el = text("button", label, cls);
-        el.onclick = fn;
+        el.type = "button";
+        if (fn) el.onclick = fn;
         return el;
       }
+      function wrap(cls, ...children) {
+        const el = text("div", "", cls);
+        el.append(...children);
+        return el;
+      }
+      const svgNS = "http://www.w3.org/2000/svg";
+      function svgEl(tag, attrs = {}) {
+        const node = document.createElementNS(svgNS, tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+        return node;
+      }
+      const PATHS = {
+        skill: ["M12 3.5c.6 4.3 2.7 6.4 7 7-4.3.6-6.4 2.7-7 7-.6-4.3-2.7-6.4-7-7 4.3-.6 6.4-2.7 7-7z"],
+        agent: ["M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z", "M4.5 21c.6-4.2 3.6-6.6 7.5-6.6s6.9 2.4 7.5 6.6"],
+        template: ["M7 3h7l5 5v13H7z", "M14 3v5h5", "M10 13h6", "M10 17h4"],
+        rule: ["M12 3l7 2.8V11c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V5.8z", "M9 12l2.2 2.2L15 10"],
+        instruction: ["M3 5.5C3 4.7 3.7 4 4.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4.5c-.8 0-1.5-.7-1.5-1.5z", "M21 5.5c0-.8-.7-1.5-1.5-1.5H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5.5c.8 0 1.5-.7 1.5-1.5z"],
+        workflow: ["M6 4v5", "M6 15v5", "M6 9c0 3 2 4.5 6 4.5h4", "M16 11.5l3 2.5-3 2.5"],
+        plugin: ["M12 3l8 4.5v9L12 21l-8-4.5v-9z", "M4 7.5l8 4.5 8-4.5", "M12 12v9"],
+        memory: ["M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3v12c0 1.7-3.1 3-7 3s-7-1.3-7-3z", "M5 6c0 1.7 3.1 3 7 3s7-1.3 7-3", "M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"],
+        tool: ["M14 4a5 5 0 0 0-4.6 6.9L4 16l4 4 5.1-5.4A5 5 0 0 0 20 10l-3 3-3-3 3-3a5 5 0 0 0-3-3z"],
+        mcp: ["M9 3v5", "M15 3v5", "M7 8h10v4a5 5 0 0 1-10 0z", "M12 17v4"],
+        "reference-material": ["M5 4h11a3 3 0 0 1 3 3v12.5H8a3 3 0 0 0-3 3z", "M5 4v15.5", "M9 8.5h5", "M9 12h5"],
+        command: ["M5 8l4 4-4 4", "M12 17h7"],
+        hook: ["M8 4v9a4 4 0 0 0 8 0v-2", "M13 14l3-3 3 3"],
+        configuration: ["M4 7h10", "M18 7h2", "M4 17h4", "M12 17h8", "M14 5v4", "M8 15v4"],
+        script: ["M7 3h10v18H7z", "M10 8h4", "M10 12h4", "M10 16h2"],
+        search: ["M10.5 4.5a6 6 0 1 0 0 12 6 6 0 0 0 0-12z", "M15 15l5 5"],
+        plus: ["M12 5v14", "M5 12h14"],
+        minus: ["M5 12h14"],
+        star: ["M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.2l-4.8 2.7.9-5.4-3.9-3.8 5.4-.8z"],
+        copy: ["M9 9h10v11H9z", "M5 15V5h10"],
+        check: ["M5 12.5l4.2 4.2L19 7.5"],
+        alert: ["M12 4l9 16H3z", "M12 10v4", "M12 17.2v.3"],
+        close: ["M6 6l12 12", "M18 6L6 18"],
+        arrow: ["M5 12h14", "M13 6l6 6-6 6"],
+        down: ["M12 4v15", "M6 13l6 6 6-6"],
+        sun: ["M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z", "M12 2.5v2", "M12 19.5v2", "M2.5 12h2", "M19.5 12h2", "M5.3 5.3l1.4 1.4", "M17.3 17.3l1.4 1.4", "M5.3 18.7l1.4-1.4", "M17.3 6.7l1.4-1.4"],
+        moon: ["M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"],
+      };
+      // icon("skill", 20) or icon("search", 16): returns an inline <svg>, stroke = currentColor.
+      function icon(name, size = 20) {
+        const s = svgEl("svg", {
+          width: size, height: size, viewBox: "0 0 24 24", fill: "none",
+          stroke: "currentColor", "stroke-width": 1.5, "stroke-linecap": "round",
+          "stroke-linejoin": "round", "aria-hidden": "true", focusable: "false",
+        });
+        for (const d of PATHS[name] || PATHS.skill) s.append(svgEl("path", { d }));
+        return s;
+      }
+      const BCLS = { included: "b-inc", reference: "b-up", personal: "b-per" };
+      const badge = (a) => text("span", access[a] || a, "badge " + (BCLS[a] || ""));
+
+      // ---------- data helpers ----------
       // Included sources are relative to plugins/avdhesh; "../x/" is another workbench plugin.
       function filePath(d) {
         if (d.access !== "included") return d.source;
@@ -809,35 +1208,19 @@
           ? "plugins/" + d.source.slice(3)
           : "plugins/avdhesh/" + d.source;
       }
-      function wrap(cls, ...children) {
-        const el = text("div", "", cls);
-        el.append(...children);
-        return el;
-      }
-      const cap = (s) =>
-        s === "mcp" ? "MCP" : s.slice(0, 1).toUpperCase() + s.slice(1);
-      const status = (d) => text("span", access[d.access], "badge " + d.access);
+      const inStage = (code) => rows.filter((d) => d.stages.includes(code));
+      const countBy = (list) => {
+        const c = {};
+        for (const d of list) c[d.kind] = (c[d.kind] || 0) + 1;
+        return c;
+      };
+      const byName = (a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+
+      // ---------- search (mirrors toolkit score(); keep in sync) ----------
       const words = (s) => new Set(s.toLowerCase().match(/[a-z0-9]+/g) || []);
       const stop = words(
         "i am want to can you me the a an my in from of this have with what and how on for where do is would should like use need help which options are available by it we at as",
       );
-      const kinds = [...new Set(rows.map((d) => d.kind))].sort();
-      for (const k of kinds) $("kind").add(new Option(cap(k), k));
-      for (const [k, v] of Object.entries(access))
-        $("access").add(new Option(v, k));
-      function msg(s) {
-        $("toast").textContent = s;
-        clearTimeout(timer);
-        timer = setTimeout(() => ($("toast").textContent = ""), 2400);
-      }
-      async function copy(s) {
-        try {
-          await navigator.clipboard.writeText(s);
-          msg("Copied to clipboard");
-        } catch {
-          window.prompt("Copy this text", s);
-        }
-      }
       function rank(d, q) {
         const fields = [
           words(d.name + " " + d.id),
@@ -851,386 +1234,1526 @@
           0,
         );
       }
-      function tabs() {
-        const node = $("tabs");
-        node.replaceChildren();
-        for (const [k, v] of Object.entries({ "": "All stages", ...labels })) {
-          const b = btn("", () => {
-            stage = k;
-            refresh();
-          });
-          if (k && k !== "U") b.append(text("span", k, "step"));
-          b.append(v);
-          b.setAttribute("aria-pressed", k === stage);
-          node.append(b);
-        }
-        const star = btn(
-          "★ Saved (" + rows.filter((d) => saved.has(d.id)).length + ")",
-          () => {
-            savedOnly = !savedOnly;
-            refresh();
-          },
-        );
-        star.setAttribute("aria-pressed", savedOnly);
-        node.append(star);
-      }
-      function highlight() {
-        for (const node of $("results").children)
-          node.setAttribute("aria-pressed", node.dataset.key === active);
-      }
-      function show(d) {
-        const e = $("detail");
-        e.replaceChildren();
-        const back = btn("← All results", () => {
-          main.classList.remove("detail");
-          const prev = [...$("results").children].find(
-            (x) => x.dataset.key === active,
-          );
-          if (prev) prev.focus();
-        });
-        back.id = "back";
-        e.append(back);
-        const star = btn(
-          saved.has(d.id) ? "★" : "☆",
-          () => {
-            if (saved.has(d.id)) saved.delete(d.id);
-            else saved.add(d.id);
-            try {
-              localStorage.setItem(
-                "avdhesh-shortlist-v1",
-                JSON.stringify([...saved]),
-              );
-            } catch {
-              msg("Saved for this tab only");
-            }
-            refresh(true);
-            if ($("pin")) $("pin").focus({ preventScroll: true });
-          },
-          "star",
-        );
-        star.id = "pin";
-        star.setAttribute("aria-label", "Save " + d.name);
-        star.setAttribute("aria-pressed", saved.has(d.id));
-        e.append(
-          wrap(
-            "line",
-            text("span", cap(d.kind) + "  /  " + d.provider, "eyebrow"),
-            star,
-          ),
-          text("h2", d.name),
-          wrap("meta", status(d), text("span", d.id, "mono muted")),
-          text("p", d.summary),
-        );
-        const stages = wrap("meta");
-        for (const s of d.stages)
-          stages.append(
-            btn(
-              labels[s],
-              () => {
-                stage = s;
-                refresh();
-              },
-              "tag",
-            ),
-          );
-        e.append(stages);
-        e.append(
-          wrap("note", text("b", "Before you choose"), text("span", d.caution)),
-          document.createElement("hr"),
-        );
-        const upstream = d.source.startsWith("https://");
-        e.append(
-          text(
-            "div",
-            d.access === "reference"
-              ? "Upstream reference"
-              : d.command
-                ? "Claude Code command"
-                : "Source file",
-            "eyebrow",
-          ),
-        );
-        if (upstream) {
-          const link = text("a", "View " + d.provider + " source ↗");
-          link.href = d.source;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          e.append(link);
-        }
-        if (d.command || !upstream)
-          e.append(
-            text(
-              "code",
-              d.command ||
-                filePath(d),
-            ),
-          );
-        e.append(
-          text(
-            "p",
-            d.access === "reference"
-              ? "Optional external project. Installation status is unknown."
-              : d.access === "personal"
-                ? "User-registered entry. Check availability before use."
-                : d.command
-                  ? "Run inside Claude Code with the plugin loaded."
-                  : d.kind === "agent"
-                    ? "Ask Claude Code to use the avdhesh:scope-auditor agent."
-                    : d.kind === "plugin" && d.access === "included"
-                    ? "Separate plugin in this workbench. Its README explains how to install it."
-                    : "Open this file in the extracted workbench and adapt it to your project.",
-            "sub",
-          ),
-        );
-        const actions = wrap("actions");
-        if (d.command || !upstream)
-          actions.append(
-            btn(
-              d.command ? "Copy command" : "Copy path",
-              () =>
-                copy(
-                  d.command ||
-                    filePath(d),
-                ),
-              "primary",
-            ),
-          );
-        actions.append(
-          btn(
-            "Copy lookup prompt",
-            () =>
-              copy(
-                "/avdhesh:find Compare " +
-                  d.id +
-                  " with other options for " +
-                  ($("search").value.trim() || "this task: [describe task]") +
-                  ". Recommend only.",
-              ),
-            upstream ? "primary" : "smallbtn",
-          ),
-        );
-        e.append(actions);
-      }
-      function refresh(keep = false) {
-        if (!keep) main.classList.remove("detail");
-        tabs();
-        const q = [...words($("search").value)].filter((t) => !stop.has(t));
-        const matches = rows
-          .filter(
-            (d) =>
-              (!stage || d.stages.includes(stage)) &&
-              (!savedOnly || saved.has(d.id)) &&
-              ["kind", "access"].every(
-                (k) => !$(k).value || d[k] === $(k).value,
-              ),
-          )
+      // Ranked matches; empty query returns everything (optionally within a stage).
+      function search(query, stage = "") {
+        const q = [...words(query)].filter((t) => !stop.has(t));
+        return rows
+          .filter((d) => !stage || d.stages.includes(stage))
           .map((d) => [d, rank(d, q)])
-          .filter((pair) => !q.length || pair[1])
+          .filter((p) => !q.length || p[1])
           .sort((a, b) => b[1] - a[1])
-          .map((pair) => pair[0]);
-        $("count").textContent =
-          matches.length + " of " + rows.length + " components";
-        const results = $("results");
-        results.replaceChildren();
-        if (!matches.length) {
-          main.classList.remove("detail");
-          results.append(
-            wrap(
-              "empty",
-              text(
-                "p",
-                "No matching components. Try a shorter keyword or a different filter.",
-              ),
-              btn("Show everything", reset, "primary"),
-            ),
-          );
-          $("detail").hidden = true;
-          return;
-        }
-        $("detail").hidden = false;
-        const selected =
-          (keep && matches.find((d) => d.id === active)) || matches[0];
-        active = selected.id;
-        for (const d of matches) {
-          const icons = {
-            skill: "S",
-            agent: "A",
-            template: "T",
-            instruction: "I",
-            workflow: "W",
-            mcp: "M",
-            memory: "M",
-            plugin: "P",
-            rule: "R",
-            tool: "T",
-            hook: "H",
-          };
-          const b = btn(
-            "",
-            () => {
-              active = d.id;
-              highlight();
-              show(d);
-              if (narrow()) {
-                main.classList.add("detail");
-                $("detail").focus();
-                $("detail").scrollIntoView({ block: "start" });
-              }
-            },
-            "row",
-          );
-          b.dataset.key = d.id;
-          const title = text("span", "", "line");
-          title.append(
-            text("strong", (saved.has(d.id) ? "★ " : "") + d.name),
-            status(d),
-          );
-          const stack = text("span", "", "text");
-          stack.append(
-            title,
-            text("span", d.summary, "mini"),
-            text(
-              "span",
-              [
-                cap(d.kind),
-                d.provider,
-                d.stages.map((s) => (s === "U" ? "Universal" : s)).join(" · "),
-              ].join("   /   "),
-              "meta",
-            ),
-          );
-          b.append(
-            text("span", icons[d.kind], "tile mono"),
-            stack,
-            text("span", "›", "arrow"),
-          );
-          results.append(b);
-        }
-        highlight();
-        show(selected);
+          .map((p) => p[0]);
       }
 
-      if (narrow()) $("search").placeholder = "Try “map dependencies”";
-      for (const k of [...new Set([...kinds, "hook"])].sort())
-        $("ekind").add(new Option(cap(k), k));
-      for (const k of Object.keys(labels)) {
-        const l = text("label", "");
-        const c = document.createElement("input");
-        c.type = "checkbox";
-        c.value = k;
-        c.defaultChecked = k === "U";
-        l.append(c, k === "U" ? "Universal" : k);
-        $("checks").append(l);
+      // ---------- toast, clipboard ----------
+      let toastTimer;
+      function msg(s) {
+        $("toast").textContent = s;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => ($("toast").textContent = ""), 2400);
       }
-      $("add").onclick = () => {
-        $("entry").reset();
-        $("entry").style.display = "grid";
-        $("ekind").value = "skill";
-        $("finish").hidden = true;
-        $("feedback").textContent = "";
-        $("editor").showModal();
-      };
-      $("cancel").onclick = $("done").onclick = () => $("editor").close();
-      $("ename").oninput = () => {
-        if (!$("eid").dataset.manual)
-          $("eid").value = $("ename")
-            .value.toLowerCase()
-            .replace(/[^a-z0-9]+/g, "-")
-            .slice(0, 64)
-            .replace(/^-|-$/g, "");
-      };
-      $("eid").oninput = () => {
-        $("eid").dataset.manual = "true";
-      };
-      $("entry").onreset = () => {
-        delete $("eid").dataset.manual;
-      };
-      $("entry").onsubmit = (event) => {
-        event.preventDefault();
-        const record = {
-          access: "personal",
-          stages: [...document.querySelectorAll("#checks input:checked")].map(
-            (i) => i.value,
-          ),
-          tags: [
-            ...new Set(
-              $("etags")
-                .value.toLowerCase()
-                .split(/[,\s]+/)
-                .filter(Boolean),
-            ),
-          ],
-        };
-        for (const k of [
-          "id",
-          "name",
-          "kind",
-          "provider",
-          "summary",
-          "caution",
-          "source",
-        ])
-          record[k] = $("e" + k).value.trim();
-        const err = (s) => ($("feedback").textContent = s);
-        if (
-          !record.stages.length ||
-          !record.tags.length ||
-          Object.values(record).some((v) => v === "")
-        )
-          return err("Complete all fields and select at least one stage.");
-        if (rows.some((d) => d.id === record.id))
-          return err("Choose a new ID. That ID is already in this library.");
-        if (record.source.includes("\\") || record.source.startsWith("//"))
-          return err(
-            "Use forward slashes in a relative path or an HTTPS link.",
-          );
-        if (record.source.includes(":")) {
-          try {
-            const url = new URL(record.source);
-            if (
-              !record.source.startsWith("https://") ||
-              url.username ||
-              url.password ||
-              /\s/.test(record.source)
-            )
-              throw Error();
-          } catch {
-            return err(
-              "Choose a valid HTTPS link without credentials or a local path.",
-            );
-          }
+      async function copy(s) {
+        try {
+          await navigator.clipboard.writeText(s);
+          msg("Copied to clipboard");
+        } catch {
+          window.prompt("Copy this text", s);
         }
-        const a = document.createElement("a");
-        a.download = record.id + ".json";
-        a.href = URL.createObjectURL(
-          new Blob([JSON.stringify(record, null, 2)], {
-            type: "application/json",
+      }
+
+      // ---------- shortlist (localStorage key must stay avdhesh-shortlist-v1) ----------
+      let saved = new Set();
+      try {
+        saved = new Set(
+          JSON.parse(localStorage.getItem("avdhesh-shortlist-v1") || "[]"),
+        );
+      } catch {}
+      function toggleSave(id) {
+        if (saved.has(id)) saved.delete(id);
+        else saved.add(id);
+        try {
+          localStorage.setItem("avdhesh-shortlist-v1", JSON.stringify([...saved]));
+        } catch {
+          msg("Saved for this tab only");
+        }
+        App.emit("saved");
+      }
+
+      // ---------- router ----------
+      // Routes: #/ (home)  #/quick-start #/type-guide #/library (home, scrolled to that section)
+      //         #/library/L3 (stage page)  #/search (search results)  #/saved  #/setup
+      const App = {
+        views: {}, // name -> { render(params) }  registered by each view file
+        listeners: {},
+        query: "", // current library search text, shared by home search and the search view
+        on(ev, fn) {
+          (this.listeners[ev] ||= []).push(fn);
+        },
+        emit(ev, arg) {
+          for (const fn of this.listeners[ev] || []) fn(arg);
+        },
+        go(hash) {
+          if (location.hash === hash) route();
+          else location.hash = hash;
+        },
+      };
+      function parseRoute() {
+        const h = location.hash.replace(/^#\/?/, "");
+        if (h === "how" || h === "setup") return { view: "setup", tab: "setup" };
+        if (h === "setup/cicd") return { view: "setup", tab: "cicd" };
+        const parts = h.split("/");
+        if (parts[0] === "library" && STAGE_CODES.includes(parts[1]))
+          return { view: "stage", stage: parts[1] };
+        if (parts[0] === "search") return { view: "search" };
+        if (parts[0] === "saved") return { view: "saved" };
+        if (["quick-start", "type-guide", "library"].includes(parts[0]))
+          return { view: "home", section: parts[0] };
+        return { view: "home", section: "" };
+      }
+      let currentView = "";
+      function route() {
+        const r = parseRoute();
+        const changed = r.view !== currentView;
+        currentView = r.view;
+        document.body.dataset.view = r.view;
+        for (const s of document.querySelectorAll("[data-view]"))
+          s.hidden = s.dataset.view !== r.view;
+        // Nav state: Library for stage/search/saved and #/library, Type guide for #/type-guide,
+        // Setup for both Setup tabs. Plain home (#/) underlines nothing.
+        const navKey =
+          r.view === "setup" ? "setup"
+          : ["stage", "search", "saved"].includes(r.view) ? "library"
+          : r.view === "home" && r.section === "library" ? "library"
+          : r.view === "home" && r.section === "type-guide" ? "type-guide"
+          : "";
+        for (const a of document.querySelectorAll("[data-nav]"))
+          if (a.dataset.nav === navKey) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        App.emit("close-drawer");
+        const v = App.views[r.view];
+        if (v) v.render(r);
+        if (r.view === "home" && r.section) {
+          const target = $(r.section);
+          if (target) target.scrollIntoView({ block: "start" });
+        } else if (changed || r.view !== "home") window.scrollTo(0, 0);
+      }
+      addEventListener("hashchange", route);
+
+      // ---------- home view ----------
+      {
+        const homeView = document.querySelector('[data-view="home"]');
+
+        // Placeholder icons from the static markup.
+        for (const s of homeView.querySelectorAll(".i-check")) s.replaceWith(icon("check", 16));
+        for (const s of homeView.querySelectorAll(".i-search"))
+          s.replaceWith(icon("search", s.closest(".prompt") ? 16 : 20));
+
+        // Tier 3 chips: one per kind with entries; count desc, ties by type order.
+        const kindCounts = countBy(rows);
+        const chipKinds = Object.keys(kindCounts).sort(
+          (a, b) => kindCounts[b] - kindCounts[a] || typeIndex(a) - typeIndex(b),
+        );
+        $("home-chips").append(
+          ...chipKinds.map((k) => {
+            const chip = text("span", "", "tchip");
+            chip.append(
+              icon(k, 16),
+              text("span", k === "reference-material" ? "Reference" : typePlural(k)),
+              text("b", String(kindCounts[k])),
+            );
+            return chip;
           }),
         );
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-        $("entry").style.display = "none";
-        $("finish").hidden = false;
-        $("importcmd").textContent =
-          "python3 toolkit add ~/Downloads/" + a.download;
-      };
-      function reset() {
-        stage = "";
-        savedOnly = false;
-        for (const k of ["kind", "access", "search"]) $(k).value = "";
-        refresh();
+
+        // Type guide: one entry per catalog type.
+        $("home-kinds").append(
+          ...GUIDE_TYPES.map((k) => {
+            const kind = text("div", "", "kind");
+            const ticon = text("span", "", "ticon");
+            ticon.append(icon(k, 20));
+            const body = text("div");
+            body.append(text("b", typeName(k)), text("p", kindLine(k)));
+            kind.append(ticon, body);
+            return kind;
+          }),
+        );
+
+        // Library search: any typed text hands off to the search view.
+        const search = $("home-search");
+        search.placeholder = `Search all ${rows.length} components, e.g. “review a pull request”`;
+        const commitSearch = () => {
+          const value = search.value.trim();
+          if (!value) return false;
+          App.query = value;
+          search.value = "";
+          App.go("#/search");
+          return true;
+        };
+        search.addEventListener("input", commitSearch);
+        search.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter") return;
+          e.preventDefault();
+          commitSearch();
+        });
+
+        // Hero search: same hand-off as the library search (App.query -> #/search).
+        const heroSearch = $("hero-search");
+        $("hero-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const value = heroSearch.value.trim();
+          if (!value) {
+            heroSearch.focus();
+            return;
+          }
+          App.query = value;
+          heroSearch.value = "";
+          App.go("#/search");
+        });
+
+        // Level cards, grouped. A level with no entries is a non-link card.
+        const levelCard = ([code, label, line]) => {
+          const list = inStage(code);
+          const n = list.length;
+          const has = n > 0;
+          const card = text("a", "", "scard");
+          card.append(text("span", code, "scode"), text("h4", label, "sname"), text("p", line, "sline"));
+          card.href = `#/library/${code}`;
+          if (!has) {
+            card.setAttribute("aria-label", stageTitle(code));
+            return card;
+          }
+          card.setAttribute("aria-label", `${stageTitle(code)}, ${n} components`);
+          const counts = countBy(list);
+          const ordered = Object.keys(counts).sort(
+            (a, b) => counts[b] - counts[a] || typeIndex(a) - typeIndex(b),
+          );
+          const more = ordered.length - 3;
+          const breakdown = text("p", "", "sbreak");
+          breakdown.append(
+            ordered
+              .slice(0, 3)
+              .map((k) => `${typePlural(k)} ${counts[k]}`)
+              .join(" · "),
+          );
+          if (more > 0) breakdown.append(" ", text("span", `+${more} more`, "more"));
+          card.append(text("p", `${n} components`, "scount"), breakdown);
+          return card;
+        };
+        $("home-stages").append(
+          ...STAGE_GROUPS.map(([title, codes]) => {
+            const group = text("section", "", "sgroup");
+            group.setAttribute("aria-label", title);
+            group.append(
+              text("h3", title, "sgroup-h"),
+              wrap("stages", ...codes.map((c) => levelCard(STAGES.find((s) => s[0] === c)))),
+            );
+            return group;
+          }),
+        );
+
+        // Saved count, kept in step with the shortlist.
+        const updateSaved = () => {
+          const count = rows.filter((d) => saved.has(d.id)).length;
+          $("home-saved").textContent = `Saved (${count})`;
+        };
+        App.on("saved", updateSaved);
+        updateSaved();
+
+        App.views.home = {
+          render() {
+            updateSaved();
+          },
+        };
       }
-      $("guide").onclick = () => $("help").showModal();
-      $("close").onclick = () => $("help").close();
-      $("reset").onclick = reset;
-      $("clear").onclick = () => {
-        $("search").value = "";
-        refresh();
-        $("search").focus();
-      };
-      $("search").oninput = () => refresh();
-      $("kind").onchange = $("access").onchange = () => refresh();
-      refresh();
+
+      // ---------- library: stage page, search results, saved list, detail drawer ----------
+      {
+        const $scrim = $("lib-scrim"),
+          $drawer = $("detail");
+        let libStage = "U"; // stage shown on the stage page
+        let openId = ""; // id of the entry shown in the drawer ("" when closed)
+        let opener = null; // row element that opened the drawer (focus returns here)
+        let pinBtn = null; // Save button inside the drawer
+
+        // Visible view container name, or "".
+        const visibleView = () => {
+          const v = document.querySelector("[data-view]:not([hidden])");
+          return v ? v.dataset.view : "";
+        };
+        // Row element for an entry in the visible view.
+        const findRow = (id) => {
+          const v = document.querySelector("[data-view]:not([hidden])");
+          return v ? v.querySelector(`.row[data-id="${CSS.escape(id)}"]`) : null;
+        };
+        const emptyBox = (message, action, label) => {
+          const box = wrap("empty", text("p", message));
+          box.append(btn(label, action, "btn btn-secondary"));
+          return box;
+        };
+
+        // Entry rows grouped by kind, in TYPE_ORDER (unknown kinds last).
+        function libRow(d, chips, sel) {
+          const isSel = d.id === sel;
+          const row = btn("", () => openDrawer(d, row), "row" + (isSel ? " sel" : ""));
+          row.dataset.id = d.id;
+          row.setAttribute("aria-pressed", String(isSel));
+          const name = text("span", "", "rname");
+          if (saved.has(d.id)) {
+            const star = icon("star", 14);
+            star.setAttribute("class", "rstar");
+            name.append(star);
+          }
+          name.append(document.createTextNode(d.name));
+          const rtext = wrap("rtext", name, text("span", d.summary, "rsum"));
+          const tags = chips
+            ? d.stages.map((s) => {
+                const t = text("span", s, "tag tag-s");
+                t.title = stageTitle(s);
+                return t;
+              })
+            : [];
+          row.append(rtext, wrap("rright", ...tags, badge(d.access)));
+          return row;
+        }
+
+        function libSections(items, { chips = false, sel = "" } = {}) {
+          const groups = new Map();
+          for (const d of items) {
+            if (!groups.has(d.kind)) groups.set(d.kind, []);
+            groups.get(d.kind).push(d);
+          }
+          const kinds = [...groups.keys()].sort((a, b) => typeIndex(a) - typeIndex(b));
+          const grid = wrap("tgrid");
+          for (const k of kinds) {
+            const list = groups.get(k);
+            const n = list.length;
+            const scroll = n > 6;
+            const plural = typePlural(k);
+
+            const head = text("header", "", "thead");
+            const ticon = text("span", "", "ticon");
+            ticon.append(icon(k, 20));
+            const heading = text("h3", plural, "tname");
+            heading.append(text("span", String(n), "tcount"));
+            head.append(ticon, wrap("", heading, text("p", kindLine(k), "tline")));
+
+            const panel = text("div", "", "tpanel" + (scroll ? " is-scroll" : ""));
+            panel.tabIndex = scroll ? 0 : -1;
+            if (scroll) panel.setAttribute("aria-label", `${plural}, ${n} entries, scrollable`);
+            panel.append(...list.map((d) => libRow(d, chips, sel)));
+
+            const sec = text("section", "", "tsec");
+            sec.setAttribute("aria-label", plural);
+            sec.append(head, panel);
+            if (scroll) sec.append(text("p", `Scroll for more. ${n} in total.`, "scroll-hint"));
+            grid.append(sec);
+          }
+          return grid;
+        }
+        App.sections = libSections;
+
+        // ---------- stage page ----------
+        // false: level pages show one tile per type (opens in place, placeholder inside).
+        // true: level pages list every entry again (the list code below is kept as-is).
+        const SHOW_LEVEL_ENTRIES = false;
+        let openTiles = new Set(); // kinds whose tile is open; reset when the level changes
+        let tilesFor = "";
+
+        function renderTiles() {
+          if (tilesFor !== libStage) {
+            openTiles = new Set();
+            tilesFor = libStage;
+          }
+          const grid = wrap("ltiles");
+          const kinds = [...GUIDE_TYPES].sort((a, b) => typeIndex(a) - typeIndex(b));
+          for (const k of kinds) {
+            const isOpen = openTiles.has(k);
+            const tile = wrap("ltile" + (isOpen ? " is-open" : ""));
+            tile.dataset.kind = k;
+            const panelId = "ltp-" + k;
+            const head = text("button", "", "ltile-h");
+            head.type = "button";
+            head.setAttribute("aria-expanded", String(isOpen));
+            head.setAttribute("aria-controls", panelId);
+            const ticon = text("span", "", "ticon");
+            ticon.append(icon(k, 20));
+            const names = wrap("ltile-t", text("span", typePlural(k), "ltile-name"), text("span", kindLine(k), "ltile-sum"));
+            const chev = icon("down", 18);
+            chev.setAttribute("class", "ltile-chev");
+            head.append(ticon, names, chev);
+            head.onclick = (e) => {
+              const fromKeyboard = e.detail === 0;
+              if (openTiles.has(k)) openTiles.delete(k);
+              else openTiles.add(k);
+              renderStageList();
+              // Keep keyboard focus on the same tile after re-render; mouse clicks leave focus alone.
+              if (fromKeyboard) {
+                const again = document.querySelector(`#lib-stage-list .ltile[data-kind="${k}"] .ltile-h`);
+                if (again) again.focus();
+              }
+            };
+            const body = wrap("ltile-body");
+            body.id = panelId;
+            body.setAttribute("role", "region");
+            body.setAttribute("aria-label", typePlural(k));
+            body.hidden = !isOpen;
+            if (isOpen) {
+              body.append(text("p", "Nothing added here yet.", "ltile-empty"), text("p", "Entries for this level will appear here later.", "ltile-later"));
+            }
+            tile.append(head, body);
+            grid.append(tile);
+          }
+          return grid;
+        }
+
+        function renderStageList() {
+          if (!SHOW_LEVEL_ENTRIES) {
+            $("lib-stage-list").replaceChildren(renderTiles());
+            return;
+          }
+          const q = $("lib-stage-q").value.trim();
+          const list = q ? search(q, libStage) : inStage(libStage).sort(byName);
+          const target = $("lib-stage-list");
+          if (!list.length) {
+            target.replaceChildren(
+              emptyBox("No matches in this stage.", () => {
+                App.query = q;
+                App.go("#/search");
+              }, "Search all stages"),
+            );
+            return;
+          }
+          target.replaceChildren(libSections(list, { sel: openId }));
+          if (openId) opener = findRow(openId) || opener;
+        }
+
+        App.views.stage = {
+          render(r) {
+            libStage = r.stage;
+            const items = inStage(libStage);
+            $("lib-crumb").textContent = stageTitle(libStage);
+            $("lib-stage-title").textContent = stageTitle(libStage);
+            $("lib-stage-line").textContent = STAGE_LINE[libStage];
+            $("lib-stage-count").textContent = `${items.length} components in ${
+              new Set(items.map((d) => d.kind)).size
+            } types`;
+            $("lib-stage-count").hidden = !SHOW_LEVEL_ENTRIES;
+            $("lib-seg").replaceChildren(
+              ...STAGE_CODES.map((c) => {
+                const on = c === libStage;
+                const b = btn(c, () => App.go("#/library/" + c), "seg-b" + (on ? " on" : ""));
+                b.title = stageTitle(c);
+                b.setAttribute("aria-label", stageTitle(c));
+                b.setAttribute("aria-pressed", String(on));
+                return b;
+              }),
+            );
+            const q = $("lib-stage-q");
+            q.value = "";
+            q.placeholder = `Search in ${libStage}`;
+            q.setAttribute("aria-label", `Search in ${libStage}`);
+            q.closest(".search").hidden = !SHOW_LEVEL_ENTRIES;
+            renderStageList();
+          },
+        };
+        $("lib-stage-q").addEventListener("input", renderStageList);
+
+        // ---------- search results ----------
+        function renderResults() {
+          const q = App.query.trim();
+          const list = search(App.query);
+          const n = list.length;
+          const count = $("count");
+          if (q) {
+            count.replaceChildren(
+              text("b", `${n} ${n === 1 ? "result" : "results"}`),
+              document.createTextNode(` for “${q}” across all stages`),
+            );
+          } else {
+            count.replaceChildren(text("b", `${n} components`), document.createTextNode(" in the library"));
+          }
+          const target = $("results");
+          if (!n) {
+            target.replaceChildren(
+              emptyBox(
+                "No matching components. Try a shorter keyword or pick a stage.",
+                () => App.go("#/library"),
+                "Back to Library",
+              ),
+            );
+          } else {
+            target.replaceChildren(libSections(list, { chips: true, sel: openId }));
+          }
+          if (openId) opener = findRow(openId) || opener;
+        }
+
+        App.views.search = {
+          render() {
+            const input = $("search");
+            input.value = App.query;
+            input.focus();
+            input.setSelectionRange(input.value.length, input.value.length);
+            renderResults();
+          },
+        };
+        $("search").addEventListener("input", (e) => {
+          App.query = e.target.value;
+          renderResults();
+        });
+        $("search").addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !e.target.value) App.go("#/library");
+        });
+        $("clear").addEventListener("click", () => {
+          App.query = "";
+          $("search").value = "";
+          renderResults();
+          $("search").focus();
+        });
+
+        // ---------- saved list ----------
+        function renderSaved() {
+          const list = rows.filter((d) => saved.has(d.id));
+          const target = $("lib-saved-list");
+          if (!list.length) {
+            target.replaceChildren(
+              emptyBox("Nothing saved yet. Open an entry and choose Save.", () => App.go("#/library"), "Browse the Library"),
+            );
+            return;
+          }
+          target.replaceChildren(libSections(list, { chips: true, sel: openId }));
+          if (openId) opener = findRow(openId) || opener;
+        }
+
+        App.views.saved = {
+          render() {
+            renderSaved();
+          },
+        };
+
+        // ---------- detail drawer ----------
+        const block = (title, ...kids) => {
+          const s = text("section", "", "dblock");
+          s.append(text("h3", title), ...kids);
+          return s;
+        };
+
+        function lookupPrompt(d) {
+          return (
+            "/avdhesh:find Compare " +
+            d.id +
+            " with other options for " +
+            (App.query.trim() || "this task: [describe task]") +
+            ". Recommend only."
+          );
+        }
+
+        function renderDrawer(d) {
+          const isSaved = saved.has(d.id);
+
+          const pin = btn(isSaved ? "Saved" : "Save", () => toggleSave(d.id), "btn btn-secondary");
+          pin.id = "pin";
+          pin.prepend(icon("star", 16));
+          pin.setAttribute("aria-label", `Save ${d.name}`);
+          pin.setAttribute("aria-pressed", String(isSaved));
+          pinBtn = pin;
+
+          const close = btn("", closeDrawer, "btn btn-ghost btn-icon");
+          close.id = "back";
+          close.setAttribute("aria-label", "Close details");
+          close.append(icon("close", 16));
+
+          const head = wrap("dhead", text("h2", d.name), wrap("dacts", pin, close));
+
+          const isRef = d.access === "reference";
+          const copyTarget = d.command || (isRef ? d.source : filePath(d));
+          const copyLabel = d.command ? "Copy command" : isRef ? "Copy link" : "Copy path";
+          const codeBtn = btn(copyLabel, () => copy(copyTarget), "btn btn-secondary dcopy");
+          codeBtn.prepend(icon("copy", 16));
+          const codebox = wrap("codebox", text("code", copyTarget), codeBtn);
+
+          let note;
+          if (d.command) note = "Run inside Claude Code with the plugin loaded.";
+          else if (isRef) note = "Optional external project. Installation status is unknown.";
+          else if (d.access === "personal") note = "User-registered entry. Check availability before use.";
+          else if (d.kind === "agent") note = "Ask Claude Code to use the avdhesh:scope-auditor agent.";
+          else note = "Open this file in the extracted workbench and adapt it to your project.";
+
+          const how = [codebox, text("p", note, "note")];
+          if (d.source.startsWith("https://")) {
+            const link = text("a", `View ${d.provider} source ↗`);
+            link.href = d.source;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            how.push(link);
+          }
+          how.push(btn("Copy lookup prompt", () => copy(lookupPrompt(d)), "btn btn-ghost"));
+
+          const kv = document.createElement("dl");
+          kv.className = "kv";
+          const availability = text("dd", "", "");
+          availability.append(badge(d.access), text("span", SRC_MEANING[d.access], "sub"));
+          kv.append(
+            text("dt", "Provider"),
+            text("dd", d.provider),
+            text("dt", "Source"),
+            text("dd", filePath(d), "mono"),
+            text("dt", "Availability"),
+            availability,
+          );
+
+          const typeP = text("p", "", "dtype");
+          typeP.append(text("b", typeName(d.kind)));
+
+          const stageTags = wrap(
+            "tags",
+            ...d.stages.map((s) => {
+              const a = text("a", stageTitle(s), "tag");
+              a.href = "#/library/" + s;
+              return a;
+            }),
+          );
+
+          const caution = wrap("caution", icon("alert", 20), text("p", d.caution));
+
+          $drawer.replaceChildren(
+            head,
+            block("What it does", text("p", d.summary)),
+            block("Type", typeP, text("p", kindLine(d.kind), "sub")),
+            block("Stages", stageTags, text("p", "Hints, not steps. Use any stage you like.", "sub")),
+            block("How to run it", ...how),
+            block("Where it comes from", kv),
+            block("Before you choose", caution),
+          );
+        }
+
+        function markRows() {
+          for (const r of document.querySelectorAll(".row[data-id]")) {
+            const on = !$drawer.hidden && r.dataset.id === openId;
+            r.classList.toggle("sel", on);
+            r.setAttribute("aria-pressed", String(on));
+          }
+        }
+
+        function openDrawer(d, rowEl) {
+          openId = d.id;
+          opener = rowEl || findRow(d.id);
+          renderDrawer(d);
+          $scrim.hidden = false;
+          $drawer.hidden = false;
+          markRows();
+          $drawer.focus({ preventScroll: true });
+        }
+
+        function closeDrawer() {
+          if ($drawer.hidden) return;
+          $drawer.hidden = true;
+          $scrim.hidden = true;
+          const back = opener && opener.isConnected ? opener : null;
+          openId = "";
+          opener = null;
+          pinBtn = null;
+          markRows();
+          if (back) back.focus({ preventScroll: true });
+        }
+
+        $scrim.addEventListener("click", closeDrawer);
+        document.addEventListener("keydown", (e) => {
+          if ($drawer.hidden) return;
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeDrawer();
+            return;
+          }
+          if (e.key !== "Tab") return;
+          // Keep Tab inside the drawer: wrap from last to first and back.
+          const items = [
+            ...$drawer.querySelectorAll("a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])"),
+          ];
+          if (!items.length) return;
+          const first = items[0];
+          const last = items[items.length - 1];
+          const a = document.activeElement;
+          const inside = $drawer.contains(a) && a !== $drawer;
+          if (e.shiftKey && (!inside || a === first)) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (!inside || a === last)) {
+            e.preventDefault();
+            first.focus();
+          }
+        });
+
+        App.on("close-drawer", closeDrawer);
+        App.on("open-detail", (d) => openDrawer(d));
+        App.on("saved", () => {
+          if (openId && pinBtn) {
+            const isSaved = saved.has(openId);
+            pinBtn.replaceChildren(icon("star", 16), document.createTextNode(isSaved ? "Saved" : "Save"));
+            pinBtn.setAttribute("aria-pressed", String(isSaved));
+          }
+          const view = visibleView();
+          if (view === "stage") renderStageList();
+          else if (view === "search") renderResults();
+          else if (view === "saved") renderSaved();
+          markRows();
+        });
+
+        // Replace the search glyph placeholders once.
+        for (const s of document.querySelectorAll(".i-search-sm")) s.replaceWith(icon("search", 16));
+        for (const s of document.querySelectorAll(".i-search-lg")) s.replaceWith(icon("search", 20));
+      }
+
+      // ---------- Setup Overview (canvas diagram; geometry from overview.py) ----------
+      {
+        // Natural diagram coordinates (px). Level groups L1..L8 sit left to right.
+        const GW = 300, GH = 340, GX0 = 56, STEP = 376, T = 300;
+        const W_NAT = 3044, H_NAT = 1200;
+        const HELP_TOP = T + 372;
+        const CARD_BOTTOM = 256;
+        const ARROW = "#a89887", RED = "#e47b6e", EDGE = "#5e5048";
+        const X = (i) => GX0 + (i - 1) * STEP;      // group left edge
+        const gapC = (i) => X(i) + GW + 38;          // centre of gap between level i and i+1
+        const cx = (i) => X(i) + 150;                // centre of level i
+        const nodeY = (k) => T + 72 + k * 96;        // node top, k = node index
+
+        // title, node labels (one or two lines), covered by the workspace
+        const LEVELS = [
+          { title: "L1 — Product Discovery", covered: true, nodes: [["Idea and brainstorming"], ["Requirements discovery"], ["Feasibility and PRD"]] },
+          { title: "L2 — Project Planning", covered: true, nodes: [["Architecture and technology", "decisions"], ["MVP, roadmap and versioning"], ["Release scope approval"]] },
+          { title: "L3 — Specification and Design", covered: true, nodes: [["Feature specification"], ["Clarification and", "technical design"], ["Task breakdown and", "consistency checks"]] },
+          { title: "L4 — Development", covered: true, nodes: [["Test-driven development"], ["Implementation"], ["Refactoring and local validation"]] },
+          { title: "L5 — Code Review", covered: true, nodes: [["Code quality and", "architecture review"], ["Security and", "specification review"], ["Review passed?"]] },
+          { title: "L6 — Testing and QA", covered: true, nodes: [["Unit and integration tests"], ["Regression and end-to-end tests"], ["Acceptance criteria met?"]] },
+          { title: "L7 — Release Management", covered: true, nodes: [["Documentation and changelog"], ["Versioning and release approval"], ["Publish or deploy"]] },
+          { title: "L8 — Maintenance and Improvement", covered: false, nodes: [["Monitoring and feedback"], ["Bug triage and retrospective"], ["Backlog and improvements"]] },
+        ];
+        // Decision nodes (level, node index), both 1-based level and 0-based node.
+        const DECISIONS = [[5, 2], [6, 2]];
+        const isDecision = (i, k) => DECISIONS.some(([a, b]) => a === i && b === k);
+
+        // Short kind names used in the toolkit card counts line.
+        const KIND_SHORT = {
+          skill: "Skills", plugin: "Plugins", tool: "Tools", workflow: "Workflows", memory: "Memory",
+          mcp: "MCP", "reference-material": "Reference", agent: "Agents", template: "Templates",
+          rule: "Rules", instruction: "Instructions",
+        };
+        const kindShort = (k) => KIND_SHORT[k] || typePlural(k);
+
+        // "Skills 4 · Plugins 3 · …": count descending, ties by display name.
+        function countsText(list) {
+          const c = countBy(list);
+          return Object.keys(c)
+            .map((k) => [kindShort(k), c[k]])
+            .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+            .map(([name, n]) => `${name} ${n}`)
+            .join(" · ");
+        }
+
+        // Diagram helpers. Every node is created with svgEl(); no markup strings.
+        function svgText(cls, x, y, s, anchor) {
+          const t = svgEl("text", { class: cls, x, y });
+          if (anchor) t.setAttribute("text-anchor", anchor);
+          t.textContent = s;
+          return t;
+        }
+
+        function buildDiagram() {
+          const svg = svgEl("svg", {
+            class: "wsvg", width: W_NAT, height: H_NAT,
+            viewBox: `0 0 ${W_NAT} ${H_NAT}`, "aria-hidden": "true",
+          });
+          const add = (...nodes) => svg.append(...nodes);
+
+          const defs = svgEl("defs");
+          const marker = svgEl("marker", {
+            id: "setup-ah", viewBox: "0 0 10 10", refX: 9, refY: 5,
+            markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse",
+          });
+          marker.append(svgEl("path", { d: "M0,0 L10,5 L0,10 z", fill: ARROW }));
+          defs.append(marker);
+          add(defs);
+
+          const path = (d, { color = ARROW, w = 1.5, dash = "", arrow = false } = {}) => {
+            const attrs = { d, fill: "none", stroke: color, "stroke-width": w, "stroke-linejoin": "round" };
+            if (dash) attrs["stroke-dasharray"] = dash;
+            if (arrow) attrs["marker-end"] = "url(#setup-ah)";
+            add(svgEl("path", attrs));
+          };
+          // Yes / No / Next release label pill centred on (x, y).
+          const pill = (x, y, label, w) => {
+            add(svgEl("rect", {
+              x: (x - w / 2).toFixed(1), y: y - 11, width: w, height: 22, rx: 11,
+              fill: "#2c2420", stroke: "#5e5048", "stroke-width": 1,
+            }));
+            add(svgText("pl", x, y + 4, label, "middle"));
+          };
+
+          // Level groups, titles, coverage tags, nodes and the arrows inside each level.
+          LEVELS.forEach((lvl, idx) => {
+            const i = idx + 1;
+            const x = X(i);
+            add(svgEl("rect", {
+              x, y: T, width: GW, height: GH, rx: 10, fill: "#221b18",
+              stroke: lvl.covered ? RED : "#3a302b", "stroke-width": lvl.covered ? 2 : 1,
+            }));
+            add(svgText("gt", x + 16, T + 31, lvl.title));
+            if (lvl.covered) {
+              add(svgEl("rect", {
+                x: x + 14, y: T + 329, width: 118, height: 22, rx: 6,
+                fill: "#3b2420", stroke: RED, "stroke-width": 1,
+              }));
+              add(svgText("tag", x + 73, T + 344, "Workspace helps", "middle"));
+            }
+            lvl.nodes.forEach((lines, k) => {
+              const ny = nodeY(k);
+              const box = { x: x + 20, y: ny, width: 260, height: 56 };
+              add(svgEl("rect", isDecision(i, k)
+                ? { ...box, rx: 28, fill: "#1a1412", stroke: "#c4826f", "stroke-width": 1.5 }
+                : { ...box, rx: 8, fill: "#2c2420", stroke: EDGE, "stroke-width": 1 }));
+              const cy = ny + 28;
+              if (lines.length === 1) {
+                add(svgText("nt", x + 150, cy + 5, lines[0], "middle"));
+              } else {
+                add(svgText("nt", x + 150, cy - 4, lines[0], "middle"));
+                add(svgText("nt", x + 150, cy + 14, lines[1], "middle"));
+              }
+              if (k < 2) path(`M${x + 150} ${ny + 56} V${ny + 96}`, { arrow: true });
+            });
+          });
+
+          // Main flow between levels, at the title row.
+          for (let i = 1; i <= 7; i++) path(`M${X(i) + GW} ${T + 26} H${X(i + 1)}`, { arrow: true });
+
+          // Decision loops. Yes/No/Next release labels sit on the loop.
+          const yd5 = nodeY(2) + 28;   // L5 "Review passed?" centre y
+          const yd6 = nodeY(2) + 28;   // L6 "Acceptance criteria met?" centre y
+          const yimp = nodeY(1) + 28;  // L4 "Implementation" centre y
+          const yFirst = nodeY(0) + 28;
+          // L5 Yes -> L6 first node
+          path(`M${X(5) + 280} ${yd5} H${gapC(5)} V${yFirst} H${X(6) + 20}`, { arrow: true });
+          pill(gapC(5), (yd5 + yFirst) / 2, "Yes", 40);
+          // L5 No -> L4 Implementation
+          path(`M${X(5) + 20} ${yd5} H${gapC(4)} V${yimp} H${X(4) + 280}`, { arrow: true });
+          pill(gapC(4), (yd5 + yimp) / 2, "No", 38);
+          // L6 Yes -> L7 first node
+          path(`M${X(6) + 280} ${yd6} H${gapC(6)} V${yFirst} H${X(7) + 20}`, { arrow: true });
+          pill(gapC(6), (yd6 + yFirst) / 2, "Yes", 40);
+          // L6 No -> L4 Implementation, along a lane under L5
+          const lane6 = T + 512;
+          path(`M${cx(6)} ${T + 320} V${lane6} H${gapC(3)} V${yimp} H${X(4) + 20}`, { arrow: true });
+          pill(cx(4), lane6, "No", 38);
+          // L8 Backlog -> Next release -> L2 MVP (optional, dashed, lowest lane)
+          const lane8 = T + 572;
+          path(`M${cx(8)} ${T + 320} V${lane8} H${gapC(1)} V${nodeY(1) + 28} H${X(2) + 20}`, { dash: "6 5", arrow: true });
+          pill(cx(5), lane8, "Next release", 112);
+
+          // Dashed workspace connectors from the toolkit cards down to each covered level.
+          for (let i = 1; i <= 7; i++) {
+            path(`M${cx(i)} ${CARD_BOTTOM} V${T}`, { color: RED, w: 1.5, dash: "6 5" });
+          }
+          // Release-loop helper connectors.
+          path(`M${cx(2)} ${nodeY(2) + 56} V${HELP_TOP}`, { color: RED, w: 1.5, dash: "6 5" });
+          path(`M${cx(5)} ${nodeY(2) + 56} V${HELP_TOP}`, { color: RED, w: 1.5, dash: "6 5" });
+          path(`M${cx(7)} ${T + GH} V${HELP_TOP}`, { color: RED, w: 1.5, dash: "6 5" });
+
+          // Universal band across all levels.
+          const bandW = X(8) + GW - X(1);
+          add(svgEl("rect", {
+            x: X(1), y: T + 632, width: bandW, height: 44, rx: 10, fill: "none",
+            stroke: RED, "stroke-opacity": 0.45, "stroke-width": 1.5, "stroke-dasharray": "8 6",
+          }));
+          add(svgText("ub", (X(1) + X(8) + GW) / 2, T + 659,
+            `Universal — ${inStage("U").length} entries useful at any level`, "middle"));
+          // Band -> first loop card, and loop card -> second loop card.
+          path(`M${382 + 550} ${T + 676} V1020`, { color: RED, w: 1.5, dash: "6 5" });
+          path("M1482 1095 H1562", { color: RED, w: 1.5, dash: "6 5" });
+
+          return svg;
+        }
+
+        // Cards: HTML elements with textContent only.
+        const place = (el, left, top, width, height) => {
+          el.style.left = left + "px";
+          el.style.top = top + "px";
+          el.style.width = width + "px";
+          if (height) el.style.height = height + "px";
+          return el;
+        };
+        const accessBadge = (e) =>
+          text("span", access[e.access] || e.access,
+            "bi " + (e.access === "included" ? "bi-inc" : "bi-up"));
+
+        function stageCard(code, mapText, wide, left, width) {
+          const all = inStage(code);
+          // Included first, then catalog order (rows are already in catalog order; sort is stable).
+          const top3 = all
+            .slice()
+            .sort((a, b) => (a.access !== "included") - (b.access !== "included"))
+            .slice(0, 3);
+          const card = place(wrap(wide ? "tk wide" : "tk"), left, 20, width, 236);
+          card.append(wrap("tk-h", text("b", `Workspace · ${DIAGRAM_GROUP[code]}`), text("span", mapText, "tk-map")));
+          const list = text("ul");
+          for (const e of top3) {
+            const li = text("li");
+            li.append(text("span", e.name, "n"), accessBadge(e));
+            list.append(li);
+          }
+          card.append(wrap("tk-body",
+            wrap("", text("p", `${all.length} components`, "tk-n"), text("p", countsText(all), "tk-c")),
+            wrap("", text("p", "Start with", "tk-cap"), list)));
+          return card;
+        }
+
+        function helperCard(left, forText, ids) {
+          const card = place(wrap("hp"), left, HELP_TOP, 260);
+          const list = text("ul");
+          for (const id of ids) {
+            const e = rows.find((r) => r.id === id);
+            if (!e) continue;
+            const li = text("li");
+            li.append(text("span", e.name, "n"), accessBadge(e));
+            list.append(li);
+          }
+          card.append(text("p", "Release-loop helper", "hp-h"), text("p", `Helps at: ${forText}`, "hp-f"), list);
+          return card;
+        }
+
+        function arrowSvg() {
+          const s = svgEl("svg", { class: "fa", width: 18, height: 12, viewBox: "0 0 18 12", "aria-hidden": "true" });
+          s.append(
+            svgEl("path", { d: "M1 6 H15", stroke: ARROW, "stroke-width": 1.5, fill: "none" }),
+            svgEl("path", { d: "M11 2 L16 6 L11 10", stroke: ARROW, "stroke-width": 1.5, fill: "none", "stroke-linejoin": "round" }),
+          );
+          return s;
+        }
+        // A step is a list of parts: plain strings, or code(...) for monospace text.
+        const code = (s) => ({ code: s });
+        function loopCard(left, width, title, sub, steps) {
+          const card = place(wrap("lc"), left, 1020, width, 150);
+          const flow = text("div", "", "flow");
+          steps.forEach((parts, n) => {
+            if (n) flow.append(arrowSvg());
+            const step = text("div", "", "step");
+            for (const part of parts) {
+              step.append(typeof part === "string" ? document.createTextNode(part) : text("code", part.code));
+            }
+            flow.append(step);
+          });
+          card.append(text("p", title, "lc-t"), text("p", sub, "lc-s"), flow);
+          return card;
+        }
+
+        function buildCards() {
+          const div = wrap("cards");
+          div.append(
+            stageCard("L1", "Level L1", false, X(1), 300),
+            stageCard("L2", "Level L2", false, X(2), 300),
+            stageCard("L3", "Levels L3–L5", true, X(3), X(5) + GW - X(3)),
+            stageCard("L4", "Levels L6–L7", true, X(6), X(7) + GW - X(6)),
+            helperCard(X(2) + 20, "Release scope approval", ["scope"]),
+            helperCard(X(5) + 20, "Review passed?", ["review", "scope-auditor"]),
+            helperCard(X(7) + 20, "Versioning and release approval", ["release-brief"]),
+            loopCard(382, 1100, "Use the workspace at any level",
+              "Recommendations only. You select and run each step yourself.", [
+                ["Search this page or ", code("/avdhesh:find <task>")],
+                ["Compare type, source, cautions"],
+                ["You run it yourself in Claude Code"],
+              ]),
+            loopCard(1562, 1100, "Add your own",
+              "Registering a record alone never activates its source.", [
+                ["Add entry form"],
+                ["Download ", code("<id>.json")],
+                [code("python3 toolkit add <file>.json")],
+                [code("python3 toolkit build")],
+                ["Appears in Library"],
+              ]),
+          );
+          return div;
+        }
+
+        // Minimap: level groups, title and band blocks, plus the viewport rect (#setup-mini-view).
+        const mini = $("setup-mini");
+        function buildMini() {
+          const bandW = X(8) + GW - X(1);
+          LEVELS.forEach((lvl, idx) => {
+            mini.append(svgEl("rect", {
+              x: X(idx + 1), y: T, width: GW, height: GH,
+              fill: lvl.covered ? "#4a3a33" : "#2c2420",
+            }));
+          });
+          mini.append(svgEl("rect", { x: X(1), y: 20, width: bandW, height: 236, fill: "#2c2420" }));
+          mini.append(svgEl("rect", { x: X(1), y: T + 632, width: bandW, height: 44, fill: "#2c2420" }));
+          mini.append(svgEl("rect", {
+            id: "setup-mini-view", x: 0, y: 0, width: 0, height: 0,
+            fill: "rgba(228,123,110,0.10)", stroke: RED, "stroke-width": 2,
+            "vector-effect": "non-scaling-stroke",
+          }));
+        }
+
+        // ---------- pan and zoom ----------
+        const canvas = $("setup-canvas");
+        const world = $("setup-world");
+        const zoomLabel = $("setup-zoom-label");
+        const ZMIN = 0.25, ZMAX = 2, PAD = 24, TOP_INSET = 24;
+        const view = { s: 1, tx: 24, ty: 80 };
+        let built = false;
+        let moved = false; // true once the user has panned, zoomed or used a control
+
+        function apply() {
+          const { s, tx, ty } = view;
+          world.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+          canvas.style.backgroundPosition = `${tx}px ${ty}px`;
+          canvas.style.backgroundSize = `${24 * s}px ${24 * s}px`;
+          zoomLabel.textContent = `${Math.round(s * 100)}%`;
+          const vr = $("setup-mini-view");
+          if (vr) {
+            vr.setAttribute("x", -tx / s);
+            vr.setAttribute("y", -ty / s);
+            vr.setAttribute("width", canvas.clientWidth / s);
+            vr.setAttribute("height", canvas.clientHeight / s);
+          }
+        }
+
+        // Zoom by factor f, keeping the diagram point under (px, py) in place.
+        function zoomAt(f, px, py) {
+          const ns = Math.min(ZMAX, Math.max(ZMIN, view.s * f));
+          const k = ns / view.s;
+          view.tx = px - (px - view.tx) * k;
+          view.ty = py - (py - view.ty) * k;
+          view.s = ns;
+          apply();
+        }
+        function zoomCentre(f) {
+          moved = true;
+          zoomAt(f, canvas.clientWidth / 2, canvas.clientHeight / 2);
+        }
+
+        // Fit the whole diagram in the canvas, below the toolbar inset.
+        // Keep the diagram clear of the legend and minimap at the bottom.
+        const FIT_BOTTOM = 170;
+        function fit() {
+          const cw = canvas.clientWidth, ch = canvas.clientHeight;
+          if (!cw || !ch) return; // hidden: measured again on render
+          const s = Math.min(ZMAX, Math.max(ZMIN, Math.min(
+            (cw - 2 * PAD) / W_NAT, (ch - TOP_INSET - FIT_BOTTOM) / H_NAT)));
+          view.s = s;
+          view.tx = (cw - W_NAT * s) / 2;
+          view.ty = TOP_INSET + (ch - TOP_INSET - FIT_BOTTOM - H_NAT * s) / 2;
+          apply();
+        }
+        function reset() {
+          view.s = 1;
+          view.tx = 24;
+          view.ty = 80;
+          apply();
+        }
+
+        // Pointer drag on the canvas (not on toolbar, legend or minimap).
+        let drag = null;
+        canvas.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0 || e.target.closest(".tb, .legend, .mini, button")) return;
+          drag = { id: e.pointerId, x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty };
+          canvas.setPointerCapture(e.pointerId);
+          canvas.classList.add("is-dragging");
+        });
+        canvas.addEventListener("pointermove", (e) => {
+          if (!drag) return;
+          moved = true;
+          view.tx = drag.tx + e.clientX - drag.x;
+          view.ty = drag.ty + e.clientY - drag.y;
+          apply();
+        });
+        const endDrag = (e) => {
+          if (!drag) return;
+          if (canvas.hasPointerCapture(drag.id)) canvas.releasePointerCapture(drag.id);
+          drag = null;
+          canvas.classList.remove("is-dragging");
+        };
+        canvas.addEventListener("pointerup", endDrag);
+        canvas.addEventListener("pointercancel", endDrag);
+
+        // Wheel / trackpad: ctrl or meta (incl. pinch) zooms at the cursor, otherwise pans.
+        canvas.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          moved = true;
+          if (e.ctrlKey || e.metaKey) {
+            const r = canvas.getBoundingClientRect();
+            zoomAt(Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
+          } else {
+            view.tx -= e.deltaX;
+            view.ty -= e.deltaY;
+            apply();
+          }
+        }, { passive: false });
+
+        // Keyboard, when the canvas itself has focus. Arrows move the content like scrolling.
+        const PAN_KEYS = {
+          ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60],
+        };
+        canvas.addEventListener("keydown", (e) => {
+          if (e.target !== canvas || e.ctrlKey || e.metaKey || e.altKey) return;
+          const pan = PAN_KEYS[e.key];
+          let handled = true;
+          if (pan) {
+            view.tx += pan[0];
+            view.ty += pan[1];
+            apply();
+          } else if (e.key === "+" || e.key === "=") zoomCentre(1.2);
+          else if (e.key === "-" || e.key === "_") zoomCentre(1 / 1.2);
+          else if (e.key === "0") reset();
+          else if (e.key === "f" || e.key === "F") fit();
+          else handled = false;
+          if (handled) {
+            e.preventDefault();
+            moved = true;
+          }
+        });
+
+        // Toolbar buttons.
+        $("setup-zoom-out").addEventListener("click", () => zoomCentre(1 / 1.2));
+        $("setup-zoom-in").addEventListener("click", () => zoomCentre(1.2));
+        $("setup-fit").addEventListener("click", () => { moved = true; fit(); });
+        $("setup-reset").addEventListener("click", () => { moved = true; reset(); });
+
+        // Minimap: click or drag centres the view on the point.
+        let miniDrag = false;
+        function centreOnMini(e) {
+          const r = mini.getBoundingClientRect();
+          const wx = ((e.clientX - r.left) / r.width) * W_NAT;
+          const wy = ((e.clientY - r.top) / r.height) * H_NAT;
+          view.tx = canvas.clientWidth / 2 - wx * view.s;
+          view.ty = canvas.clientHeight / 2 - wy * view.s;
+          moved = true;
+          apply();
+        }
+        mini.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0) return;
+          miniDrag = true;
+          mini.setPointerCapture(e.pointerId);
+          centreOnMini(e);
+        });
+        mini.addEventListener("pointermove", (e) => {
+          if (miniDrag) centreOnMini(e);
+        });
+        const endMiniDrag = () => { miniDrag = false; };
+        mini.addEventListener("pointerup", endMiniDrag);
+        mini.addEventListener("pointercancel", endMiniDrag);
+
+        // Re-fit on resize until the user takes control of the view.
+        addEventListener("resize", () => {
+          if (!moved) fit();
+        });
+
+        // Build once on first render; fit when the user has not moved the view yet.
+        // Tabs: Setup Overview and CI/CD Pipeline share this view. Only one canvas shows at a time.
+        const TAB_SUB = {
+          setup: "How a project moves from idea to release, and where this workspace helps.",
+          cicd: "How a change moves from L4 Development through CI and CD to release.",
+        };
+        const tabBtns = { setup: $("tab-setup"), cicd: $("tab-cicd") };
+        const tabHash = { setup: "#/setup", cicd: "#/setup/cicd" };
+        let activeTab = "";
+        function setTab(tab) {
+          if (tab === activeTab) return;
+          activeTab = tab;
+          for (const k of Object.keys(tabBtns)) {
+            tabBtns[k].setAttribute("aria-selected", k === tab ? "true" : "false");
+            tabBtns[k].tabIndex = k === tab ? 0 : -1;
+          }
+          $("panel-setup").hidden = tab !== "setup";
+          $("panel-cicd").hidden = tab !== "cicd";
+          $("tb-setup").hidden = tab !== "setup";
+          $("tb-cicd").hidden = tab !== "cicd";
+          $("setup-sub").textContent = TAB_SUB[tab];
+          // Each canvas fits itself when shown (unless the user already moved it).
+          window.dispatchEvent(new CustomEvent("setup-tab", { detail: tab }));
+        }
+        for (const k of Object.keys(tabBtns)) {
+          tabBtns[k].addEventListener("click", () => App.go(tabHash[k]));
+        }
+        tabBtns.setup.parentElement.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          e.preventDefault();
+          const next = activeTab === "setup" ? "cicd" : "setup";
+          App.go(tabHash[next]);
+          tabBtns[next].focus();
+        });
+        addEventListener("setup-tab", (e) => {
+          if (e.detail === "setup") requestAnimationFrame(() => { if (!moved) fit(); });
+        });
+
+        App.views.setup = {
+          render(r) {
+            if (!built) {
+              world.replaceChildren(buildDiagram(), buildCards());
+              buildMini();
+              built = true;
+              apply();
+            }
+            setTab(r && r.tab === "cicd" ? "cicd" : "setup");
+            requestAnimationFrame(() => {
+              if (!moved) fit();
+            });
+          },
+        };
+      }
+
+      // ---------- CI/CD Pipeline panel: own pan, zoom, fit and reset (does not touch the Setup canvas) ----------
+      {
+        const cvEl = document.getElementById("cicd-canvas");
+        const worldEl = document.getElementById("cicd-world");
+        const zoomEl = document.getElementById("cicd-zoom-label");
+        const miniEl = document.getElementById("cicd-mini");
+        const miniViewEl = document.getElementById("cicd-mini-view");
+        if (cvEl && worldEl && zoomEl && miniEl && miniViewEl) {
+          const ZMIN = 0.25, ZMAX = 2, PAD = 24, TOP = 24, BOTTOM = 170;
+          // Content bounds in world px (cards, loops, ladder card) and the world size.
+          const BX = 18, BY = 50, BW = 1300, BH = 890;
+          const WW = 1440, WH = 960;
+          const view = { s: 1, tx: 24, ty: 24 };
+          let moved = false; // true once the user has panned, zoomed or used a control
+
+          function apply() {
+            const { s, tx, ty } = view;
+            worldEl.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+            cvEl.style.backgroundPosition = `${tx}px ${ty}px`;
+            cvEl.style.backgroundSize = `${24 * s}px ${24 * s}px`;
+            zoomEl.textContent = `${Math.round(s * 100)}%`;
+            miniViewEl.setAttribute("x", -tx / s);
+            miniViewEl.setAttribute("y", -ty / s);
+            miniViewEl.setAttribute("width", cvEl.clientWidth / s);
+            miniViewEl.setAttribute("height", cvEl.clientHeight / s);
+          }
+
+          // Zoom by factor f, keeping the world point under (px, py) in place.
+          function zoomAt(f, px, py) {
+            const ns = Math.min(ZMAX, Math.max(ZMIN, view.s * f));
+            const k = ns / view.s;
+            view.tx = px - (px - view.tx) * k;
+            view.ty = py - (py - view.ty) * k;
+            view.s = ns;
+            apply();
+          }
+          function zoomCentre(f) {
+            moved = true;
+            zoomAt(f, cvEl.clientWidth / 2, cvEl.clientHeight / 2);
+          }
+
+          // Fit the diagram between the top inset and the legend and minimap at the bottom.
+          function fit() {
+            const cw = cvEl.clientWidth, ch = cvEl.clientHeight;
+            if (!cw || !ch) return; // hidden: measured again when shown
+            const s = Math.min(ZMAX, Math.max(ZMIN, Math.min(
+              (cw - 2 * PAD) / BW, (ch - TOP - BOTTOM) / BH)));
+            view.s = s;
+            view.tx = (cw - BW * s) / 2 - BX * s;
+            view.ty = TOP + (ch - TOP - BOTTOM - BH * s) / 2 - BY * s;
+            apply();
+          }
+          function reset() {
+            view.s = 1;
+            view.tx = 24;
+            view.ty = 24;
+            apply();
+          }
+
+          // Pointer drag on the canvas (not on legend or minimap).
+          let drag = null;
+          cvEl.addEventListener("pointerdown", (e) => {
+            if (e.button !== 0 || e.target.closest(".legend, .mini, button")) return;
+            drag = { id: e.pointerId, x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty };
+            cvEl.setPointerCapture(e.pointerId);
+            cvEl.classList.add("is-dragging");
+          });
+          cvEl.addEventListener("pointermove", (e) => {
+            if (!drag) return;
+            moved = true;
+            view.tx = drag.tx + e.clientX - drag.x;
+            view.ty = drag.ty + e.clientY - drag.y;
+            apply();
+          });
+          const endDrag = () => {
+            if (!drag) return;
+            if (cvEl.hasPointerCapture(drag.id)) cvEl.releasePointerCapture(drag.id);
+            drag = null;
+            cvEl.classList.remove("is-dragging");
+          };
+          cvEl.addEventListener("pointerup", endDrag);
+          cvEl.addEventListener("pointercancel", endDrag);
+
+          // Ctrl or meta wheel (incl. pinch) zooms at the cursor. A plain wheel is not captured,
+          // so the page still scrolls down to this panel.
+          cvEl.addEventListener("wheel", (e) => {
+            if (!(e.ctrlKey || e.metaKey)) return;
+            e.preventDefault();
+            moved = true;
+            const r = cvEl.getBoundingClientRect();
+            zoomAt(Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
+          }, { passive: false });
+
+          // Keyboard, when the canvas itself has focus.
+          const PAN_KEYS = {
+            ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60],
+          };
+          cvEl.addEventListener("keydown", (e) => {
+            if (e.target !== cvEl || e.ctrlKey || e.metaKey || e.altKey) return;
+            const pan = PAN_KEYS[e.key];
+            let handled = true;
+            if (pan) {
+              view.tx += pan[0];
+              view.ty += pan[1];
+              apply();
+            } else if (e.key === "+" || e.key === "=") zoomCentre(1.2);
+            else if (e.key === "-" || e.key === "_") zoomCentre(1 / 1.2);
+            else if (e.key === "0") { moved = true; reset(); }
+            else if (e.key === "f" || e.key === "F") { moved = true; fit(); }
+            else handled = false;
+            if (handled) {
+              e.preventDefault();
+              moved = true;
+            }
+          });
+
+          // Toolbar buttons.
+          document.getElementById("cicd-zoom-out")?.addEventListener("click", () => zoomCentre(1 / 1.2));
+          document.getElementById("cicd-zoom-in")?.addEventListener("click", () => zoomCentre(1.2));
+          document.getElementById("cicd-fit")?.addEventListener("click", () => { moved = true; fit(); });
+          document.getElementById("cicd-reset")?.addEventListener("click", () => { moved = true; reset(); });
+
+          // Minimap: click or drag centres the view on the point (meet-scaled, letterboxed).
+          let miniDrag = false;
+          function centreOnMini(e) {
+            const r = miniEl.getBoundingClientRect();
+            const k = Math.min(r.width / WW, r.height / WH);
+            const wx = (e.clientX - r.left - (r.width - WW * k) / 2) / k;
+            const wy = (e.clientY - r.top - (r.height - WH * k) / 2) / k;
+            view.tx = cvEl.clientWidth / 2 - wx * view.s;
+            view.ty = cvEl.clientHeight / 2 - wy * view.s;
+            moved = true;
+            apply();
+          }
+          miniEl.addEventListener("pointerdown", (e) => {
+            if (e.button !== 0) return;
+            miniDrag = true;
+            miniEl.setPointerCapture(e.pointerId);
+            centreOnMini(e);
+          });
+          miniEl.addEventListener("pointermove", (e) => {
+            if (miniDrag) centreOnMini(e);
+          });
+          const endMiniDrag = () => { miniDrag = false; };
+          miniEl.addEventListener("pointerup", endMiniDrag);
+          miniEl.addEventListener("pointercancel", endMiniDrag);
+
+          // The panel is hidden until the Setup view opens: fit when it gets a size, and on resize until the user takes control.
+          if (typeof ResizeObserver === "function") {
+            new ResizeObserver(() => { if (!moved) fit(); }).observe(cvEl);
+          } else {
+            addEventListener("resize", () => { if (!moved) fit(); });
+          }
+
+          window.addEventListener("setup-tab", (e) => {
+            if (e.detail === "cicd") requestAnimationFrame(() => { if (!moved) fit(); });
+          });
+
+          apply();
+          requestAnimationFrame(() => { if (!moved) fit(); });
+        }
+      }
+
+      {
+        // ---------- dialogs: Quick start and Add entry ----------
+        // Opener focus is restored when a dialog closes.
+        const dlgOpeners = new WeakMap();
+        function dlgOpen(d, from) {
+          dlgOpeners.set(d, from || document.activeElement);
+          d.showModal();
+        }
+        for (const d of document.querySelectorAll("dialog"))
+          d.addEventListener("close", () => {
+            const o = dlgOpeners.get(d);
+            dlgOpeners.delete(d);
+            if (o && o.isConnected) o.focus({ preventScroll: true });
+          });
+
+        // Close buttons and links inside a dialog (links still navigate).
+        // Copy buttons: data-copy copies its own value, data-copy-target copies another element's text.
+        document.addEventListener("click", (e) => {
+          const c = e.target.closest("[data-close]");
+          const cd = c && c.closest("dialog");
+          if (cd) cd.close();
+          const b = e.target.closest("[data-copy]");
+          if (b) copy(b.dataset.copy);
+          const t = e.target.closest("[data-copy-target]");
+          if (t) copy($(t.dataset.copyTarget).textContent);
+        });
+
+        $("close").onclick = () => {
+          $("help").close();
+          App.go("#/library");
+        };
+
+        // ---------- Add entry ----------
+        for (const k of GUIDE_TYPES) $("ekind").add(new Option(typeName(k), k));
+        $("ekind").value = "skill";
+        for (const c of STAGE_CODES) {
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.value = c;
+          input.defaultChecked = c === "U";
+          const l = text("label", "", "chk");
+          l.append(input, stageTitle(c));
+          $("checks").append(l);
+        }
+
+        // Error marks: .fld.err plus aria-invalid on its input.
+        function clearMarks() {
+          for (const f of $("entry").querySelectorAll(".fld.err")) f.classList.remove("err");
+          for (const i of $("entry").querySelectorAll("[aria-invalid]")) i.removeAttribute("aria-invalid");
+        }
+
+        function openEditor(from) {
+          $("entry").reset();
+          $("entry").hidden = false;
+          $("ekind").value = "skill";
+          $("finish").hidden = true;
+          $("feedback").textContent = "";
+          clearMarks();
+          dlgOpen($("editor"), from);
+          $("ename").focus();
+        }
+        for (const el of [$("add"), ...document.querySelectorAll('[data-open="add"]')])
+          el.addEventListener("click", (e) => {
+            e.preventDefault();
+            openEditor(el);
+          });
+        $("cancel").onclick = $("done").onclick = () => $("editor").close();
+
+        $("ename").oninput = () => {
+          if (!$("eid").dataset.manual)
+            $("eid").value = $("ename")
+              .value.toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .slice(0, 64)
+              .replace(/^-|-$/g, "");
+        };
+        $("eid").oninput = () => {
+          $("eid").dataset.manual = "true";
+        };
+        $("entry").addEventListener("input", (e) => {
+          const f = e.target.closest(".fld");
+          if (f) f.classList.remove("err");
+          e.target.removeAttribute?.("aria-invalid");
+        });
+        $("entry").onreset = () => {
+          delete $("eid").dataset.manual;
+          clearMarks();
+        };
+        $("entry").onsubmit = (event) => {
+          event.preventDefault();
+          clearMarks();
+          const record = {
+            access: "personal",
+            stages: [...document.querySelectorAll("#checks input:checked")].map(
+              (i) => i.value,
+            ),
+            tags: [
+              ...new Set(
+                $("etags")
+                  .value.toLowerCase()
+                  .split(/[,\s]+/)
+                  .filter(Boolean),
+              ),
+            ],
+          };
+          for (const k of [
+            "id",
+            "name",
+            "kind",
+            "provider",
+            "summary",
+            "caution",
+            "source",
+          ])
+            record[k] = $("e" + k).value.trim();
+          // field: id of the input to mark and focus (optional).
+          const err = (s, field) => {
+            $("feedback").textContent = s;
+            if (!field) return;
+            $(field).closest(".fld").classList.add("err");
+            $(field).setAttribute("aria-invalid", "true");
+            $(field).focus();
+          };
+          if (
+            !record.stages.length ||
+            !record.tags.length ||
+            Object.values(record).some((v) => v === "")
+          )
+            return err("Complete all fields and select at least one stage.");
+          if (rows.some((d) => d.id === record.id))
+            return err("Choose a new ID. That ID is already in this library.", "eid");
+          if (record.source.includes("\\") || record.source.startsWith("//"))
+            return err(
+              "Use forward slashes in a relative path or an HTTPS link.",
+              "esource",
+            );
+          if (record.source.includes(":")) {
+            try {
+              const url = new URL(record.source);
+              if (
+                !record.source.startsWith("https://") ||
+                url.username ||
+                url.password ||
+                /\s/.test(record.source)
+              )
+                throw Error();
+            } catch {
+              return err(
+                "Choose a valid HTTPS link without credentials or a local path.",
+                "esource",
+              );
+            }
+          }
+          const a = document.createElement("a");
+          a.download = record.id + ".json";
+          a.href = URL.createObjectURL(
+            new Blob([JSON.stringify(record, null, 2)], {
+              type: "application/json",
+            }),
+          );
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+          $("entry").hidden = true;
+          $("finish").hidden = false;
+          $("importcmd").textContent =
+            "python3 toolkit add ~/Downloads/" + a.download;
+          $("done").focus();
+        };
+      }
+
+      // ---------- start ----------
+      for (const s of document.querySelectorAll(".i-plus")) s.replaceWith(icon("plus", 16));
+      // Theme toggle: switches between light and dark and remembers the choice in this browser.
+      {
+        const dark = () =>
+          document.documentElement.dataset.theme
+            ? document.documentElement.dataset.theme === "dark"
+            : matchMedia("(prefers-color-scheme: dark)").matches;
+        const paint = () => {
+          $("theme").title = dark() ? "Light mode" : "Dark mode";
+        };
+        $("theme").onclick = () => {
+          const next = dark() ? "light" : "dark";
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem("workspace-theme", next);
+          } catch {}
+          paint();
+        };
+        matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint);
+        paint();
+      }
+      route();
     </script>
   </body>
 </html>

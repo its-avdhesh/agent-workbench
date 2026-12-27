@@ -643,6 +643,669 @@
       "provider": "Microsoft",
       "access": "reference",
       "source": "https://github.com/microsoft/playwright-mcp"
+    },
+    {
+      "id": "browser-use",
+      "name": "Browser Use",
+      "kind": "tool",
+      "stages": [
+        "L3"
+      ],
+      "summary": "Lets AI agents control a real browser to navigate and act on websites.",
+      "caution": "Drives a real browser against live sites; confirm the sites and data use are permitted and check any API key or cloud service it needs.",
+      "tags": [
+        "browser-automation",
+        "browser",
+        "agents",
+        "web",
+        "automation"
+      ],
+      "provider": "browser-use",
+      "access": "reference",
+      "source": "https://github.com/browser-use/browser-use"
+    },
+    {
+      "id": "agent-browser",
+      "name": "Agent Browser",
+      "kind": "tool",
+      "stages": [
+        "L3",
+        "L4"
+      ],
+      "summary": "Browser automation CLI for AI agents.",
+      "caution": "Launches a browser and runs commands against web pages; use only on sites you are allowed to automate.",
+      "tags": [
+        "browser-automation",
+        "browser",
+        "cli",
+        "agents",
+        "web",
+        "testing"
+      ],
+      "provider": "vercel-labs",
+      "access": "reference",
+      "source": "https://github.com/vercel-labs/agent-browser"
+    },
+    {
+      "id": "strix",
+      "name": "Strix",
+      "kind": "tool",
+      "stages": [
+        "L4"
+      ],
+      "summary": "Open-source AI penetration testing agents that find and help fix application vulnerabilities.",
+      "caution": "Runs active security attacks; use only on systems you own or are explicitly authorized to test.",
+      "tags": [
+        "security",
+        "pentest",
+        "vulnerability",
+        "scanner",
+        "agents",
+        "code-quality"
+      ],
+      "provider": "usestrix",
+      "access": "reference",
+      "source": "https://github.com/usestrix/strix"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "kind": "tool",
+      "stages": [
+        "L3"
+      ],
+      "summary": "Open-source terminal coding agent.",
+      "caution": "A full coding agent that edits files and runs shell commands; review permissions and model providers first.",
+      "tags": [
+        "coding",
+        "agent",
+        "terminal",
+        "cli",
+        "open-source"
+      ],
+      "provider": "anomalyco",
+      "access": "reference",
+      "source": "https://github.com/anomalyco/opencode"
+    },
+    {
+      "id": "headroom",
+      "name": "Headroom",
+      "kind": "tool",
+      "stages": [
+        "U"
+      ],
+      "summary": "Compresses tool outputs, logs, files and retrieved chunks before they reach the model, as a library, proxy or MCP server.",
+      "caution": "Sits in front of the model API; check that compression keeps the information you need and how it affects prompt caching.",
+      "tags": [
+        "coding",
+        "context",
+        "compression",
+        "tokens",
+        "proxy",
+        "mcp"
+      ],
+      "provider": "headroomlabs-ai",
+      "access": "reference",
+      "source": "https://github.com/headroomlabs-ai/headroom"
+    },
+    {
+      "id": "ponytail",
+      "name": "Ponytail",
+      "kind": "plugin",
+      "stages": [
+        "L3"
+      ],
+      "summary": "Plugin that steers the agent toward the simplest solution and the least code.",
+      "caution": "Changes agent behaviour through instructions or hooks; check what it adds to your settings before enabling.",
+      "tags": [
+        "coding",
+        "plugin",
+        "minimalism",
+        "simplicity",
+        "claude-code"
+      ],
+      "provider": "DietrichGebert",
+      "access": "reference",
+      "source": "https://github.com/DietrichGebert/ponytail"
+    },
+    {
+      "id": "context-mode",
+      "name": "Context Mode",
+      "kind": "plugin",
+      "stages": [
+        "U"
+      ],
+      "summary": "Local plugin that keeps tool output out of the context window using a sandbox and SQLite full-text search.",
+      "caution": "Needs a recent Node version and runs a local sandbox that executes code; read its licence first.",
+      "tags": [
+        "coding",
+        "context",
+        "tokens",
+        "sandbox",
+        "plugin",
+        "claude-code"
+      ],
+      "provider": "mksglu",
+      "access": "reference",
+      "source": "https://github.com/mksglu/context-mode"
+    },
+    {
+      "id": "code-review-plugin",
+      "name": "Code Review (official plugin)",
+      "kind": "plugin",
+      "stages": [
+        "L4"
+      ],
+      "summary": "Official Anthropic plugin that runs parallel agents to review changes and report issues in the terminal or on the pull request.",
+      "caution": "Needs an authenticated GitHub CLI for PR use; posting comments writes to a real pull request.",
+      "tags": [
+        "code-review",
+        "code-quality",
+        "pull-request",
+        "review",
+        "quality"
+      ],
+      "provider": "Anthropic",
+      "access": "reference",
+      "source": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review"
+    },
+    {
+      "id": "thermo-nuclear-code-quality",
+      "name": "Thermo-Nuclear Code Quality Review",
+      "kind": "skill",
+      "stages": [
+        "L4"
+      ],
+      "summary": "Very strict code-quality review skill adapted from the Cursor team's thermo-nuclear review.",
+      "caution": "Several forks exist; read the SKILL.md before use, and expect slow runs on large diffs.",
+      "tags": [
+        "code-quality",
+        "code-review",
+        "strict",
+        "review",
+        "skill"
+      ],
+      "provider": "DoubleR2000",
+      "access": "reference",
+      "source": "https://github.com/DoubleR2000/thermo-nuclear-code-quality-review"
+    },
+    {
+      "id": "awesome-design-md",
+      "name": "Awesome DESIGN.md",
+      "kind": "reference-material",
+      "stages": [
+        "L3"
+      ],
+      "summary": "Collection of DESIGN.md files describing popular design systems so coding agents can generate a matching UI.",
+      "caution": "Files describe real brands' design systems; use them as inspiration and check trademarks and licences before shipping.",
+      "tags": [
+        "design",
+        "frontend",
+        "design-md",
+        "brand",
+        "ui",
+        "styleguide"
+      ],
+      "provider": "VoltAgent",
+      "access": "reference",
+      "source": "https://github.com/VoltAgent/awesome-design-md"
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "kind": "skill",
+      "stages": [
+        "L3",
+        "L4"
+      ],
+      "summary": "Design vocabulary for coding agents: polish and critique UI and catch generic AI-looking output before it ships.",
+      "caution": "The skill runs scripts and pre-approves shell commands; read SKILL.md and its scripts before installing.",
+      "tags": [
+        "design",
+        "frontend",
+        "ui",
+        "critique",
+        "audit",
+        "polish"
+      ],
+      "provider": "pbakaus",
+      "access": "reference",
+      "source": "https://github.com/pbakaus/impeccable/blob/main/.claude/skills/impeccable/SKILL.md"
+    },
+    {
+      "id": "frontend-design",
+      "name": "Frontend Design",
+      "kind": "skill",
+      "stages": [
+        "L3"
+      ],
+      "summary": "Guidance for distinctive, intentional visual design when building or reshaping UI.",
+      "caution": "Check the live file on GitHub; several revisions circulate in mirrors.",
+      "tags": [
+        "design",
+        "frontend",
+        "ui",
+        "aesthetics",
+        "typography",
+        "skill"
+      ],
+      "provider": "Anthropic",
+      "access": "reference",
+      "source": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md"
+    },
+    {
+      "id": "brand-guidelines",
+      "name": "Brand Guidelines",
+      "kind": "skill",
+      "stages": [
+        "U"
+      ],
+      "summary": "Applies a brand's colours and typography to artifacts; ships with Anthropic's brand as the example.",
+      "caution": "It encodes Anthropic's own brand; adapt it to yours rather than reusing it as is.",
+      "tags": [
+        "design",
+        "brand",
+        "brand-kit",
+        "colors",
+        "typography",
+        "presentation"
+      ],
+      "provider": "Anthropic",
+      "access": "reference",
+      "source": "https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md"
+    },
+    {
+      "id": "react-bits",
+      "name": "React Bits",
+      "kind": "reference-material",
+      "stages": [
+        "L3"
+      ],
+      "summary": "Open-source library of animated, interactive React and Next.js components.",
+      "caution": "Licence is not a standard open-source one; read it before copying components.",
+      "tags": [
+        "design",
+        "frontend",
+        "react",
+        "nextjs",
+        "components",
+        "animation"
+      ],
+      "provider": "DavidHDev",
+      "access": "reference",
+      "source": "https://github.com/DavidHDev/react-bits"
+    },
+    {
+      "id": "superpowers",
+      "name": "Superpowers",
+      "kind": "plugin",
+      "stages": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "summary": "Agentic skills framework and software development methodology for coding agents.",
+      "caution": "Check which skills it triggers automatically before enabling it for a whole workspace.",
+      "tags": [
+        "plugin",
+        "superpowers",
+        "skills",
+        "methodology",
+        "workflow",
+        "tdd"
+      ],
+      "provider": "obra",
+      "access": "reference",
+      "source": "https://github.com/obra/superpowers"
+    },
+    {
+      "id": "get-shit-done",
+      "name": "Get Shit Done (GSD)",
+      "kind": "workflow",
+      "stages": [
+        "L2",
+        "L3"
+      ],
+      "summary": "Meta-prompting, context engineering and spec-driven development system for Claude Code.",
+      "caution": "Its installer writes configuration into your Claude environment; the old gsd-build repo is archived, so use this one.",
+      "tags": [
+        "productivity",
+        "coding",
+        "spec-driven",
+        "planning",
+        "context",
+        "workflow"
+      ],
+      "provider": "Open GSD",
+      "access": "reference",
+      "source": "https://github.com/open-gsd/gsd-core"
+    },
+    {
+      "id": "awesome-harness-engineering",
+      "name": "Awesome Harness Engineering",
+      "kind": "reference-material",
+      "stages": [
+        "U"
+      ],
+      "summary": "Curated list of agent harness engineering frameworks, libraries, tools and resources.",
+      "caution": "Curated lists go stale; check each linked project before adopting it.",
+      "tags": [
+        "harness",
+        "agents",
+        "curated",
+        "awesome-list",
+        "tools",
+        "reference"
+      ],
+      "provider": "yenanjing",
+      "access": "reference",
+      "source": "https://github.com/yenanjing/awesome-harness-engineering"
+    },
+    {
+      "id": "agentmemory",
+      "name": "agentmemory",
+      "kind": "memory",
+      "stages": [
+        "U"
+      ],
+      "summary": "Local-first persistent memory for AI coding agents, installable as a Claude Code plugin.",
+      "caution": "Installs hooks and an MCP bridge that read and write session data; review them before enabling.",
+      "tags": [
+        "memory",
+        "agent-memory",
+        "persistent",
+        "plugin",
+        "mcp",
+        "local"
+      ],
+      "provider": "rohitg00",
+      "access": "reference",
+      "source": "https://github.com/rohitg00/agentmemory"
+    },
+    {
+      "id": "tencentdb-agent-memory",
+      "name": "TencentDB Agent Memory",
+      "kind": "memory",
+      "stages": [
+        "U"
+      ],
+      "summary": "Team-level memory hub that turns conversations, docs and code into reusable memory for AI agents.",
+      "caution": "Licence is listed as Other; read it before reuse.",
+      "tags": [
+        "memory",
+        "tencent",
+        "team-memory",
+        "knowledge-graph",
+        "agents"
+      ],
+      "provider": "TencentCloud",
+      "access": "reference",
+      "source": "https://github.com/TencentCloud/TencentDB-Agent-Memory"
+    },
+    {
+      "id": "find-skills",
+      "name": "Find Skills",
+      "kind": "skill",
+      "stages": [
+        "U"
+      ],
+      "summary": "Helps discover and install agent skills by searching with the Skills CLI.",
+      "caution": "Use the vercel-labs copy, which asks before installing; some mirrors install without confirmation.",
+      "tags": [
+        "productivity",
+        "find",
+        "skills",
+        "discovery",
+        "search"
+      ],
+      "provider": "vercel-labs",
+      "access": "reference",
+      "source": "https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md"
+    },
+    {
+      "id": "ai-job-search",
+      "name": "AI Job Search",
+      "kind": "workflow",
+      "stages": [
+        "U"
+      ],
+      "summary": "Job search framework on Claude Code that evaluates postings, tailors CVs, writes cover letters and preps interviews.",
+      "caution": "Handles personal CV data; keep it local and review anything it submits for you.",
+      "tags": [
+        "careers",
+        "jobs",
+        "job-search",
+        "cv",
+        "cover-letter",
+        "interview"
+      ],
+      "provider": "ai-job-search-dev",
+      "access": "reference",
+      "source": "https://github.com/ai-job-search-dev/ai-job-search"
+    },
+    {
+      "id": "diagram-design",
+      "name": "Diagram Design",
+      "kind": "skill",
+      "stages": [
+        "U"
+      ],
+      "summary": "Diagram skill for coding agents that renders many diagram types as self-contained HTML and SVG.",
+      "caution": "Check the output styling against your brand before using it in shared material.",
+      "tags": [
+        "presentation",
+        "diagram",
+        "svg",
+        "visualization",
+        "design"
+      ],
+      "provider": "cathrynlavery",
+      "access": "reference",
+      "source": "https://github.com/cathrynlavery/diagram-design"
+    },
+    {
+      "id": "pptx",
+      "name": "PPTX",
+      "kind": "skill",
+      "stages": [
+        "U"
+      ],
+      "summary": "Anthropic's skill for creating and editing PowerPoint presentations.",
+      "caution": "Check the skill's licence terms before copying it into a workspace.",
+      "tags": [
+        "presentation",
+        "slides",
+        "pptx",
+        "powerpoint",
+        "deck"
+      ],
+      "provider": "Anthropic",
+      "access": "reference",
+      "source": "https://github.com/anthropics/skills/blob/main/skills/pptx/SKILL.md"
+    },
+    {
+      "id": "orchestrate",
+      "name": "Parallel orchestration",
+      "kind": "skill",
+      "stages": [
+        "U"
+      ],
+      "summary": "Plan substantial work as parallel Haiku subagents with advisor escalation and a validation step.",
+      "caution": "Plans only until you approve. Advisor escalation is an instruction, not a Claude Code switch.",
+      "tags": [
+        "orchestration",
+        "parallel",
+        "subagents",
+        "decompose",
+        "haiku",
+        "advisor",
+        "opus",
+        "fable",
+        "plan",
+        "coordinate",
+        "validate"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "skills/orchestrate/SKILL.md",
+      "command": "/avdhesh:orchestrate"
+    },
+    {
+      "id": "orchestration-rule",
+      "name": "Orchestration standard",
+      "kind": "rule",
+      "stages": [
+        "U"
+      ],
+      "summary": "Standard execution rules to paste into a project CLAUDE.md: decompose, parallelise, escalate, validate.",
+      "caution": "Apply manually. Written rules guide Claude but do not enforce behaviour.",
+      "tags": [
+        "orchestration",
+        "standards",
+        "instructions",
+        "claude-md",
+        "subagents",
+        "parallel",
+        "advisor",
+        "guardrail"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "resources/orchestration.md"
+    },
+    {
+      "id": "tools",
+      "name": "Tool and MCP discovery",
+      "kind": "skill",
+      "stages": [
+        "U"
+      ],
+      "summary": "Detect which CLIs and MCP servers a project needs, whether they are installed and signed in, and what is missing.",
+      "caution": "Read-only checks. Installs, logins and cloud changes need your explicit approval.",
+      "tags": [
+        "cli",
+        "mcp",
+        "discovery",
+        "databricks",
+        "azure",
+        "aws",
+        "gcloud",
+        "github",
+        "kubectl",
+        "terraform",
+        "cloud",
+        "infrastructure",
+        "auth"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "skills/tools/SKILL.md",
+      "command": "/avdhesh:tools"
+    },
+    {
+      "id": "repo-analyst",
+      "name": "Repository analyst",
+      "kind": "agent",
+      "stages": [
+        "L1",
+        "U"
+      ],
+      "summary": "Get a read-only map of an existing repository and a recommended documentation level.",
+      "caution": "Reads files only. Large repositories may be sampled; check what it marks as not found.",
+      "tags": [
+        "repository",
+        "analysis",
+        "architecture",
+        "onboarding",
+        "unfamiliar",
+        "codebase",
+        "map",
+        "agent",
+        "documentation"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "agents/repo-analyst.md"
+    },
+    {
+      "id": "repo-docs",
+      "name": "Repository documentation",
+      "kind": "skill",
+      "stages": [
+        "L1",
+        "U"
+      ],
+      "summary": "Generate or update only the project documents a repository needs, at Level 1, 2 or 3.",
+      "caution": "Shows the document list for approval first. Never invents requirements.",
+      "tags": [
+        "documentation",
+        "readme",
+        "architecture",
+        "prd",
+        "brd",
+        "api",
+        "database",
+        "deployment",
+        "claude-md",
+        "repository",
+        "levels"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "skills/repo-docs/SKILL.md",
+      "command": "/avdhesh:repo-docs"
+    },
+    {
+      "id": "claude-setup",
+      "name": "Claude workspace setup",
+      "kind": "skill",
+      "stages": [
+        "L1",
+        "U"
+      ],
+      "summary": "Set up Claude Code in a project: detect existing config, read the repository and propose CLAUDE.md, skills and agents.",
+      "caution": "Proposes before writing. Permissions, hooks and MCP changes need explicit approval.",
+      "tags": [
+        "claude",
+        "setup",
+        "claude-md",
+        "configuration",
+        "init",
+        "skills",
+        "agents",
+        "instructions",
+        "onboarding"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "skills/claude-setup/SKILL.md",
+      "command": "/avdhesh:claude-setup"
+    },
+    {
+      "id": "claude-restructure",
+      "name": "Claude repository restructuring",
+      "kind": "skill",
+      "stages": [
+        "U"
+      ],
+      "summary": "Find duplicated, outdated or inconsistent instructions and docs and propose a cleaner structure.",
+      "caution": "Proposal only. Moves and rewrites happen after you approve each disruptive change.",
+      "tags": [
+        "claude",
+        "restructure",
+        "cleanup",
+        "claude-md",
+        "duplication",
+        "outdated",
+        "instructions",
+        "structure",
+        "refactor"
+      ],
+      "provider": "Avdhesh",
+      "access": "included",
+      "source": "skills/claude-restructure/SKILL.md",
+      "command": "/avdhesh:claude-restructure"
     }
   ]
 }

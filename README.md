@@ -1,57 +1,141 @@
 # Avdhesh Workbench
 
-**v0.1.0 · Local preview** · A personal library for choosing engineering capabilities.
+**v0.1.0, private preview.** An offline library for finding Claude Code capabilities (skills, agents, plugins, tools, templates and references) for a task, then choosing what to use.
 
-Ask “What can I use to understand this unfamiliar repository?” or “Which of my tools can review a release without changing files?” Browse options, compare their limitations and choose independently. Start anywhere. No required sequence, automatic provider selection or external setup.
+![Library home page](docs/images/workspace-home.png)
 
-## Start in two minutes
+*The offline `Library.html` home page (generated from `web/index.html`).*
 
-Unzip the full folder. Open **Library.html** in a browser for offline search, optional stage and source filters, a saved shortlist, and a form for adding entries. No web server or account is needed for this view. If you cloned the source, run `python3 toolkit build` first.
+## Contents
 
-To try the plugin once, run this from the extracted folder in a terminal with Claude Code on PATH and an authenticated session available.
+- [What it is](#what-it-is)
+- [Architecture](#architecture)
+- [The library page](#the-library-page)
+- [Components](#components)
+- [How to use it](#how-to-use-it)
+- [Adding your own entries](#adding-your-own-entries)
+- [Development](#development)
+- [Privacy and status](#privacy-and-status)
 
-```sh
-claude --plugin-dir ./plugins/avdhesh
-```
+## What it is
 
-Inside Claude Code try one request.
+The workbench helps you answer questions such as:
+
+- What can I use to understand this unfamiliar repository?
+- Which of my tools can review a release without changing files?
+
+It recommends options and compares their limits. It **installs nothing and runs nothing**. Browsing and searching never change your setup.
+
+The levels L1 to L8 describe where a capability is often useful. They are hints, not a required sequence. Any component can be used at any stage.
+
+## Architecture
+
+The catalog is the single source of truth. The toolkit and the page both read it.
 
 ```text
-/avdhesh:find I need to review a change against the agreed release scope. What do I already have?
+plugins/avdhesh/library/catalog.json   Catalog of 55 records (17 included, 38 references)
+plugins/avdhesh/library/personal.json  Your entries and hidden IDs (git-ignored)
+        |
+        +--> toolkit (Python standard library CLI)  -->  terminal search, list, add, hide
+        |
+        +--> web/index.html template --(toolkit build)--> Library.html (offline page, git-ignored)
 ```
 
-To use the plugin from another project without permanent setup, pass the **absolute** path to the extracted plugins/avdhesh folder to the same option from that project.
+Plugins and skills sit beside the catalog:
 
-## Optional persistent installation
-
-Keep this folder in a permanent location. Use the following on macOS or Linux with Python 3.9+ and Claude Code installed. No pip packages are needed for the library or installer. The installer uses the Claude Code CLI tested at 2.1.353.
-
-```sh
-sh scripts/install.sh
+```text
+plugins/avdhesh/        Claude Code plugin: skills, agents, resources
+plugins/context-bar/    Optional status band (hooks only)
+.claude-plugin/         Local marketplace "avdhesh-workbench"
 ```
 
-This validates the catalog and manifests, registers the local marketplace at **user scope**, and installs only the avdhesh plugin. That makes its skills and agent available across projects. The installer preserves an existing disabled state and refuses a different location under the same marketplace name. Start a fresh session afterwards. Use either the persistent installation or the one-session option.
+## The library page
 
-## Choose a capability
+`Library.html` is one offline file with no server or account needed. It uses hash routes:
 
-| Entry point | What it does |
+| Route | Shows |
 |---|---|
-| `/avdhesh:find` | Compare relevant options from the library. Accepts a task, stage, type or provider |
+| `#/` | Home: search box, Quick start and the stage cards |
+| `#/library` | All levels |
+| `#/library/L1` to `#/library/L8`, `#/library/U` | One level page with a tile per component type |
+| `#/type-guide` | What each component type means and the source labels |
+| `#/setup` | Setup Overview: a view-only L1 to L8 lifecycle canvas |
+| `#/search`, `#/saved` | Search results and your saved shortlist |
+| `#/quick-start` | Where the workspace fits in a project |
+
+Level pages show placeholders for component types that are not filled in yet. The page is still being designed, so this list may change.
+
+![L1 level page](docs/images/workspace-level-l1.png)
+
+*The L1 level page, one tile per component type.*
+
+## Components
+
+### Catalog
+
+Each record has a type (skill, agent, plugin, tool, MCP server, workflow, and so on), a source label and optional stage hints.
+
+| Source label | Meaning |
+|---|---|
+| Included | A file shipped in this folder (17 records) |
+| Reference | A link to an external project, not bundled (38 records) |
+| Personal | An entry you added (stored in `personal.json`) |
+
+### Plugin skills (`avdhesh`)
+
+| Skill | What it does |
+|---|---|
+| `/avdhesh:find` | Compare relevant library options for a task, stage, type or provider |
 | `/avdhesh:brief` | Turn an idea into a short requirements brief in chat |
-| `/avdhesh:scope` | Separate required changes from optional ideas and reason about a release |
+| `/avdhesh:scope` | Separate required changes from optional ideas |
 | `/avdhesh:review` | Review supplied evidence against agreed requirements |
-| `avdhesh:scope-auditor` | Ask Claude to use this read-only agent for a second assessment |
-| `plugins/avdhesh/resources/` | Optional release template, project instruction template, scope rule and small-change checklist |
+| `/avdhesh:orchestrate` | Plan substantial work as parallel Haiku subagents, with validation |
+| `/avdhesh:tools` | Read-only check of CLIs and MCP servers, sign-in status and gaps |
+| `/avdhesh:repo-docs` | Create only the documents a repository needs (Level 1, 2 or 3) |
+| `/avdhesh:claude-setup` | Set up Claude Code in a project, proposing changes before writing |
+| `/avdhesh:claude-restructure` | Propose cleanup of repository structure and Claude instructions |
 
-The four skills are explicitly invoked. The agent has Read, Glob and Grep. The library search is instructed to recommend only. Skill instructions guide the model and do not enforce a security boundary. Set tool permissions in Claude Code itself. The avdhesh plugin activates no hooks or MCP servers.
+Skills run only when you invoke them. Their instructions guide the model; they are not a security boundary. Set tool permissions in Claude Code itself.
 
-**Included** means a local file ships with the plugin. **Upstream** means a reference to an independent project. **Personal** means a record you registered. These last two labels make no claim about installation. Matt Pocock Skills, Spec Kit, ECC, Graphify, Claude-Mem and the MCP projects are links to third parties. No third-party implementation is bundled or installed. Check their current documentation, compatibility, privacy and permissions before adoption.
+### Agents
 
-## Optional context bar
+| Agent | Tools | Purpose |
+|---|---|---|
+| `avdhesh:scope-auditor` | Read, Glob, Grep | Read-only second check of release criteria against project files |
+| `avdhesh:repo-analyst` | Read, Glob, Grep | Read-only repository map with a recommended documentation level |
 
-`plugins/context-bar` is a separate plugin that draws one coloured row below the typing box: the model, how full the context window is, the time, skills in context (loaded automatically, typed by you, and how many are in this library), and subagent progress for the current task. It uses an observe-only hooks module, so it is never installed by `scripts/install.sh`. Try it for one session with `claude --plugin-dir ./plugins/context-bar`, or after running the installer keep it with `claude plugin install context-bar@avdhesh-workbench --scope user`. See [its README](plugins/context-bar/README.md).
+### Resources
 
-## Use the library offline
+Markdown templates and standards in `plugins/avdhesh/resources/`. They are read by the skills and are not executable.
+
+| Resource | Purpose |
+|---|---|
+| `release-brief.md` | Release brief template |
+| `project-instructions.md` | Project instruction template |
+| `scope-rule.md` | Scope boundaries |
+| `change-workflow.md` | Small-change checklist |
+| `orchestration.md` | Orchestration standard, also pasteable into a project `CLAUDE.md` |
+| `tool-discovery.md` | Tool and MCP discovery method |
+| `doc-levels.md` | Documentation levels 1 to 3 |
+
+### Plugins
+
+| Plugin | Location | Installed by `scripts/install.sh`? |
+|---|---|---|
+| `avdhesh` | `plugins/avdhesh` | Yes, at user scope |
+| `context-bar` | `plugins/context-bar` | No. Optional status band below the input. See its [README](plugins/context-bar/README.md) |
+
+### MCP servers
+
+The workbench bundles **no MCP servers**. The catalog lists three external MCP projects as references only: Context7, GitHub MCP Server and Playwright MCP. Listing them does not install or activate them.
+
+## How to use it
+
+### 1. Open the page
+
+Open `Library.html` in a browser. If you cloned the source, run `python3 toolkit build` first.
+
+### 2. Search from the terminal
 
 ```sh
 python3 toolkit find "scope creep"
@@ -62,39 +146,76 @@ python3 toolkit show graphify
 python3 toolkit --help
 ```
 
-The offline tools rank matching English keywords in names, identifiers, tags, providers and summaries. Use short keywords for best results. Claude Code can reason about a longer request using the same records. Their rankings may differ. An explicit filter narrows the current view only.
+Ranking uses English keywords from names, tags, providers and summaries. Short keywords work best.
 
-| Optional hint | Meaning |
-|---|---|
-| L1 | Product discovery |
-| L2 | Project management |
-| L3 | Software engineering |
-| L4 | Quality and release |
-| U | Useful across activities |
+### 3. Try the plugin for one session
 
-A component can appear under several hints. Any activity can use any component. Tags serve as navigation. The library never enforces process order.
-
-## Add your own entries
-
-1. Open Library.html and choose **Add entry**. Enter a skill, agent, plugin, rule, instruction, tool, MCP server, hook, template, memory option or workflow. Choose one or more hints. Download the JSON record.
-2. In the extracted folder, run the import command the form displays. If your download went elsewhere, use that file's actual path.
-3. Reopen the generated Library.html. Start a new Claude session for the latest catalog. The original standalone browser copy is a snapshot.
-4. To register an actual custom Claude skill, see [Extending the library](docs/extending.md). Registering a record alone never activates its source.
-
-Try a complete example with a bundled checklist.
+Run this in a terminal with Claude Code on your PATH:
 
 ```sh
-python3 toolkit add examples/component.json
-python3 toolkit find "API compatibility"
-python3 toolkit hide my-api-review
-python3 toolkit unhide my-api-review
-python3 toolkit remove my-api-review
+claude --plugin-dir ./plugins/avdhesh
 ```
 
-Hiding affects recommendations only. Removal unregisters a personal entry without deleting its source. No CLI command here uninstalls external tools. The search page stores stars in local browser storage when available.
+Then, inside Claude Code:
 
-## Privacy and maintenance
+```text
+/avdhesh:find I need to review a change against the agreed release scope.
+```
 
-Personal entries and hidden IDs live in `plugins/avdhesh/library/personal.json`. The generated HTML contains all **visible** entries. Both files are ignored by Git by default. Keep backups and review exports before sharing. Claude can read catalog records into a model conversation when you use the find skill, including any hidden records in the source files. Never store secrets or private client information here. The offline page makes no network requests unless you open an external link.
+To use the plugin from another project, pass the absolute path to `plugins/avdhesh` instead.
 
-Validate with `python3 toolkit check`, run the tests with `python3 -m unittest discover -s tests -v`, or run `python3 toolkit doctor` for Claude CLI and manifest checks. See [maintenance and recovery](docs/maintenance.md) and [behavior checks](docs/behavior.md).
+### 4. Install persistently (optional)
+
+```sh
+sh scripts/install.sh
+```
+
+This validates the catalog and manifests, registers the local marketplace at user scope and installs only the `avdhesh` plugin. Start a fresh Claude Code session afterwards. It needs Python 3.9+ and Claude Code; no pip packages.
+
+## Adding your own entries
+
+1. Open `Library.html`, choose **Add entry**, fill in the form and download the JSON record.
+2. Import it from the extracted folder:
+
+   ```sh
+   python3 toolkit add path/to/your-entry.json
+   ```
+
+3. Rebuild with `python3 toolkit build` and reopen `Library.html`.
+
+Registering a record does not activate its source. To register a real Claude skill, see [`docs/extending.md`](docs/extending.md).
+
+Other commands that change only your personal entries:
+
+```sh
+python3 toolkit hide <id>      # hide from recommendations
+python3 toolkit unhide <id>    # restore visibility
+python3 toolkit remove <id>    # unregister a personal entry (source file is kept)
+```
+
+Try the bundled example with `python3 toolkit add examples/component.json`. It writes to `personal.json`.
+
+## Development
+
+Run from the repository root:
+
+```sh
+python3 toolkit check                         # Validate catalog and shipped paths
+python3 toolkit build                         # Regenerate Library.html from web/index.html
+python3 -m unittest discover -s tests -v      # Unit tests
+python3 toolkit doctor                        # Claude CLI and manifest checks (needs `claude` on PATH)
+```
+
+- CI (`.github/workflows/checks.yml`) runs `check`, `build` and the unit tests.
+- `toolkit doctor` is not run in CI.
+- Edit `web/index.html` to change the page, never `Library.html`.
+- Maintainer rules: [`CLAUDE.md`](CLAUDE.md). Behaviour checks: [`docs/behavior.md`](docs/behavior.md). Verification notes: [`docs/verification.md`](docs/verification.md). Recovery steps: [`docs/maintenance.md`](docs/maintenance.md).
+- Release history: [`CHANGELOG.md`](CHANGELOG.md).
+
+## Privacy and status
+
+- `personal.json` and the generated `Library.html` are git-ignored. Review exports before sharing them.
+- The offline page makes no network requests unless you open an external link.
+- Anything you send to Claude from the find skill can include catalog records. Never store secrets or client information here.
+- Version 0.1.0 is a **private preview** for the owner's use only. No public licence is selected yet, and there is no root `LICENSE` file. Check the distribution terms before sharing.
+- Third-party projects in the catalog are links only. Check each project's licence, permissions and privacy before you adopt it.

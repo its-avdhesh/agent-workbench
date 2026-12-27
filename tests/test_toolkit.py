@@ -36,7 +36,10 @@ class LibraryTests(unittest.TestCase):
         included = json.loads(self.cli("list", "--access", "included", "--json"))
         loaded = {row["command"] for row in included if row.get("command")}
         self.assertEqual(
-            loaded, {"/avdhesh:" + s for s in ["brief", "find", "review", "scope"]}
+            loaded, {"/avdhesh:" + s for s in [
+                "brief", "find", "review", "scope", "orchestrate", "tools",
+                "repo-docs", "claude-setup", "claude-restructure",
+            ]}
         )
         self.assertEqual(len({d["id"] for d in included}), len(included))
 
@@ -74,7 +77,7 @@ class LibraryTests(unittest.TestCase):
             ("diagnose bug", "diagnosing-bugs"),
             ("tdd", "tdd"),
             ("technical specification tasks", "spec-kit"),
-            ("browser automation", "playwright"),
+            ("browser automation", "agent-browser"),
             ("context window usage", "context-bar"),
         ]:
             with self.subTest(query=query):
@@ -113,6 +116,16 @@ class LibraryTests(unittest.TestCase):
         self.cli("remove", "my-api-review")
         self.assertNotIn("my-api-review", self.personal.read_text())
         self.assertTrue((self.root / "examples/api-review.md").is_file())
+
+    def test_new_kinds(self):
+        sample = json.loads(self.extra.read_text())
+        for kind in ["reference-material", "command"]:
+            self.extra.write_text(json.dumps(dict(sample, id="new-" + kind, kind=kind)))
+            self.cli("add", self.extra)
+            self.assertIn("new-" + kind, self.cli("list", "--access", "personal"))
+            self.cli("remove", "new-" + kind)
+        self.extra.write_text(json.dumps(dict(sample, kind="unknown-kind")))
+        self.cli("add", self.extra, ok=False)
 
     def test_invalid_input(self):
         sample = json.loads(self.extra.read_text())
